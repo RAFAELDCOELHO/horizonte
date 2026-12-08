@@ -1,7 +1,7 @@
 {
  "schema": "forecast_explain/1",
- "issue_date": "2026-11-27",
- "emitido_em": "2026-11-27T16:30:44.858670+00:00",
+ "issue_date": "2026-12-08",
+ "emitido_em": "2026-12-08T20:59:38.069859+00:00",
  "retroativo": false,
  "fuso": "UTC-3",
  "avisos": [
@@ -12,186 +12,186 @@
   "cacimbas": {
    "nome": "Complexo Bons Ventos da Serra - Cacimbas 2,3,4,5,7",
    "capacidade_mw": 86.1,
-   "data_alvo": "2026-11-28",
+   "data_alvo": "2026-12-09",
    "geracao": {
-    "amanha_mwh": 1065.0,
-    "pico_mw": 67.6,
-    "hora_pico": 6
+    "amanha_mwh": 1017.6,
+    "pico_mw": 69.8,
+    "hora_pico": 5
    },
    "vento": {
     "fonte": "GFS (modelo meteorológico global americano, via Open-Meteo), média horária a 100 m",
-    "media_ms": 7.4,
-    "max_ms": 10.4,
-    "min_ms": 4.8
+    "media_ms": 7.3,
+    "max_ms": 10.1,
+    "min_ms": 1.6
    },
    "horas": [
     {
      "hora": 0,
-     "q50_mw": 56.6,
-     "vento_ms": 7.4,
-     "dir_graus": 64,
-     "dir": "ENE"
-    },
-    {
-     "hora": 1,
-     "q50_mw": 56.0,
-     "vento_ms": 7.2,
-     "dir_graus": 67,
-     "dir": "ENE"
-    },
-    {
-     "hora": 2,
-     "q50_mw": 55.2,
-     "vento_ms": 6.3,
-     "dir_graus": 66,
-     "dir": "ENE"
-    },
-    {
-     "hora": 3,
-     "q50_mw": 58.6,
-     "vento_ms": 6.7,
-     "dir_graus": 73,
-     "dir": "ENE"
-    },
-    {
-     "hora": 4,
-     "q50_mw": 56.7,
-     "vento_ms": 5.8,
+     "q50_mw": 57.7,
+     "vento_ms": 7.3,
      "dir_graus": 72,
      "dir": "ENE"
     },
     {
-     "hora": 5,
-     "q50_mw": 63.6,
-     "vento_ms": 6.2,
-     "dir_graus": 80,
-     "dir": "L"
+     "hora": 1,
+     "q50_mw": 61.4,
+     "vento_ms": 7.7,
+     "dir_graus": 76,
+     "dir": "ENE"
     },
     {
-     "hora": 6,
-     "q50_mw": 67.6,
-     "vento_ms": 7.8,
+     "hora": 2,
+     "q50_mw": 61.9,
+     "vento_ms": 8.1,
      "dir_graus": 79,
      "dir": "L"
     },
     {
-     "hora": 7,
-     "q50_mw": 62.0,
-     "vento_ms": 10.0,
-     "dir_graus": 80,
-     "dir": "L"
-    },
-    {
-     "hora": 8,
-     "q50_mw": 52.2,
-     "vento_ms": 10.4,
-     "dir_graus": 87,
-     "dir": "L"
-    },
-    {
-     "hora": 9,
-     "q50_mw": 42.2,
-     "vento_ms": 10.4,
-     "dir_graus": 87,
-     "dir": "L"
-    },
-    {
-     "hora": 10,
-     "q50_mw": 33.1,
-     "vento_ms": 9.4,
-     "dir_graus": 87,
-     "dir": "L"
-    },
-    {
-     "hora": 11,
-     "q50_mw": 30.8,
+     "hora": 3,
+     "q50_mw": 66.5,
      "vento_ms": 7.9,
      "dir_graus": 84,
      "dir": "L"
     },
     {
-     "hora": 12,
-     "q50_mw": 28.3,
-     "vento_ms": 7.4,
-     "dir_graus": 87,
-     "dir": "L"
-    },
-    {
-     "hora": 13,
-     "q50_mw": 27.9,
-     "vento_ms": 7.0,
-     "dir_graus": 87,
-     "dir": "L"
-    },
-    {
-     "hora": 14,
-     "q50_mw": 27.1,
-     "vento_ms": 6.9,
+     "hora": 4,
+     "q50_mw": 68.2,
+     "vento_ms": 8.9,
      "dir_graus": 85,
      "dir": "L"
     },
     {
+     "hora": 5,
+     "q50_mw": 69.8,
+     "vento_ms": 9.5,
+     "dir_graus": 86,
+     "dir": "L"
+    },
+    {
+     "hora": 6,
+     "q50_mw": 64.7,
+     "vento_ms": 9.5,
+     "dir_graus": 87,
+     "dir": "L"
+    },
+    {
+     "hora": 7,
+     "q50_mw": 55.6,
+     "vento_ms": 9.6,
+     "dir_graus": 91,
+     "dir": "L"
+    },
+    {
+     "hora": 8,
+     "q50_mw": 47.1,
+     "vento_ms": 9.5,
+     "dir_graus": 94,
+     "dir": "L"
+    },
+    {
+     "hora": 9,
+     "q50_mw": 41.4,
+     "vento_ms": 10.1,
+     "dir_graus": 92,
+     "dir": "L"
+    },
+    {
+     "hora": 10,
+     "q50_mw": 35.2,
+     "vento_ms": 9.1,
+     "dir_graus": 94,
+     "dir": "L"
+    },
+    {
+     "hora": 11,
+     "q50_mw": 28.0,
+     "vento_ms": 7.6,
+     "dir_graus": 99,
+     "dir": "L"
+    },
+    {
+     "hora": 12,
+     "q50_mw": 23.4,
+     "vento_ms": 7.2,
+     "dir_graus": 101,
+     "dir": "L"
+    },
+    {
+     "hora": 13,
+     "q50_mw": 22.9,
+     "vento_ms": 7.2,
+     "dir_graus": 102,
+     "dir": "ESE"
+    },
+    {
+     "hora": 14,
+     "q50_mw": 24.8,
+     "vento_ms": 7.3,
+     "dir_graus": 99,
+     "dir": "L"
+    },
+    {
      "hora": 15,
-     "q50_mw": 22.3,
-     "vento_ms": 5.8,
-     "dir_graus": 79,
+     "q50_mw": 23.1,
+     "vento_ms": 6.6,
+     "dir_graus": 97,
      "dir": "L"
     },
     {
      "hora": 16,
-     "q50_mw": 18.3,
-     "vento_ms": 4.8,
-     "dir_graus": 90,
+     "q50_mw": 20.1,
+     "vento_ms": 6.5,
+     "dir_graus": 96,
      "dir": "L"
     },
     {
      "hora": 17,
-     "q50_mw": 16.3,
-     "vento_ms": 6.5,
-     "dir_graus": 325,
-     "dir": "NO"
+     "q50_mw": 15.7,
+     "vento_ms": 5.7,
+     "dir_graus": 98,
+     "dir": "L"
     },
     {
      "hora": 18,
-     "q50_mw": 29.7,
-     "vento_ms": 6.7,
-     "dir_graus": 41,
-     "dir": "NE"
+     "q50_mw": 21.2,
+     "vento_ms": 1.6,
+     "dir_graus": 99,
+     "dir": "L"
     },
     {
      "hora": 19,
-     "q50_mw": 46.9,
-     "vento_ms": 6.8,
-     "dir_graus": 35,
-     "dir": "NE"
+     "q50_mw": 32.7,
+     "vento_ms": 3.4,
+     "dir_graus": 138,
+     "dir": "SE"
     },
     {
      "hora": 20,
-     "q50_mw": 46.1,
-     "vento_ms": 6.4,
-     "dir_graus": 36,
+     "q50_mw": 35.9,
+     "vento_ms": 4.9,
+     "dir_graus": 46,
      "dir": "NE"
     },
     {
      "hora": 21,
-     "q50_mw": 50.6,
-     "vento_ms": 7.9,
-     "dir_graus": 45,
+     "q50_mw": 43.8,
+     "vento_ms": 6.2,
+     "dir_graus": 44,
      "dir": "NE"
     },
     {
      "hora": 22,
-     "q50_mw": 57.2,
-     "vento_ms": 7.4,
-     "dir_graus": 49,
+     "q50_mw": 47.2,
+     "vento_ms": 6.3,
+     "dir_graus": 42,
      "dir": "NE"
     },
     {
      "hora": 23,
-     "q50_mw": 59.7,
-     "vento_ms": 7.8,
-     "dir_graus": 63,
-     "dir": "ENE"
+     "q50_mw": 49.2,
+     "vento_ms": 6.5,
+     "dir_graus": 46,
+     "dir": "NE"
     }
    ],
    "rosa": {
@@ -213,32 +213,32 @@
      {
       "setor": "NE",
       "graus": 45.0,
-      "horas": 5,
-      "pct": 20.8
+      "horas": 4,
+      "pct": 16.7
      },
      {
       "setor": "ENE",
       "graus": 67.5,
-      "horas": 6,
-      "pct": 25.0
+      "horas": 2,
+      "pct": 8.3
      },
      {
       "setor": "L",
       "graus": 90.0,
-      "horas": 12,
-      "pct": 50.0
+      "horas": 16,
+      "pct": 66.7
      },
      {
       "setor": "ESE",
       "graus": 112.5,
-      "horas": 0,
-      "pct": 0.0
+      "horas": 1,
+      "pct": 4.2
      },
      {
       "setor": "SE",
       "graus": 135.0,
-      "horas": 0,
-      "pct": 0.0
+      "horas": 1,
+      "pct": 4.2
      },
      {
       "setor": "SSE",
@@ -285,8 +285,8 @@
      {
       "setor": "NO",
       "graus": 315.0,
-      "horas": 1,
-      "pct": 4.2
+      "horas": 0,
+      "pct": 0.0
      },
      {
       "setor": "NNO",
@@ -298,230 +298,230 @@
     "predominante": {
      "setor": "L",
      "nome": "leste",
-     "pct": 50.0
+     "pct": 66.7
     }
    },
    "comparacao": {
-    "referencia": "hoje_previsto",
-    "data_ref": "2026-11-27",
-    "ref_mwh": 1060.5,
-    "variacao_pct": 0.42,
-    "vento_ref_medio_ms": 7.2,
-    "vento_variacao_pct": 1.8,
-    "ontem_realizado_mwh": 1129.6
+    "referencia": "ontem_realizado",
+    "data_ref": "2026-12-07",
+    "ref_mwh": 1025.5,
+    "variacao_pct": -0.77,
+    "vento_ref_medio_ms": 8.7,
+    "vento_variacao_pct": -16.6,
+    "ontem_realizado_mwh": 1025.5
    },
    "variaveis": [
     {
      "nome": "Vento previsto a 100 m",
-     "impacto_mw": 2.67,
-     "efeito_medio_mw": 2.01,
+     "impacto_mw": 2.73,
+     "efeito_medio_mw": 1.18,
      "efeito": "aumenta"
     },
     {
      "nome": "Radiação solar prevista",
-     "impacto_mw": 0.94,
-     "efeito_medio_mw": -0.12,
+     "impacto_mw": 0.87,
+     "efeito_medio_mw": -0.06,
      "efeito": "reduz"
     },
     {
-     "nome": "El Niño / La Niña (defasado)",
-     "impacto_mw": 0.7,
-     "efeito_medio_mw": 0.7,
+     "nome": "Época do ano",
+     "impacto_mw": 0.44,
+     "efeito_medio_mw": 0.44,
      "efeito": "aumenta"
     },
     {
-     "nome": "Claridade de ontem",
-     "impacto_mw": 0.5,
-     "efeito_medio_mw": -0.5,
-     "efeito": "reduz"
+     "nome": "Hora do dia",
+     "impacto_mw": 0.41,
+     "efeito_medio_mw": 0.02,
+     "efeito": "neutro"
     }
    ],
    "reconstrucao_erro_max_mw": 0.0,
-   "frase": "Em 28/11 deve gerar cerca de 1.065 MWh, parecido com hoje (+0 %). Pesam mais na previsão: vento previsto a 100 m, radiação solar prevista, el niño / la niña (defasado)."
+   "frase": "Em 09/12 deve gerar cerca de 1.018 MWh, parecido com ontem (-1 %). Pesam mais na previsão: vento previsto a 100 m, radiação solar prevista, época do ano."
   },
   "malhadinha": {
    "nome": "Complexo Bons Ventos da Serra - Malhadinha 1",
    "capacidade_mw": 23.1,
-   "data_alvo": "2026-11-28",
+   "data_alvo": "2026-12-09",
    "geracao": {
-    "amanha_mwh": 304.6,
-    "pico_mw": 19.8,
-    "hora_pico": 23
+    "amanha_mwh": 288.7,
+    "pico_mw": 19.0,
+    "hora_pico": 3
    },
    "vento": {
     "fonte": "GFS (modelo meteorológico global americano, via Open-Meteo), média horária a 100 m",
-    "media_ms": 7.4,
-    "max_ms": 10.4,
-    "min_ms": 4.8
+    "media_ms": 7.3,
+    "max_ms": 10.1,
+    "min_ms": 1.6
    },
    "horas": [
     {
      "hora": 0,
-     "q50_mw": 17.4,
-     "vento_ms": 7.4,
-     "dir_graus": 64,
-     "dir": "ENE"
-    },
-    {
-     "hora": 1,
-     "q50_mw": 17.2,
-     "vento_ms": 7.2,
-     "dir_graus": 67,
-     "dir": "ENE"
-    },
-    {
-     "hora": 2,
-     "q50_mw": 17.0,
-     "vento_ms": 6.3,
-     "dir_graus": 66,
-     "dir": "ENE"
-    },
-    {
-     "hora": 3,
-     "q50_mw": 17.4,
-     "vento_ms": 6.7,
-     "dir_graus": 73,
-     "dir": "ENE"
-    },
-    {
-     "hora": 4,
-     "q50_mw": 17.3,
-     "vento_ms": 5.8,
+     "q50_mw": 18.5,
+     "vento_ms": 7.3,
      "dir_graus": 72,
      "dir": "ENE"
     },
     {
-     "hora": 5,
-     "q50_mw": 17.5,
-     "vento_ms": 6.2,
-     "dir_graus": 80,
-     "dir": "L"
+     "hora": 1,
+     "q50_mw": 18.3,
+     "vento_ms": 7.7,
+     "dir_graus": 76,
+     "dir": "ENE"
     },
     {
-     "hora": 6,
-     "q50_mw": 16.3,
-     "vento_ms": 7.8,
+     "hora": 2,
+     "q50_mw": 18.4,
+     "vento_ms": 8.1,
      "dir_graus": 79,
      "dir": "L"
     },
     {
-     "hora": 7,
-     "q50_mw": 14.5,
-     "vento_ms": 10.0,
-     "dir_graus": 80,
-     "dir": "L"
-    },
-    {
-     "hora": 8,
-     "q50_mw": 11.3,
-     "vento_ms": 10.4,
-     "dir_graus": 87,
-     "dir": "L"
-    },
-    {
-     "hora": 9,
-     "q50_mw": 9.2,
-     "vento_ms": 10.4,
-     "dir_graus": 87,
-     "dir": "L"
-    },
-    {
-     "hora": 10,
-     "q50_mw": 6.6,
-     "vento_ms": 9.4,
-     "dir_graus": 87,
-     "dir": "L"
-    },
-    {
-     "hora": 11,
-     "q50_mw": 5.9,
+     "hora": 3,
+     "q50_mw": 19.0,
      "vento_ms": 7.9,
      "dir_graus": 84,
      "dir": "L"
     },
     {
-     "hora": 12,
-     "q50_mw": 5.0,
-     "vento_ms": 7.4,
-     "dir_graus": 87,
-     "dir": "L"
-    },
-    {
-     "hora": 13,
-     "q50_mw": 5.1,
-     "vento_ms": 7.0,
-     "dir_graus": 87,
-     "dir": "L"
-    },
-    {
-     "hora": 14,
-     "q50_mw": 5.7,
-     "vento_ms": 6.9,
+     "hora": 4,
+     "q50_mw": 18.7,
+     "vento_ms": 8.9,
      "dir_graus": 85,
      "dir": "L"
     },
     {
-     "hora": 15,
+     "hora": 5,
+     "q50_mw": 18.6,
+     "vento_ms": 9.5,
+     "dir_graus": 86,
+     "dir": "L"
+    },
+    {
+     "hora": 6,
+     "q50_mw": 17.0,
+     "vento_ms": 9.5,
+     "dir_graus": 87,
+     "dir": "L"
+    },
+    {
+     "hora": 7,
+     "q50_mw": 13.0,
+     "vento_ms": 9.6,
+     "dir_graus": 91,
+     "dir": "L"
+    },
+    {
+     "hora": 8,
+     "q50_mw": 10.1,
+     "vento_ms": 9.5,
+     "dir_graus": 94,
+     "dir": "L"
+    },
+    {
+     "hora": 9,
+     "q50_mw": 8.4,
+     "vento_ms": 10.1,
+     "dir_graus": 92,
+     "dir": "L"
+    },
+    {
+     "hora": 10,
+     "q50_mw": 6.7,
+     "vento_ms": 9.1,
+     "dir_graus": 94,
+     "dir": "L"
+    },
+    {
+     "hora": 11,
+     "q50_mw": 6.0,
+     "vento_ms": 7.6,
+     "dir_graus": 99,
+     "dir": "L"
+    },
+    {
+     "hora": 12,
+     "q50_mw": 5.5,
+     "vento_ms": 7.2,
+     "dir_graus": 101,
+     "dir": "L"
+    },
+    {
+     "hora": 13,
      "q50_mw": 5.4,
-     "vento_ms": 5.8,
-     "dir_graus": 79,
+     "vento_ms": 7.2,
+     "dir_graus": 102,
+     "dir": "ESE"
+    },
+    {
+     "hora": 14,
+     "q50_mw": 5.8,
+     "vento_ms": 7.3,
+     "dir_graus": 99,
+     "dir": "L"
+    },
+    {
+     "hora": 15,
+     "q50_mw": 6.0,
+     "vento_ms": 6.6,
+     "dir_graus": 97,
      "dir": "L"
     },
     {
      "hora": 16,
-     "q50_mw": 6.2,
-     "vento_ms": 4.8,
-     "dir_graus": 90,
+     "q50_mw": 6.1,
+     "vento_ms": 6.5,
+     "dir_graus": 96,
      "dir": "L"
     },
     {
      "hora": 17,
-     "q50_mw": 7.4,
-     "vento_ms": 6.5,
-     "dir_graus": 325,
-     "dir": "NO"
+     "q50_mw": 5.5,
+     "vento_ms": 5.7,
+     "dir_graus": 98,
+     "dir": "L"
     },
     {
      "hora": 18,
-     "q50_mw": 9.5,
-     "vento_ms": 6.7,
-     "dir_graus": 41,
-     "dir": "NE"
+     "q50_mw": 5.1,
+     "vento_ms": 1.6,
+     "dir_graus": 99,
+     "dir": "L"
     },
     {
      "hora": 19,
-     "q50_mw": 15.5,
-     "vento_ms": 6.8,
-     "dir_graus": 35,
-     "dir": "NE"
+     "q50_mw": 9.6,
+     "vento_ms": 3.4,
+     "dir_graus": 138,
+     "dir": "SE"
     },
     {
      "hora": 20,
-     "q50_mw": 18.4,
-     "vento_ms": 6.4,
-     "dir_graus": 36,
+     "q50_mw": 13.3,
+     "vento_ms": 4.9,
+     "dir_graus": 46,
      "dir": "NE"
     },
     {
      "hora": 21,
-     "q50_mw": 19.2,
-     "vento_ms": 7.9,
-     "dir_graus": 45,
+     "q50_mw": 17.5,
+     "vento_ms": 6.2,
+     "dir_graus": 44,
      "dir": "NE"
     },
     {
      "hora": 22,
-     "q50_mw": 19.6,
-     "vento_ms": 7.4,
-     "dir_graus": 49,
+     "q50_mw": 18.2,
+     "vento_ms": 6.3,
+     "dir_graus": 42,
      "dir": "NE"
     },
     {
      "hora": 23,
-     "q50_mw": 19.8,
-     "vento_ms": 7.8,
-     "dir_graus": 63,
-     "dir": "ENE"
+     "q50_mw": 17.9,
+     "vento_ms": 6.5,
+     "dir_graus": 46,
+     "dir": "NE"
     }
    ],
    "rosa": {
@@ -543,32 +543,32 @@
      {
       "setor": "NE",
       "graus": 45.0,
-      "horas": 5,
-      "pct": 20.8
+      "horas": 4,
+      "pct": 16.7
      },
      {
       "setor": "ENE",
       "graus": 67.5,
-      "horas": 6,
-      "pct": 25.0
+      "horas": 2,
+      "pct": 8.3
      },
      {
       "setor": "L",
       "graus": 90.0,
-      "horas": 12,
-      "pct": 50.0
+      "horas": 16,
+      "pct": 66.7
      },
      {
       "setor": "ESE",
       "graus": 112.5,
-      "horas": 0,
-      "pct": 0.0
+      "horas": 1,
+      "pct": 4.2
      },
      {
       "setor": "SE",
       "graus": 135.0,
-      "horas": 0,
-      "pct": 0.0
+      "horas": 1,
+      "pct": 4.2
      },
      {
       "setor": "SSE",
@@ -615,8 +615,8 @@
      {
       "setor": "NO",
       "graus": 315.0,
-      "horas": 1,
-      "pct": 4.2
+      "horas": 0,
+      "pct": 0.0
      },
      {
       "setor": "NNO",
@@ -628,46 +628,46 @@
     "predominante": {
      "setor": "L",
      "nome": "leste",
-     "pct": 50.0
+     "pct": 66.7
     }
    },
    "comparacao": {
-    "referencia": "hoje_previsto",
-    "data_ref": "2026-11-27",
-    "ref_mwh": 282.9,
-    "variacao_pct": 7.69,
-    "vento_ref_medio_ms": 7.2,
-    "vento_variacao_pct": 1.8,
-    "ontem_realizado_mwh": 239.4
+    "referencia": "ontem_realizado",
+    "data_ref": "2026-12-07",
+    "ref_mwh": 374.1,
+    "variacao_pct": -22.84,
+    "vento_ref_medio_ms": 8.7,
+    "vento_variacao_pct": -16.6,
+    "ontem_realizado_mwh": 374.1
    },
    "variaveis": [
     {
      "nome": "Vento previsto a 100 m",
-     "impacto_mw": 0.58,
-     "efeito_medio_mw": 0.49,
+     "impacto_mw": 0.53,
+     "efeito_medio_mw": 0.2,
      "efeito": "aumenta"
     },
     {
      "nome": "Radiação solar prevista",
-     "impacto_mw": 0.49,
-     "efeito_medio_mw": -0.03,
+     "impacto_mw": 0.44,
+     "efeito_medio_mw": -0.01,
      "efeito": "neutro"
     },
     {
      "nome": "Geração de ontem nesta hora",
-     "impacto_mw": 0.24,
-     "efeito_medio_mw": 0.04,
-     "efeito": "neutro"
+     "impacto_mw": 0.35,
+     "efeito_medio_mw": 0.27,
+     "efeito": "aumenta"
     },
     {
      "nome": "Época do ano",
-     "impacto_mw": 0.08,
-     "efeito_medio_mw": 0.08,
+     "impacto_mw": 0.26,
+     "efeito_medio_mw": 0.26,
      "efeito": "aumenta"
     }
    ],
    "reconstrucao_erro_max_mw": 0.0,
-   "frase": "Em 28/11 deve gerar cerca de 305 MWh, parecido com hoje (+8 %). Pesam mais na previsão: vento previsto a 100 m, radiação solar prevista, geração de ontem nesta hora."
+   "frase": "Em 09/12 deve gerar 23 % menos que ontem, porque o vento cai à tarde (de 9 para 2 m/s entre 10h e 18h). Pesam mais na previsão: vento previsto a 100 m, radiação solar prevista, geração de ontem nesta hora."
   }
  }
 }

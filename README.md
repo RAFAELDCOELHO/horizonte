@@ -53,16 +53,16 @@ Na RMSE normalizada, a nossa menos a da programação do ONS dá −1,33 pp [−
 
 Uma semana de previsão (27/08 a 02/09/2025, backtest): a linha azul é a mediana, a faixa é o intervalo de 80 %, a linha preta é o que o ONS mediu e a área hachurada é o corte do ONS. A semana não foi escolhida a dedo: a regra está fixada em `week_data`, em `scripts/paper_figures.py`.
 
-**O placar ao vivo é mais modesto, e é o que vale.** Desde 13/10/2026 cada previsão é gravada e pontuada contra o realizado. Posição dos arquivos desta cópia (última emissão pontuada: 24/11/2026 no NE e 25/11/2026 nas usinas; [`data/forecasts/scoreboard.md`](data/forecasts/scoreboard.md), [`data/forecasts/plants/scoreboard.json`](data/forecasts/plants/scoreboard.json)):
+**O placar ao vivo é mais modesto, e é o que vale.** Desde 13/10/2026 cada previsão é gravada e pontuada contra o realizado. Posição dos arquivos desta cópia (última emissão pontuada: 03/12/2026 no NE e 04/12/2026 nas usinas; [`data/forecasts/scoreboard.md`](data/forecasts/scoreboard.md), [`data/forecasts/plants/scoreboard.json`](data/forecasts/plants/scoreboard.json)):
 
 | Série | Dias pontuados | Skill contra repetir ontem | Cobertura da faixa de 80 % |
 |---|---|---|---|
-| NE eólica | 41 | 0,5705 | 0,7602 |
-| NE solar | 41 | 0,4459 | 0,7523 |
-| Cacimbas (janela de 90 dias) | 40 | 0,3393 | 0,7542 |
-| Malhadinha (janela de 90 dias) | 40 | 0,3890 | 0,7667 |
+| NE eólica | 48 | 0,5636 | 0,7613 |
+| NE solar | 48 | 0,4653 | 0,7628 |
+| Cacimbas (janela de 90 dias) | 48 | 0,3182 | 0,7561 |
+| Malhadinha (janela de 90 dias) | 48 | 0,3593 | 0,7639 |
 
-A faixa ao vivo cobre menos que os 80 % prometidos em todas as séries, e 40 dias é pouco: o próprio repositório só chama de estável uma janela com 90 dias ou mais. O diagnóstico H112, feito quando havia 9 a 10 dias de placar, não achou defeito no calibrador e aponta a oscilação do corte do ONS ([`docs/results/live_coverage_diag.md`](docs/results/live_coverage_diag.md)).
+A faixa ao vivo cobre menos que os 80 % prometidos em todas as séries, e 48 dias é pouco: o próprio repositório só chama de estável uma janela com 90 dias ou mais. O diagnóstico H112, feito quando havia 9 a 10 dias de placar, não achou defeito no calibrador e aponta a oscilação do corte do ONS ([`docs/results/live_coverage_diag.md`](docs/results/live_coverage_diag.md)).
 
 <p align="center">
   <img alt="Skill contra a persistência por série, em 2025, 2026 e no período todo, com IC de 95 %" src="docs/img/skill_by_series.png" width="760">

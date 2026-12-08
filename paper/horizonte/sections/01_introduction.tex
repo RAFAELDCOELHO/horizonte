@@ -15,7 +15,7 @@ a forecaster who predicts the weather well can still be wrong by gigawatts.
 
 This report describes Horizonte, a forecasting service that issues, every day at 13:00 Brasília
 time (BRT, UTC$-3$), a probabilistic forecast of hourly generation for the next day (D+1, 00--23\,h)
-for the NE wind and NE solar aggregates and for two wind plants in Ceará, Cacimbas (\hzCapCacimbas\,MW) and
+for the NE wind and NE solar aggregates and, as a case study, for two wind plants in Ceará, Cacimbas (\hzCapCacimbas\,MW) and
 Malhadinha~1 (\hzCapMalhadinha\,MW). The model is deliberately ordinary: quantile gradient boosting on three
 public weather models, a small ensemble for the plants, a recent-bias correction and a conformal
 calibration step (\cref{sec:method}). What we think is worth reporting is the \emph{protocol} around it

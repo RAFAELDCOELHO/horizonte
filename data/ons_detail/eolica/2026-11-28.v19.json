@@ -1,0 +1,11 @@
+{
+ "source": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_detail_tm/RESTRICAO_COFF_EOLICA_DETAIL_2026_11.parquet",
+ "last_modified": "Sun, 29 Nov 2026 22:08:06 GMT",
+ "etag": "\"4074d7b4c4e1305cdefe5d431551bb41-3\"",
+ "sha256": "01118895f386c6235d53445546ea0642f3396205851a9b65571732a6e2bc6550",
+ "bytes": 12146277,
+ "fetched_utc": "2026-11-29T23:45:38+00:00",
+ "rows": 46848,
+ "plants": 976,
+ "identical_to_first": true
+}

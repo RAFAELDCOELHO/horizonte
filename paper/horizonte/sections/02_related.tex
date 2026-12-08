@@ -17,7 +17,12 @@ ensemble combines it with an analog ensemble \citep{delle2013probabilistic}, N-H
 we tested and did not adopt include ensemble model output statistics fitted by minimum CRPS
 \citep{gneiting2005emos}, Bernstein online aggregation (BOA, \citealp{wintenberger2017optimal}) in the
 spirit of CRPS learning \citep{berrisch2023crps}, and a Schaake-shuffle-type copula for daily-energy
-scenarios \citep{clark2004schaake}.
+scenarios \citep{clark2004schaake}. With Brazilian data, \citet{ruas2022multiquantile} estimate a grid
+of quantiles jointly in one linear programme, with adaLASSO covariate selection and a Lipschitz penalty
+on the first derivative of the coefficients across quantiles, and test it on two years of hourly power
+from a wind farm in the Northeast of Brazil, one and four hours ahead, with the last 48 hours as
+covariates. Our LightGBM instead fits one model per quantile, and a conformal step sets the band; the
+horizon is the next day, driven by three NWP centres and scored live under pre-registration.
 
 \paragraph{Conformal calibration.} Split conformal prediction \citep{vovk2005algorithmic} gives
 finite-sample coverage under exchangeability, which time series violate. Adaptive conformal inference

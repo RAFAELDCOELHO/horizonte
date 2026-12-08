@@ -672,7 +672,7 @@
    },
    "ao_vivo": {
     "primeiro_dia": "2026-10-14",
-    "ultimo_dia": "2026-11-25",
+    "ultimo_dia": "2026-12-04",
     "janelas": [
      {
       "janela": 30,
@@ -681,195 +681,196 @@
       "rotulo": null,
       "dias_por_modelo": {
        "desconhecido": 1,
-       "multi": 29
+       "gfs": 2,
+       "multi": 27
       },
       "com_corte": {
        "n_dias": 30,
        "n_horas": 720,
        "rmse_mw": {
-        "nossa": 15.519,
-        "ons_previsao": 16.761,
-        "ons_programado": 16.395,
-        "persistencia": 23.124
+        "nossa": 15.742,
+        "ons_previsao": 17.324,
+        "ons_programado": 16.359,
+        "persistencia": 21.346
        },
        "mae_mw": {
-        "nossa": 12.109,
-        "ons_previsao": 13.007,
-        "ons_programado": 12.85,
-        "persistencia": 17.934
+        "nossa": 12.375,
+        "ons_previsao": 13.522,
+        "ons_programado": 12.809,
+        "persistencia": 16.64
        },
        "vies_mw": {
-        "nossa": -2.389,
-        "ons_previsao": 0.077,
-        "ons_programado": -3.773,
-        "persistencia": -1.515
+        "nossa": -0.925,
+        "ons_previsao": 1.956,
+        "ons_programado": -1.793,
+        "persistencia": -0.83
        },
        "erro_energia_dia_mwh": {
         "n_dias": 30,
-        "nossa": 159.5,
-        "ons_previsao": 155.4,
-        "ons_programado": 190.3,
-        "persistencia": 260.2
+        "nossa": 176.8,
+        "ons_previsao": 167.9,
+        "ons_programado": 178.0,
+        "persistencia": 207.8
        },
        "skill_vs_ons_previsao": {
-        "valor": 0.074,
+        "valor": 0.091,
         "ic95": [
-         0.031,
-         0.146
+         0.045,
+         0.126
         ]
        },
        "skill_vs_ons_programado": {
-        "valor": 0.053,
+        "valor": 0.038,
         "ic95": [
-         -0.009,
-         0.12
+         -0.022,
+         0.093
         ]
        },
        "skill_vs_persistencia": {
-        "valor": 0.329,
+        "valor": 0.263,
         "ic95": [
-         0.251,
-         0.392
+         0.215,
+         0.322
         ]
        },
        "ganhamos": true,
-       "pct_dias_vencidos": 56.7
+       "pct_dias_vencidos": 63.3
       },
       "sem_corte": {
        "n_dias": 30,
-       "n_horas": 502,
+       "n_horas": 475,
        "rmse_mw": {
-        "nossa": 15.329,
-        "ons_previsao": 15.398,
-        "ons_programado": 15.587,
-        "persistencia": 22.27
+        "nossa": 15.017,
+        "ons_previsao": 15.553,
+        "ons_programado": 15.67,
+        "persistencia": 19.797
        },
        "mae_mw": {
-        "nossa": 12.076,
-        "ons_previsao": 12.2,
-        "ons_programado": 12.322,
-        "persistencia": 17.539
+        "nossa": 11.853,
+        "ons_previsao": 12.463,
+        "ons_programado": 12.531,
+        "persistencia": 15.727
        },
        "vies_mw": {
-        "nossa": -3.02,
-        "ons_previsao": -2.781,
-        "ons_programado": -3.129,
-        "persistencia": -2.853
+        "nossa": -1.553,
+        "ons_previsao": -0.963,
+        "ons_programado": -1.099,
+        "persistencia": -1.397
        },
        "erro_energia_dia_mwh": {
-        "n_dias": 1,
-        "nossa": 92.4,
-        "ons_previsao": 25.0,
-        "ons_programado": 15.5,
-        "persistencia": 372.9
+        "n_dias": 0,
+        "nossa": null,
+        "ons_previsao": null,
+        "ons_programado": null,
+        "persistencia": null
        },
        "skill_vs_ons_previsao": {
-        "valor": 0.004,
+        "valor": 0.034,
         "ic95": [
-         -0.037,
-         0.054
+         -0.02,
+         0.062
         ]
        },
        "skill_vs_ons_programado": {
-        "valor": 0.017,
+        "valor": 0.042,
         "ic95": [
-         -0.027,
-         0.064
+         -0.01,
+         0.071
         ]
        },
        "skill_vs_persistencia": {
-        "valor": 0.312,
+        "valor": 0.241,
         "ic95": [
-         0.255,
-         0.37
+         0.209,
+         0.299
         ]
        },
        "ganhamos": false,
-       "pct_dias_vencidos": 50.0
+       "pct_dias_vencidos": 60.0
       }
      },
      {
       "janela": 90,
-      "n_dias": 40,
+      "n_dias": 48,
       "estado": "acumulando",
-      "rotulo": "acumulando 40 de 90",
+      "rotulo": "acumulando 48 de 90",
       "dias_por_modelo": {
-       "desconhecido": 1,
-       "gfs": 2,
-       "multi": 37
+       "desconhecido": 2,
+       "gfs": 4,
+       "multi": 42
       },
       "com_corte": {
-       "n_dias": 40,
-       "n_horas": 960,
+       "n_dias": 48,
+       "n_horas": 1152,
        "rmse_mw": {
-        "nossa": 15.553,
-        "ons_previsao": 17.411,
-        "ons_programado": 16.805,
-        "persistencia": 23.539
+        "nossa": 15.523,
+        "ons_previsao": 17.418,
+        "ons_programado": 16.518,
+        "persistencia": 22.77
        },
        "mae_mw": {
-        "nossa": 12.015,
-        "ons_previsao": 13.106,
-        "ons_programado": 12.879,
-        "persistencia": 18.105
+        "nossa": 12.065,
+        "ons_previsao": 13.111,
+        "ons_programado": 12.62,
+        "persistencia": 17.565
        },
        "vies_mw": {
-        "nossa": -1.575,
-        "ons_previsao": 1.221,
-        "ons_programado": -2.77,
-        "persistencia": -0.76
+        "nossa": -0.783,
+        "ons_previsao": 2.212,
+        "ons_programado": -1.489,
+        "persistencia": -0.372
        },
        "erro_energia_dia_mwh": {
-        "n_dias": 40,
-        "nossa": 152.0,
-        "ons_previsao": 156.6,
-        "ons_programado": 184.9,
-        "persistencia": 267.1
+        "n_dias": 48,
+        "nossa": 157.2,
+        "ons_previsao": 160.6,
+        "ons_programado": 175.5,
+        "persistencia": 240.6
        },
        "skill_vs_ons_previsao": {
-        "valor": 0.107,
+        "valor": 0.109,
         "ic95": [
-         0.06,
-         0.162
+         0.07,
+         0.156
         ]
        },
        "skill_vs_ons_programado": {
-        "valor": 0.074,
+        "valor": 0.06,
         "ic95": [
-         0.019,
-         0.128
+         0.015,
+         0.11
         ]
        },
        "skill_vs_persistencia": {
-        "valor": 0.339,
+        "valor": 0.318,
         "ic95": [
          0.275,
-         0.408
+         0.391
         ]
        },
        "ganhamos": true,
-       "pct_dias_vencidos": 57.5
+       "pct_dias_vencidos": 58.3
       },
       "sem_corte": {
-       "n_dias": 40,
-       "n_horas": 669,
+       "n_dias": 48,
+       "n_horas": 791,
        "rmse_mw": {
-        "nossa": 15.364,
-        "ons_previsao": 15.796,
-        "ons_programado": 15.934,
-        "persistencia": 22.018
+        "nossa": 15.163,
+        "ons_previsao": 15.622,
+        "ons_programado": 15.741,
+        "persistencia": 21.157
        },
        "mae_mw": {
-        "nossa": 11.976,
-        "ons_previsao": 12.207,
-        "ons_programado": 12.297,
-        "persistencia": 17.161
+        "nossa": 11.842,
+        "ons_previsao": 12.113,
+        "ons_programado": 12.189,
+        "persistencia": 16.558
        },
        "vies_mw": {
-        "nossa": -2.08,
-        "ons_previsao": -1.679,
-        "ons_programado": -1.989,
-        "persistencia": -1.43
+        "nossa": -1.377,
+        "ons_previsao": -0.778,
+        "ons_programado": -1.04,
+        "persistencia": -0.645
        },
        "erro_energia_dia_mwh": {
         "n_dias": 3,
@@ -879,121 +880,33 @@
         "persistencia": 216.4
        },
        "skill_vs_ons_previsao": {
-        "valor": 0.027,
+        "valor": 0.029,
         "ic95": [
-         -0.03,
-         0.072
+         -0.024,
+         0.066
         ]
        },
        "skill_vs_ons_programado": {
-        "valor": 0.036,
+        "valor": 0.037,
         "ic95": [
-         -0.018,
-         0.079
+         -0.013,
+         0.072
         ]
        },
        "skill_vs_persistencia": {
-        "valor": 0.302,
+        "valor": 0.283,
         "ic95": [
-         0.262,
-         0.365
+         0.248,
+         0.351
         ]
        },
        "ganhamos": false,
-       "pct_dias_vencidos": 55.0
+       "pct_dias_vencidos": 56.2
       }
      }
     ]
    },
    "serie_diaria": [
-    {
-     "dia": "2026-09-24",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 903.1,
-     "nossa_mwh": 934.4,
-     "nossa_gfs_mwh": 741.6,
-     "nossa_anterior_mwh": 729.0,
-     "ons_previsao_mwh": 1098.0,
-     "ons_programado_mwh": 1037.0
-    },
-    {
-     "dia": "2026-09-25",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 798.6,
-     "nossa_mwh": 1005.5,
-     "nossa_gfs_mwh": 886.1,
-     "nossa_anterior_mwh": 856.4,
-     "ons_previsao_mwh": 1098.5,
-     "ons_programado_mwh": 998.5
-    },
-    {
-     "dia": "2026-09-26",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 743.8,
-     "nossa_mwh": 919.2,
-     "nossa_gfs_mwh": 790.0,
-     "nossa_anterior_mwh": 794.8,
-     "ons_previsao_mwh": 1062.5,
-     "ons_programado_mwh": 895.0
-    },
-    {
-     "dia": "2026-09-27",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 578.1,
-     "nossa_mwh": 909.0,
-     "nossa_gfs_mwh": 587.4,
-     "nossa_anterior_mwh": 685.9,
-     "ons_previsao_mwh": 1113.0,
-     "ons_programado_mwh": 860.0
-    },
-    {
-     "dia": "2026-09-28",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 727.9,
-     "nossa_mwh": 1060.6,
-     "nossa_gfs_mwh": 881.0,
-     "nossa_anterior_mwh": 811.2,
-     "ons_previsao_mwh": 1130.0,
-     "ons_programado_mwh": 1045.5
-    },
-    {
-     "dia": "2026-09-29",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 862.1,
-     "nossa_mwh": 931.2,
-     "nossa_gfs_mwh": 793.5,
-     "nossa_anterior_mwh": 798.5,
-     "ons_previsao_mwh": 1097.5,
-     "ons_programado_mwh": 1054.5
-    },
-    {
-     "dia": "2026-09-30",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 1134.6,
-     "nossa_mwh": 1098.9,
-     "nossa_gfs_mwh": 831.6,
-     "nossa_anterior_mwh": 802.6,
-     "ons_previsao_mwh": 1201.5,
-     "ons_programado_mwh": 1160.5
-    },
-    {
-     "dia": "2026-10-01",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 1126.1,
-     "nossa_mwh": 1146.6,
-     "nossa_gfs_mwh": 847.6,
-     "nossa_anterior_mwh": 754.9,
-     "ons_previsao_mwh": 1212.5,
-     "ons_programado_mwh": 1198.0
-    },
     {
      "dia": "2026-10-02",
      "origem": "backtest",
@@ -1537,7 +1450,7 @@
      "dia": "2026-11-23",
      "origem": "ao_vivo",
      "modelo": "multi",
-     "real_mwh": 1521.1,
+     "real_mwh": 1522.3,
      "nossa_mwh": 1213.7,
      "nossa_gfs_mwh": null,
      "nossa_anterior_mwh": null,
@@ -1548,7 +1461,7 @@
      "dia": "2026-11-24",
      "origem": "ao_vivo",
      "modelo": "multi",
-     "real_mwh": 1563.3,
+     "real_mwh": 1563.7,
      "nossa_mwh": 1270.1,
      "nossa_gfs_mwh": null,
      "nossa_anterior_mwh": null,
@@ -1559,12 +1472,100 @@
      "dia": "2026-11-25",
      "origem": "ao_vivo",
      "modelo": "multi",
-     "real_mwh": 1168.0,
+     "real_mwh": 1167.5,
      "nossa_mwh": 1287.9,
      "nossa_gfs_mwh": null,
      "nossa_anterior_mwh": null,
      "ons_previsao_mwh": 1287.5,
      "ons_programado_mwh": 1280.0
+    },
+    {
+     "dia": "2026-11-27",
+     "origem": "ao_vivo",
+     "modelo": "multi",
+     "real_mwh": 1073.0,
+     "nossa_mwh": 1060.5,
+     "nossa_gfs_mwh": null,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 1093.0,
+     "ons_programado_mwh": 1093.0
+    },
+    {
+     "dia": "2026-11-28",
+     "origem": "ao_vivo",
+     "modelo": "multi",
+     "real_mwh": 956.0,
+     "nossa_mwh": 1065.0,
+     "nossa_gfs_mwh": null,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 1169.5,
+     "ons_programado_mwh": 1056.5
+    },
+    {
+     "dia": "2026-11-29",
+     "origem": "ao_vivo",
+     "modelo": "multi",
+     "real_mwh": 935.8,
+     "nossa_mwh": 1130.3,
+     "nossa_gfs_mwh": null,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 1200.0,
+     "ons_programado_mwh": 926.5
+    },
+    {
+     "dia": "2026-11-30",
+     "origem": "ao_vivo",
+     "modelo": "multi",
+     "real_mwh": 938.4,
+     "nossa_mwh": 1171.0,
+     "nossa_gfs_mwh": null,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 1225.5,
+     "ons_programado_mwh": 1195.5
+    },
+    {
+     "dia": "2026-12-01",
+     "origem": "ao_vivo",
+     "modelo": "multi",
+     "real_mwh": 944.1,
+     "nossa_mwh": 1161.4,
+     "nossa_gfs_mwh": null,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 1214.0,
+     "ons_programado_mwh": 1197.5
+    },
+    {
+     "dia": "2026-12-02",
+     "origem": "ao_vivo",
+     "modelo": "desconhecido",
+     "real_mwh": 1210.4,
+     "nossa_mwh": 968.0,
+     "nossa_gfs_mwh": null,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 1203.5,
+     "ons_programado_mwh": 1203.5
+    },
+    {
+     "dia": "2026-12-03",
+     "origem": "ao_vivo",
+     "modelo": "gfs",
+     "real_mwh": 849.7,
+     "nossa_mwh": 1133.4,
+     "nossa_gfs_mwh": 1133.4,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 1205.0,
+     "ons_programado_mwh": 1205.0
+    },
+    {
+     "dia": "2026-12-04",
+     "origem": "ao_vivo",
+     "modelo": "gfs",
+     "real_mwh": 1143.6,
+     "nossa_mwh": 972.4,
+     "nossa_gfs_mwh": 972.4,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 1118.0,
+     "ons_programado_mwh": 1118.0
     }
    ]
   },
@@ -2226,7 +2227,7 @@
    },
    "ao_vivo": {
     "primeiro_dia": "2026-10-14",
-    "ultimo_dia": "2026-11-25",
+    "ultimo_dia": "2026-12-04",
     "janelas": [
      {
       "janela": 30,
@@ -2235,195 +2236,196 @@
       "rotulo": null,
       "dias_por_modelo": {
        "desconhecido": 1,
-       "multi": 29
+       "gfs": 2,
+       "multi": 27
       },
       "com_corte": {
        "n_dias": 30,
        "n_horas": 720,
        "rmse_mw": {
-        "nossa": 3.683,
-        "ons_previsao": 4.688,
-        "ons_programado": 4.335,
-        "persistencia": 6.074
+        "nossa": 3.8,
+        "ons_previsao": 4.723,
+        "ons_programado": 4.271,
+        "persistencia": 5.847
        },
        "mae_mw": {
-        "nossa": 2.81,
-        "ons_previsao": 3.573,
-        "ons_programado": 3.34,
-        "persistencia": 4.391
+        "nossa": 2.898,
+        "ons_previsao": 3.574,
+        "ons_programado": 3.275,
+        "persistencia": 4.172
        },
        "vies_mw": {
-        "nossa": 0.079,
-        "ons_previsao": 0.475,
-        "ons_programado": -0.251,
-        "persistencia": -1.147
+        "nossa": 0.017,
+        "ons_previsao": 0.452,
+        "ons_programado": -0.273,
+        "persistencia": -1.335
        },
        "erro_energia_dia_mwh": {
         "n_dias": 30,
-        "nossa": 37.7,
-        "ons_previsao": 49.8,
-        "ons_programado": 54.1,
-        "persistencia": 81.1
+        "nossa": 37.8,
+        "ons_previsao": 49.1,
+        "ons_programado": 51.4,
+        "persistencia": 71.8
        },
        "skill_vs_ons_previsao": {
-        "valor": 0.214,
+        "valor": 0.195,
         "ic95": [
-         0.146,
-         0.306
+         0.121,
+         0.291
         ]
        },
        "skill_vs_ons_programado": {
-        "valor": 0.15,
+        "valor": 0.11,
         "ic95": [
-         0.072,
-         0.239
+         0.019,
+         0.243
         ]
        },
        "skill_vs_persistencia": {
-        "valor": 0.394,
+        "valor": 0.35,
         "ic95": [
-         0.284,
-         0.505
+         0.249,
+         0.486
         ]
        },
        "ganhamos": true,
-       "pct_dias_vencidos": 73.3
+       "pct_dias_vencidos": 76.7
       },
       "sem_corte": {
        "n_dias": 30,
-       "n_horas": 507,
+       "n_horas": 491,
        "rmse_mw": {
-        "nossa": 3.444,
-        "ons_previsao": 4.152,
-        "ons_programado": 4.241,
-        "persistencia": 6.244
+        "nossa": 3.57,
+        "ons_previsao": 4.141,
+        "ons_programado": 4.217,
+        "persistencia": 6.017
        },
        "mae_mw": {
-        "nossa": 2.631,
-        "ons_previsao": 3.281,
-        "ons_programado": 3.356,
-        "persistencia": 4.486
+        "nossa": 2.744,
+        "ons_previsao": 3.245,
+        "ons_programado": 3.309,
+        "persistencia": 4.245
        },
        "vies_mw": {
-        "nossa": -0.363,
-        "ons_previsao": -0.399,
-        "ons_programado": -0.499,
-        "persistencia": -1.794
+        "nossa": -0.569,
+        "ons_previsao": -0.421,
+        "ons_programado": -0.488,
+        "persistencia": -1.8
        },
        "erro_energia_dia_mwh": {
-        "n_dias": 1,
-        "nossa": 15.4,
-        "ons_previsao": 3.9,
-        "ons_programado": 3.9,
-        "persistencia": 72.3
+        "n_dias": 0,
+        "nossa": null,
+        "ons_previsao": null,
+        "ons_programado": null,
+        "persistencia": null
        },
        "skill_vs_ons_previsao": {
-        "valor": 0.171,
+        "valor": 0.138,
         "ic95": [
-         0.084,
-         0.292
-        ]
-       },
-       "skill_vs_ons_programado": {
-        "valor": 0.188,
-        "ic95": [
-         0.11,
-         0.296
-        ]
-       },
-       "skill_vs_persistencia": {
-        "valor": 0.448,
-        "ic95": [
-         0.309,
-         0.578
-        ]
-       },
-       "ganhamos": true,
-       "pct_dias_vencidos": 63.3
-      }
-     },
-     {
-      "janela": 90,
-      "n_dias": 40,
-      "estado": "acumulando",
-      "rotulo": "acumulando 40 de 90",
-      "dias_por_modelo": {
-       "desconhecido": 1,
-       "gfs": 2,
-       "multi": 37
-      },
-      "com_corte": {
-       "n_dias": 40,
-       "n_horas": 960,
-       "rmse_mw": {
-        "nossa": 3.647,
-        "ons_previsao": 4.68,
-        "ons_programado": 4.407,
-        "persistencia": 5.969
-       },
-       "mae_mw": {
-        "nossa": 2.749,
-        "ons_previsao": 3.566,
-        "ons_programado": 3.408,
-        "persistencia": 4.254
-       },
-       "vies_mw": {
-        "nossa": -0.099,
-        "ons_previsao": 0.034,
-        "ons_programado": -0.677,
-        "persistencia": -1.132
-       },
-       "erro_energia_dia_mwh": {
-        "n_dias": 40,
-        "nossa": 37.6,
-        "ons_previsao": 51.4,
-        "ons_programado": 56.9,
-        "persistencia": 73.5
-       },
-       "skill_vs_ons_previsao": {
-        "valor": 0.221,
-        "ic95": [
-         0.177,
+         0.025,
          0.288
         ]
        },
        "skill_vs_ons_programado": {
-        "valor": 0.172,
+        "valor": 0.153,
         "ic95": [
-         0.107,
-         0.238
+         0.045,
+         0.295
         ]
        },
        "skill_vs_persistencia": {
-        "valor": 0.389,
+        "valor": 0.407,
         "ic95": [
-         0.305,
-         0.478
+         0.244,
+         0.567
         ]
        },
        "ganhamos": true,
-       "pct_dias_vencidos": 77.5
+       "pct_dias_vencidos": 60.0
+      }
+     },
+     {
+      "janela": 90,
+      "n_dias": 48,
+      "estado": "acumulando",
+      "rotulo": "acumulando 48 de 90",
+      "dias_por_modelo": {
+       "desconhecido": 2,
+       "gfs": 4,
+       "multi": 42
       },
-      "sem_corte": {
-       "n_dias": 40,
-       "n_horas": 680,
+      "com_corte": {
+       "n_dias": 48,
+       "n_horas": 1152,
        "rmse_mw": {
-        "nossa": 3.448,
-        "ons_previsao": 4.223,
-        "ons_programado": 4.301,
-        "persistencia": 6.107
+        "nossa": 3.711,
+        "ons_previsao": 4.592,
+        "ons_programado": 4.28,
+        "persistencia": 5.793
        },
        "mae_mw": {
-        "nossa": 2.587,
-        "ons_previsao": 3.328,
-        "ons_programado": 3.396,
-        "persistencia": 4.262
+        "nossa": 2.8,
+        "ons_previsao": 3.487,
+        "ons_programado": 3.293,
+        "persistencia": 4.141
        },
        "vies_mw": {
-        "nossa": -0.547,
-        "ons_previsao": -0.868,
-        "ons_programado": -0.955,
-        "persistencia": -1.671
+        "nossa": -0.197,
+        "ons_previsao": -0.085,
+        "ons_programado": -0.751,
+        "persistencia": -1.107
+       },
+       "erro_energia_dia_mwh": {
+        "n_dias": 48,
+        "nossa": 37.1,
+        "ons_previsao": 48.6,
+        "ons_programado": 52.5,
+        "persistencia": 68.2
+       },
+       "skill_vs_ons_previsao": {
+        "valor": 0.192,
+        "ic95": [
+         0.149,
+         0.266
+        ]
+       },
+       "skill_vs_ons_programado": {
+        "valor": 0.133,
+        "ic95": [
+         0.061,
+         0.215
+        ]
+       },
+       "skill_vs_persistencia": {
+        "valor": 0.359,
+        "ic95": [
+         0.296,
+         0.458
+        ]
+       },
+       "ganhamos": true,
+       "pct_dias_vencidos": 75.0
+      },
+      "sem_corte": {
+       "n_dias": 48,
+       "n_horas": 809,
+       "rmse_mw": {
+        "nossa": 3.561,
+        "ons_previsao": 4.168,
+        "ons_programado": 4.234,
+        "persistencia": 5.923
+       },
+       "mae_mw": {
+        "nossa": 2.671,
+        "ons_previsao": 3.261,
+        "ons_programado": 3.318,
+        "persistencia": 4.129
+       },
+       "vies_mw": {
+        "nossa": -0.685,
+        "ons_previsao": -0.971,
+        "ons_programado": -1.044,
+        "persistencia": -1.483
        },
        "erro_energia_dia_mwh": {
         "n_dias": 3,
@@ -2433,121 +2435,33 @@
         "persistencia": 29.3
        },
        "skill_vs_ons_previsao": {
-        "valor": 0.184,
+        "valor": 0.145,
         "ic95": [
-         0.11,
-         0.27
+         0.073,
+         0.24
         ]
        },
        "skill_vs_ons_programado": {
-        "valor": 0.198,
+        "valor": 0.159,
         "ic95": [
-         0.129,
-         0.275
+         0.093,
+         0.248
         ]
        },
        "skill_vs_persistencia": {
-        "valor": 0.435,
+        "valor": 0.399,
         "ic95": [
-         0.316,
-         0.545
+         0.309,
+         0.529
         ]
        },
        "ganhamos": true,
-       "pct_dias_vencidos": 70.0
+       "pct_dias_vencidos": 64.6
       }
      }
     ]
    },
    "serie_diaria": [
-    {
-     "dia": "2026-09-24",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 275.8,
-     "nossa_mwh": 242.9,
-     "nossa_gfs_mwh": 232.5,
-     "nossa_anterior_mwh": 226.9,
-     "ons_previsao_mwh": 254.5,
-     "ons_programado_mwh": 248.0
-    },
-    {
-     "dia": "2026-09-25",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 229.2,
-     "nossa_mwh": 241.5,
-     "nossa_gfs_mwh": 257.6,
-     "nossa_anterior_mwh": 242.2,
-     "ons_previsao_mwh": 262.5,
-     "ons_programado_mwh": 247.0
-    },
-    {
-     "dia": "2026-09-26",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 204.9,
-     "nossa_mwh": 238.1,
-     "nossa_gfs_mwh": 240.1,
-     "nossa_anterior_mwh": 223.0,
-     "ons_previsao_mwh": 261.0,
-     "ons_programado_mwh": 230.5
-    },
-    {
-     "dia": "2026-09-27",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 224.0,
-     "nossa_mwh": 247.4,
-     "nossa_gfs_mwh": 196.5,
-     "nossa_anterior_mwh": 225.2,
-     "ons_previsao_mwh": 269.0,
-     "ons_programado_mwh": 221.5
-    },
-    {
-     "dia": "2026-09-28",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 244.7,
-     "nossa_mwh": 286.4,
-     "nossa_gfs_mwh": 253.2,
-     "nossa_anterior_mwh": 261.8,
-     "ons_previsao_mwh": 270.0,
-     "ons_programado_mwh": 250.0
-    },
-    {
-     "dia": "2026-09-29",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 283.8,
-     "nossa_mwh": 248.9,
-     "nossa_gfs_mwh": 231.8,
-     "nossa_anterior_mwh": 231.9,
-     "ons_previsao_mwh": 268.5,
-     "ons_programado_mwh": 258.5
-    },
-    {
-     "dia": "2026-09-30",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 301.3,
-     "nossa_mwh": 310.4,
-     "nossa_gfs_mwh": 232.8,
-     "nossa_anterior_mwh": 265.1,
-     "ons_previsao_mwh": 308.5,
-     "ons_programado_mwh": 299.0
-    },
-    {
-     "dia": "2026-10-01",
-     "origem": "backtest",
-     "modelo": "producao",
-     "real_mwh": 312.1,
-     "nossa_mwh": 325.3,
-     "nossa_gfs_mwh": 276.6,
-     "nossa_anterior_mwh": 263.3,
-     "ons_previsao_mwh": 289.5,
-     "ons_programado_mwh": 288.0
-    },
     {
      "dia": "2026-10-02",
      "origem": "backtest",
@@ -3091,7 +3005,7 @@
      "dia": "2026-11-23",
      "origem": "ao_vivo",
      "modelo": "multi",
-     "real_mwh": 394.3,
+     "real_mwh": 396.7,
      "nossa_mwh": 363.4,
      "nossa_gfs_mwh": null,
      "nossa_anterior_mwh": null,
@@ -3102,7 +3016,7 @@
      "dia": "2026-11-24",
      "origem": "ao_vivo",
      "modelo": "multi",
-     "real_mwh": 400.3,
+     "real_mwh": 402.3,
      "nossa_mwh": 368.1,
      "nossa_gfs_mwh": null,
      "nossa_anterior_mwh": null,
@@ -3113,12 +3027,100 @@
      "dia": "2026-11-25",
      "origem": "ao_vivo",
      "modelo": "multi",
-     "real_mwh": 251.8,
+     "real_mwh": 255.2,
      "nossa_mwh": 379.1,
      "nossa_gfs_mwh": null,
      "nossa_anterior_mwh": null,
      "ons_previsao_mwh": 385.0,
      "ons_programado_mwh": 383.5
+    },
+    {
+     "dia": "2026-11-27",
+     "origem": "ao_vivo",
+     "modelo": "multi",
+     "real_mwh": 274.7,
+     "nossa_mwh": 282.9,
+     "nossa_gfs_mwh": null,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 277.5,
+     "ons_programado_mwh": 277.5
+    },
+    {
+     "dia": "2026-11-28",
+     "origem": "ao_vivo",
+     "modelo": "multi",
+     "real_mwh": 307.7,
+     "nossa_mwh": 304.6,
+     "nossa_gfs_mwh": null,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 326.5,
+     "ons_programado_mwh": 303.5
+    },
+    {
+     "dia": "2026-11-29",
+     "origem": "ao_vivo",
+     "modelo": "multi",
+     "real_mwh": 282.1,
+     "nossa_mwh": 313.8,
+     "nossa_gfs_mwh": null,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 324.5,
+     "ons_programado_mwh": 271.0
+    },
+    {
+     "dia": "2026-11-30",
+     "origem": "ao_vivo",
+     "modelo": "multi",
+     "real_mwh": 325.4,
+     "nossa_mwh": 327.2,
+     "nossa_gfs_mwh": null,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 314.0,
+     "ons_programado_mwh": 308.0
+    },
+    {
+     "dia": "2026-12-01",
+     "origem": "ao_vivo",
+     "modelo": "multi",
+     "real_mwh": 355.9,
+     "nossa_mwh": 330.4,
+     "nossa_gfs_mwh": null,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 322.0,
+     "ons_programado_mwh": 318.5
+    },
+    {
+     "dia": "2026-12-02",
+     "origem": "ao_vivo",
+     "modelo": "desconhecido",
+     "real_mwh": 367.0,
+     "nossa_mwh": 300.4,
+     "nossa_gfs_mwh": null,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 304.5,
+     "ons_programado_mwh": 304.5
+    },
+    {
+     "dia": "2026-12-03",
+     "origem": "ao_vivo",
+     "modelo": "gfs",
+     "real_mwh": 273.6,
+     "nossa_mwh": 306.8,
+     "nossa_gfs_mwh": 306.8,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 287.0,
+     "ons_programado_mwh": 287.0
+    },
+    {
+     "dia": "2026-12-04",
+     "origem": "ao_vivo",
+     "modelo": "gfs",
+     "real_mwh": 393.5,
+     "nossa_mwh": 289.4,
+     "nossa_gfs_mwh": 289.4,
+     "nossa_anterior_mwh": null,
+     "ons_previsao_mwh": 302.0,
+     "ons_programado_mwh": 302.0
     }
    ]
   }

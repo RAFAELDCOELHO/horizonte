@@ -2,7 +2,7 @@
 
 **Veredito: publica** para malhadinha/amanha.
 
-Magnitude: o ganho em RMSE horario fica entre -6.0% e 4.1%, mesmo onde e `util` (negativo: a manha perde para a emissao anterior); e um refinamento, nao uma mudanca de patamar (so a rodada de NWP muda, sem observacao nova).
+Magnitude: o ganho em RMSE horario fica entre -6.0% e 4.0%, mesmo onde e `util` (negativo: a manha perde para a emissao anterior); e um refinamento, nao uma mudanca de patamar (so a rodada de NWP muda, sem observacao nova).
 
 Emissao as 06:30 BRT de D: resto de hoje (07-23 h) e amanha (00-23 h). Corte
 de observacao D-2 23:00; NWP = versao mais fresca de (1, 2) disponivel as
@@ -20,26 +20,26 @@ persistencia = mesma hora de D-2 (ultimo dia completo conhecido as 06:30).
 
 | usina | horizonte | NWP | dias | horas | RMSE manha (MW) | RMSE anterior (MW) | ganho (IC 95%) | ganho, IC por semana | skill vs persist. (IC 95%) | skill persist. da anterior | cobertura 80% | util |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| cacimbas | hoje 07-23 h | GFS+IFS+ICON | 647 | 10912 | 17.49 | 16.75 | -0.044 (-0.074, -0.021) | (-0.084, -0.011) | 0.280 (0.244, 0.308) | 0.310 | 0.801 | nao |
-| cacimbas | amanha | GFS+IFS+ICON | 646 | 15384 | 18.79 | 18.95 | 0.009 (-0.004, 0.022) | (-0.006, 0.019) | 0.298 (0.267, 0.325) | 0.292 | 0.801 | nao |
+| cacimbas | hoje 07-23 h | GFS+IFS+ICON | 647 | 10912 | 17.48 | 16.75 | -0.044 (-0.074, -0.021) | (-0.084, -0.011) | 0.280 (0.244, 0.308) | 0.310 | 0.800 | nao |
+| cacimbas | amanha | GFS+IFS+ICON | 646 | 15384 | 18.78 | 18.94 | 0.009 (-0.004, 0.022) | (-0.006, 0.019) | 0.298 (0.267, 0.325) | 0.292 | 0.801 | nao |
 | malhadinha | hoje 07-23 h | GFS+IFS+ICON | 647 | 10912 | 4.99 | 4.71 | -0.060 (-0.093, -0.032) | (-0.120, -0.017) | 0.249 (0.202, 0.285) | 0.291 | 0.801 | nao |
-| malhadinha | amanha | GFS+IFS+ICON | 646 | 15384 | 5.33 | 5.55 | 0.041 (0.028, 0.052) | (0.025, 0.056) | 0.272 (0.234, 0.304) | 0.241 | 0.798 | sim |
+| malhadinha | amanha | GFS+IFS+ICON | 646 | 15384 | 5.33 | 5.55 | 0.040 (0.028, 0.052) | (0.025, 0.055) | 0.271 (0.234, 0.304) | 0.241 | 0.799 | sim |
 
 ## Energia diaria (soma das horas do horizonte)
 
 | usina | horizonte | dias | RMSE manha (MWh) | RMSE anterior (MWh) | ganho (IC 95%) | banda 10/90 do residuo (MWh) |
 |---|---|---|---|---|---|---|
-| cacimbas | hoje | 640 | 178.5 | 169.9 | -0.050 (-0.111, -0.001) | -100 / 201 |
-| cacimbas | amanha | 638 | 252.1 | 257.0 | 0.019 (-0.013, 0.050) | -168 / 299 |
-| malhadinha | hoje | 640 | 52.9 | 50.6 | -0.046 (-0.094, 0.004) | -40 / 47 |
-| malhadinha | amanha | 638 | 76.5 | 83.2 | 0.081 (0.055, 0.107) | -38 / 81 |
+| cacimbas | hoje | 640 | 178.4 | 169.9 | -0.050 (-0.111, -0.001) | -128 / 227 |
+| cacimbas | amanha | 638 | 251.9 | 256.6 | 0.018 (-0.014, 0.049) | -178 / 308 |
+| malhadinha | hoje | 640 | 52.9 | 50.6 | -0.046 (-0.094, 0.004) | -47 / 34 |
+| malhadinha | amanha | 638 | 76.5 | 83.2 | 0.080 (0.055, 0.107) | -57 / 68 |
 
 ## Amanha contra a emissao das 13 h de D (referencia, posterior a manha)
 
 | usina | ganho da manha sobre a emissao das 13 h (IC 95%) |
 |---|---|
-| cacimbas | -0.067 (-0.088, -0.048) |
-| malhadinha | -0.095 (-0.120, -0.074) |
+| cacimbas | -0.067 (-0.087, -0.047) |
+| malhadinha | -0.096 (-0.121, -0.074) |
 
 ## Antes e depois da troca da emissao anterior (D+1 de producao)
 
@@ -51,9 +51,9 @@ de producao (LightGBM regularizado + vies recente; no eolico, 0,2 LightGBM +
 | usina | horizonte | RMSE anterior antes (MW) | ganho antes (IC 95%) | util antes | RMSE anterior depois (MW) | ganho depois (IC 95%) | util depois |
 |---|---|---|---|---|---|---|---|
 | cacimbas | hoje 07-23 h | 17.58 | 0.005 (-0.007, 0.017) | nao | 16.75 | -0.044 (-0.074, -0.021) | nao |
-| cacimbas | amanha | 18.92 | 0.007 (-0.003, 0.016) | nao | 18.95 | 0.009 (-0.004, 0.022) | nao |
+| cacimbas | amanha | 18.92 | 0.007 (-0.003, 0.016) | nao | 18.94 | 0.009 (-0.004, 0.022) | nao |
 | malhadinha | hoje 07-23 h | 5.07 | 0.017 (0.004, 0.029) | sim | 4.71 | -0.060 (-0.093, -0.032) | nao |
-| malhadinha | amanha | 5.56 | 0.042 (0.032, 0.053) | sim | 5.55 | 0.041 (0.028, 0.052) | sim |
+| malhadinha | amanha | 5.56 | 0.042 (0.032, 0.053) | sim | 5.55 | 0.040 (0.028, 0.052) | sim |
 
 ## Ressalvas
 

@@ -18,18 +18,18 @@ terminaram antes dele (nominal 80%).
 
 | usina | lead | NWP | dias | energia média (MWh/dia) | RMSE (MWh) | skill vs clim. (IC 95%) | skill vs persist. | banda 10/90 (MWh) | cobertura | útil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| cacimbas | D+1 | GFS+IFS+ICON | 662 | 810 | 238 | 0.23 (0.19, 0.28) | 0.33 | -144 / 279 | 74% | sim |
-| cacimbas | D+2 | GFS+IFS+ICON | 667 | 806 | 254 | 0.18 (0.13, 0.23) | 0.34 | -183 / 279 | 76% | sim |
-| cacimbas | D+3 | GFS+IFS+ICON | 666 | 805 | 259 | 0.16 (0.10, 0.22) | 0.34 | -172 / 325 | 77% | sim |
-| cacimbas | D+4 | GFS+IFS | 670 | 801 | 276 | 0.11 (0.05, 0.16) | 0.31 | -170 / 320 | 77% | sim |
-| cacimbas | D+5 | GFS | 669 | 800 | 297 | 0.04 (-0.03, 0.10) | 0.25 | -187 / 325 | 75% | não |
-| cacimbas | D+6 | GFS | 666 | 801 | 303 | 0.02 (-0.05, 0.08) | 0.20 | -203 / 304 | 75% | não |
-| malhadinha | D+1 | GFS+IFS+ICON | 662 | 215 | 75 | 0.23 (0.16, 0.30) | 0.26 | -40 / 69 | 75% | sim |
-| malhadinha | D+2 | GFS+IFS+ICON | 667 | 214 | 83 | 0.15 (0.08, 0.20) | 0.24 | -40 / 91 | 76% | sim |
-| malhadinha | D+3 | GFS+IFS+ICON | 666 | 214 | 84 | 0.13 (0.07, 0.19) | 0.23 | -28 / 88 | 76% | sim |
-| malhadinha | D+4 | GFS+IFS | 670 | 213 | 88 | 0.10 (0.03, 0.15) | 0.23 | -32 / 97 | 76% | sim |
-| malhadinha | D+5 | GFS | 669 | 212 | 98 | -0.01 (-0.11, 0.07) | 0.15 | -49 / 99 | 72% | não |
-| malhadinha | D+6 | GFS | 666 | 212 | 100 | -0.04 (-0.14, 0.05) | 0.10 | -50 / 102 | 74% | não |
+| cacimbas | D+1 | GFS+IFS+ICON | 688 | 822 | 238 | 0.23 (0.18, 0.27) | 0.33 | -156 / 300 | 73% | sim |
+| cacimbas | D+2 | GFS+IFS+ICON | 693 | 818 | 252 | 0.18 (0.13, 0.23) | 0.34 | -187 / 290 | 75% | sim |
+| cacimbas | D+3 | GFS+IFS+ICON | 692 | 817 | 257 | 0.16 (0.10, 0.22) | 0.34 | -143 / 328 | 77% | sim |
+| cacimbas | D+4 | GFS+IFS | 696 | 813 | 275 | 0.11 (0.05, 0.16) | 0.31 | -174 / 339 | 76% | sim |
+| cacimbas | D+5 | GFS | 695 | 812 | 295 | 0.04 (-0.03, 0.09) | 0.26 | -176 / 336 | 75% | não |
+| cacimbas | D+6 | GFS | 692 | 813 | 301 | 0.02 (-0.05, 0.07) | 0.21 | -178 / 309 | 75% | não |
+| malhadinha | D+1 | GFS+IFS+ICON | 688 | 219 | 73 | 0.23 (0.16, 0.28) | 0.26 | -37 / 67 | 75% | sim |
+| malhadinha | D+2 | GFS+IFS+ICON | 693 | 218 | 81 | 0.15 (0.08, 0.20) | 0.25 | -47 / 66 | 76% | sim |
+| malhadinha | D+3 | GFS+IFS+ICON | 692 | 218 | 83 | 0.13 (0.07, 0.19) | 0.24 | -41 / 74 | 75% | sim |
+| malhadinha | D+4 | GFS+IFS | 696 | 217 | 86 | 0.09 (0.02, 0.15) | 0.23 | -37 / 85 | 75% | sim |
+| malhadinha | D+5 | GFS | 695 | 217 | 96 | -0.02 (-0.11, 0.06) | 0.15 | -54 / 82 | 73% | não |
+| malhadinha | D+6 | GFS | 692 | 217 | 99 | -0.04 (-0.14, 0.05) | 0.11 | -41 / 84 | 74% | não |
 
 Horas descartadas por buracos do arquivo NWP (treino e teste): cacimbas 863, malhadinha 863 (somando os 6 leads).
 
@@ -43,8 +43,8 @@ média realizada na janela dos 6 dias − energia realizada no dia escolhido
 
 | usina | semanas | acerta o menor | entre os 2 menores | economia (MWh) | clim.: acerta / 2 menores | clim.: economia (MWh) | máximo possível (MWh) | % do máximo |
 |---|---|---|---|---|---|---|---|---|
-| cacimbas | 654 | 30% | 53% | 48.4 | 20% / 36% | 6.6 | 152.8 | 32% |
-| malhadinha | 654 | 30% | 50% | 12.5 | 19% / 34% | 1.3 | 35.1 | 36% |
+| cacimbas | 680 | 30% | 52% | 47.3 | 20% / 35% | 6.1 | 151.9 | 31% |
+| malhadinha | 680 | 29% | 49% | 12.0 | 19% / 34% | 1.2 | 35.0 | 34% |
 
 ## Ressalvas
 

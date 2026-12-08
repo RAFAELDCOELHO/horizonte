@@ -1,0 +1,39 @@
+{
+ "bias": {
+  "beta": 0.5,
+  "k": 14,
+  "mode": "hour"
+ },
+ "created_at": "2026-10-14T23:27:15.859903+00:00",
+ "issue_month": "2026-10-01",
+ "last_gate": {
+  "candidate_manifest_sha256": "9d90fec426fab4660468401289141c2c2e3a18ec97df92787d68a403d31c70b3",
+  "created_at": "2026-11-06T19:07:14.814557+00:00",
+  "decision": "rejected",
+  "issue_month": "2026-11-01",
+  "reason": "crps (piora significativa, limite inferior +0.16%)"
+ },
+ "members": {
+  "ae": {
+   "file": "cacimbas_ens_ae.npz",
+   "sha256": "306d516373f78dd30c19aac4902e6edf5fcce29c440e080419ecde5dc44e4e51"
+  },
+  "nhits": {
+   "file": "cacimbas_ens_nhits.npz",
+   "sha256": "ff3776d149d47e91613154a708376576e15c70666d632dc6de8fa287873a5214"
+  },
+  "tft": {
+   "file": "cacimbas_ens_tft.npz",
+   "sha256": "d6e1595b131421e62e2b330426ede7504ccc4ab9c19f894849ea00a69953646b"
+  }
+ },
+ "plant_id": "cacimbas",
+ "prod_sha256": "adb3214459dae54677ad7ece413cea8389478f995a36416c43509a3faf0f01ff",
+ "prod_sha256_before": [
+  "338496e6ac326020049988ff136df838ebd0aa1c2dbf7a3ea6ba02783248e269",
+  "94d10cb79f857d9057548ee15241e0f675de988c119b43a64bf8c2bc85847a63"
+ ],
+ "schema": 1,
+ "trained_through": "2026-09-30 23:00:00-03:00",
+ "w": 0.8
+}

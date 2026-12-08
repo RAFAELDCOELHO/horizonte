@@ -1,0 +1,116 @@
+{
+ "issue_date": "2026-12-05",
+ "target_date": "2026-12-06",
+ "lag_days": 1,
+ "relevant_cut_threshold": 0.05,
+ "level_cuts": [
+  0.35,
+  0.65
+ ],
+ "relative_band": 0.1,
+ "recent_days": 30,
+ "plants": [
+  {
+   "plant_id": "cacimbas",
+   "probability": 0.895,
+   "level": "alto",
+   "source": "modelo",
+   "mwh_expected": 246.8,
+   "mwh_if_cut_range": [
+    80.7,
+    522.7
+   ],
+   "factors": [
+    "domingo",
+    "vento forte previsto"
+   ],
+   "climatology_probability": 0.715,
+   "recent_rate": 0.7,
+   "relative_level": "acima do normal",
+   "evidence": "melhor que a média do mês; ainda não comprovadamente melhor que o padrão das últimas semanas",
+   "plant_name": "Complexo Bons Ventos da Serra - Cacimbas 2,3,4,5,7",
+   "skill": {
+    "murphy": {
+     "brier": 0.22184185353164093,
+     "reliability": 0.02138763507503381,
+     "resolution": 0.023269765217987765,
+     "uncertainty": 0.22505644573493414,
+     "binning_residual": -0.00133246206033924,
+     "n": 649,
+     "n_per_bin": [
+      19,
+      35,
+      51,
+      55,
+      73,
+      114,
+      91,
+      80,
+      58,
+      73
+     ]
+    },
+    "bss_vs_trail30": {
+     "point": 0.02337350562009466,
+     "ci95": [
+      -0.055541935690954926,
+      0.1019177135249937
+     ]
+    },
+    "text": "De onde vem a habilidade (Brier do teste com dados passados, em 10 faixas fixas de probabilidade): resolução 0,023 (separa dias com e sem corte) contra confiabilidade 0,021 (erro de calibração; menor é melhor); incerteza 0,225; contra a taxa dos últimos 30 dias: +0,023 [−0,056; +0,102], sem ganho comprovado."
+   },
+   "issued_at": "2026-12-05T16:55:20.455047+00:00"
+  },
+  {
+   "plant_id": "malhadinha",
+   "probability": 0.805,
+   "level": "alto",
+   "source": "modelo",
+   "mwh_expected": 66.3,
+   "mwh_if_cut_range": [
+    24.6,
+    143.1
+   ],
+   "factors": [
+    "domingo",
+    "vento forte previsto"
+   ],
+   "climatology_probability": 0.749,
+   "recent_rate": 0.667,
+   "relative_level": "acima do normal",
+   "evidence": "melhor que a média do mês; ainda não comprovadamente melhor que o padrão das últimas semanas",
+   "plant_name": "Complexo Bons Ventos da Serra - Malhadinha 1",
+   "skill": {
+    "murphy": {
+     "brier": 0.18484143379022364,
+     "reliability": 0.012950676818809138,
+     "resolution": 0.04522845530487221,
+     "uncertainty": 0.21722170650117165,
+     "binning_residual": -0.00010249422488492477,
+     "n": 649,
+     "n_per_bin": [
+      28,
+      44,
+      42,
+      41,
+      58,
+      59,
+      82,
+      97,
+      92,
+      106
+     ]
+    },
+    "bss_vs_trail30": {
+     "point": 0.06558287214908698,
+     "ci95": [
+      -0.013339578104212407,
+      0.14065956625077822
+     ]
+    },
+    "text": "De onde vem a habilidade (Brier do teste com dados passados, em 10 faixas fixas de probabilidade): resolução 0,045 (separa dias com e sem corte) contra confiabilidade 0,013 (erro de calibração; menor é melhor); incerteza 0,217; contra a taxa dos últimos 30 dias: +0,066 [−0,013; +0,141], sem ganho comprovado."
+   },
+   "issued_at": "2026-12-05T16:55:22.802254+00:00"
+  }
+ ]
+}

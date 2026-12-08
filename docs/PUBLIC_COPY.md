@@ -9,9 +9,9 @@ e do arquivo desta cópia. Um arquivo que não aparece aqui é idêntico ao orig
 |---|---|---|
 | `.env.example` | `068092802d22a6e74c4a2c33d1d24bdee6bec3471203bb8dc29541d60b9ec7cb` | `63f763252180dc889b0ed9ca6a389c6939a5f91e4294d4ebf551d956d67d6383` |
 | `.github/workflows/ci.yml` | `feee53a9091c108761d818b3f4803671226bd4d97ddd11d7ff5d848b423693cb` | `7a4963e48e778e41e651938418e0ef157b8b2cf81cfdd397b3a698c09c5aaa7e` |
-| `README.md` | `5ccf3b5489b68684585fe40e45a419a16c886530a35610e4369240d38051ae74` | `31c52d224ad9a54482557644cc96e1a2e8ebd7a076241a27b0aa9502f408df85` |
+| `README.md` | `6cfddd72c31301b637133e81e52ea357117bb577fe4d799d613678f84bfb87d0` | `31c52d224ad9a54482557644cc96e1a2e8ebd7a076241a27b0aa9502f408df85` |
 | `config/plants.toml` | `17d15f097c672087187c4be36cc564c164c185eabb03484a8de5689ce55752aa` | `5eec90e87237efd122442d4554e7598c6b6cab1b69eee98732cb12e0fdaf9cec` |
-| `data/forecasts/MANIFEST.sha256` | `32b792d4a0d77d2f25e35e9fee9dddafdc183b6ff2b9de600264d8eb01a92189` | `292f5703b8145f93f3f3edaa23996f3262be3ac33309a66d197990c2274c5827` |
+| `data/forecasts/MANIFEST.sha256` | `c7cadb081abc7cd3438866af077bd77216a429e5c13aafcc6cba627e64bccbdd` | `624957bee93ea667ad95dbbf58df309bf36e33fde6857ae1e62fd216527e0aa7` |
 | `data/forecasts/plants/D+1_2026-10-13.parquet` | `2b7d4e25e68c8a32851070c4c98395fc299e273240e0f16cad8077e63238ad40` | `e6adbecc51f3dbcb8aba6804544a7f2f17f44fc51e688f4429879c9ce6a19b13` |
 | `data/operational/nwp_drift_reference.json` | `04f437ea359af06005b680ec0b3583fece737f2e66dca39c48b05d13ed4ea593` | `d4bb481f550422c23cc818ca530fb362984e2948c4c4aa6874eb038b8bff1ae9` |
 | `docs/COMO_FUNCIONA.md` | `dbff50cdd34a3c28e3f1b4b18fba5e7a713129a2da66a2cb326c2a8852a5b60d` | `0dbec43c1e076995e8472373164ab70a8a2c908f22f3ccfc5a0e88d280ee8ec9` |
@@ -36,15 +36,12 @@ e do arquivo desta cópia. Um arquivo que não aparece aqui é idêntico ao orig
 | `docs/results/plants_ne_feature.md` | `7e8b79dbc5846efb352065370daa77dd5237d483895dfa0dbcd6caf05636f8d0` | `342edef7723ef0c151098f78d73ca6e597dc3fc822aa9eda960473501ca7aa65` |
 | `docs/results/plants_points.md` | `34e864261cdf0e8953630560dc7115c1868e51c329fad43f65a7b6ddac460866` | `de036123104f60239083ce0def8a7af82c0e7b86f5841e0b5ad33f30741b79f1` |
 | `docs/results/recency_weights.md` | `7dd7f8942e8adca537ec23880768900fd60becfe51b5064890eec0d94339ba1b` | `b17067a1c2594aeccd9aff5042e4f64cd825f56a2e8ea0fc21af6abf65c28fb1` |
-| `paper/horizonte/figures/tikz/en/timeline.tex` | `945d78683ffe6eddc26a8356fb88e464d1796a97f070763822128dcec58af420` | `6dc7eacaa03138af8ce42791efd86bc60f2f87703b602b14b89c21fa8fcd42b8` |
+| `paper/horizonte/figures/tikz/en/timeline.tex` | `848a7b6886d09348065cd42989512884b881909425c092c465bb5eeace371863` | `6dc7eacaa03138af8ce42791efd86bc60f2f87703b602b14b89c21fa8fcd42b8` |
 | `paper/horizonte/figures/tikz/pt/timeline.tex` | `1e4bbae31d959c80de744018fe62411f175680ee25aa2af29161f5c0f5a2d468` | `12882c7d008371d8eb18f941b88559aa753c46e563228924845c13279847aef9` |
-| `paper/horizonte/figures/tikz/src/strings.py` | `4ef2403a522cc4b82df01edf2be1fd81776911e775e277ca01843c9657cee177` | `2352b70e31d69e3ed8755e1a6546d1450c9d9857ceb923c84f6c5e3b7f19c108` |
+| `paper/horizonte/figures/tikz/src/strings.py` | `ae1bb9687466fc7a05ae347d0b1f49cfd41531a78c49508f94b0ebc867575184` | `2352b70e31d69e3ed8755e1a6546d1450c9d9857ceb923c84f6c5e3b7f19c108` |
 | `paper/horizonte/figures/tikz/src/timeline.tex.in` | `cf984d3484e8c81dc8d1fa9a882b43e491f6ac1325f0f4fbd91834fd4d821b65` | `cb3581826cf4dede3023273bf9b1749d5cfeb58a8be94037a1e3d60e715f425e` |
-| `paper/horizonte/main.tex` | `2957c55c9ab03471a3c4f5cdb208d471723c756f76e9df842334c42a407e1e2f` | `79b1053094fb4111e5da7c65e71b1388f1bba942387c10dadceafbda1f62084b` |
+| `paper/horizonte/main.tex` | `71fd54cffaab3c896e85255ad8463e14f2535d6c2a52e6da4a14f6e217535d20` | `b161ac2092951776f9e901ecd6f8c5ee47fd8594dd5478c98eec572e88f8cca8` |
 | `paper/horizonte/palette.tex` | `ad816b7c75e3b58929ca4eab02bf6a18fa1fc0f03fcd027abc2b02b390497c18` | `85622f88f4af2ed2a27298a9e4ff08a362e59bce76d0756cf3c81d8a5224820d` |
-| `paper/horizonte/references.bib` | `d39f9791f5aa38ab121465fd1ba5c2b91f07b27d78cc40218d5ed9f771741609` | `4714c71ad013051b6658c8c25d144319d7a5cb277cfd19e70c44a8bbef52da72` |
-| `paper/horizonte/sections/00_abstract.tex` | `1d31d36589803e2007c7a10d613414029fc3d8686b587b1829516e7dad4d07c3` | `2e0645a3a2070a4cc4304658e3d8d077c4f6c4c9441e104a723591c55bbea104` |
-| `paper/horizonte/sections/01_introduction.tex` | `4555d99d109287e8fb8c1448681c19a37238e827f0490b06c9dfd80f955de92c` | `42210cc2a9aabe4a27d97bb7a0d0dc408f403b5e049eff88e07831dcea2b19ea` |
 | `paper/main.tex` | `b9d183e563e75667147931a082940ca87f27996d0959e31c204df519694bc5c4` | `9e92a62d15dd7a5e3e5959dc2bd081ce4423e8b5a4acaff04a0d93dfdd7eab14` |
 | `paper/main_applied_energy.tex` | `10bf99542f38020b57cd084554b9a341aefb058a08f105a85ad181876be4ced2` | `ada2d0f807145105c21ec004883d95bd5f809a7466505127f1197dad3c74c705` |
 | `scripts/experiments/README.md` | `8cc2bffcbccff4819bacdafed822f1ac821372bd90703fe6ce63a6788477b4bf` | `b87b64726d25c1425a92802b9d5dbc234414f443fc462ec5e292f0521fa5196f` |
@@ -101,7 +98,7 @@ e do arquivo desta cópia. Um arquivo que não aparece aqui é idêntico ao orig
 - `.github`: 11
 - `CLAUDE.md`: 1
 - `config`: 6
-- `data`: 222
+- `data`: 288
 - `docs`: 23
 - `ops`: 15
 - `paper`: 5

@@ -12,37 +12,37 @@
   "cacimbas": {
    "tech": "eol",
    "capacity_mw": 86.1,
-   "scored_days": 40,
+   "scored_days": 48,
    "first_day": "2026-10-14",
-   "last_day": "2026-11-25",
+   "last_day": "2026-12-04",
    "state": "ready",
    "windows": [
     {
      "window_days": 30,
-     "n_days": 27,
-     "window_end": "2026-11-25",
-     "skill": 0.3269,
-     "skill_ci_low": 0.2452,
-     "skill_ci_high": 0.3614,
-     "mae_mw": 11.8487,
-     "crps": 0.0794,
-     "crpss_vs_persistence": 0.5084,
-     "coverage_q10_q90": 0.7685,
-     "width": 0.4006,
+     "n_days": 26,
+     "window_end": "2026-12-04",
+     "skill": 0.2499,
+     "skill_ci_low": 0.2123,
+     "skill_ci_high": 0.3282,
+     "mae_mw": 12.8153,
+     "crps": 0.0858,
+     "crpss_vs_persistence": 0.4516,
+     "coverage_q10_q90": 0.7436,
+     "width": 0.4128,
      "stable": false
     },
     {
      "window_days": 90,
-     "n_days": 40,
-     "window_end": "2026-11-25",
-     "skill": 0.3393,
-     "skill_ci_low": 0.2754,
-     "skill_ci_high": 0.4076,
-     "mae_mw": 12.015,
-     "crps": 0.0808,
-     "crpss_vs_persistence": 0.5197,
-     "coverage_q10_q90": 0.7542,
-     "width": 0.3987,
+     "n_days": 48,
+     "window_end": "2026-12-04",
+     "skill": 0.3182,
+     "skill_ci_low": 0.2746,
+     "skill_ci_high": 0.3912,
+     "mae_mw": 12.0647,
+     "crps": 0.0809,
+     "crpss_vs_persistence": 0.5044,
+     "coverage_q10_q90": 0.7561,
+     "width": 0.4057,
      "stable": false
     }
    ],
@@ -284,57 +284,113 @@
      "skill": 0.3269,
      "ci_low": 0.2452,
      "ci_high": 0.3614
+    },
+    {
+     "date": "2026-11-27",
+     "n_days": 26,
+     "skill": 0.3145,
+     "ci_low": 0.2414,
+     "ci_high": 0.3327
+    },
+    {
+     "date": "2026-11-28",
+     "n_days": 26,
+     "skill": 0.3118,
+     "ci_low": 0.2417,
+     "ci_high": 0.332
+    },
+    {
+     "date": "2026-11-29",
+     "n_days": 26,
+     "skill": 0.2954,
+     "ci_low": 0.2432,
+     "ci_high": 0.3234
+    },
+    {
+     "date": "2026-11-30",
+     "n_days": 26,
+     "skill": 0.2937,
+     "ci_low": 0.2452,
+     "ci_high": 0.324
+    },
+    {
+     "date": "2026-12-01",
+     "n_days": 26,
+     "skill": 0.2872,
+     "ci_low": 0.2516,
+     "ci_high": 0.3235
+    },
+    {
+     "date": "2026-12-02",
+     "n_days": 26,
+     "skill": 0.2813,
+     "ci_low": 0.2533,
+     "ci_high": 0.3266
+    },
+    {
+     "date": "2026-12-03",
+     "n_days": 26,
+     "skill": 0.2581,
+     "ci_low": 0.2418,
+     "ci_high": 0.3284
+    },
+    {
+     "date": "2026-12-04",
+     "n_days": 26,
+     "skill": 0.2499,
+     "ci_low": 0.2123,
+     "ci_high": 0.3282
     }
    ],
    "bias": {
-    "bias_pct": 4.0,
+    "bias_pct": 1.2,
     "bias_ci": [
-     -5.1,
-     12.4
+     -8.2,
+     6.8
     ],
     "ci_estimable": true,
-    "n_days": 30,
-    "from": "2026-10-27",
-    "to": "2026-11-25",
-    "forecast_mwh": 32652.2,
-    "realized_mwh": 33962.1,
+    "n_days": 29,
+    "from": "2026-11-05",
+    "to": "2026-12-04",
+    "forecast_mwh": 32101.1,
+    "realized_mwh": 32489.8,
     "window_days": 30
    }
   },
   "malhadinha": {
    "tech": "eol",
    "capacity_mw": 23.1,
-   "scored_days": 40,
+   "scored_days": 48,
    "first_day": "2026-10-14",
-   "last_day": "2026-11-25",
+   "last_day": "2026-12-04",
    "state": "ready",
    "windows": [
     {
      "window_days": 30,
-     "n_days": 27,
-     "window_end": "2026-11-25",
-     "skill": 0.4009,
-     "skill_ci_low": 0.2718,
-     "skill_ci_high": 0.5115,
-     "mae_mw": 2.7843,
-     "crps": 0.0705,
-     "crpss_vs_persistence": 0.5352,
-     "coverage_q10_q90": 0.7299,
-     "width": 0.3397,
+     "n_days": 26,
+     "window_end": "2026-12-04",
+     "skill": 0.3682,
+     "skill_ci_low": 0.2315,
+     "skill_ci_high": 0.4698,
+     "mae_mw": 2.9139,
+     "crps": 0.0746,
+     "crpss_vs_persistence": 0.497,
+     "coverage_q10_q90": 0.7228,
+     "width": 0.3571,
      "stable": false
     },
     {
      "window_days": 90,
-     "n_days": 40,
-     "window_end": "2026-11-25",
-     "skill": 0.389,
-     "skill_ci_low": 0.3049,
-     "skill_ci_high": 0.478,
-     "mae_mw": 2.7488,
-     "crps": 0.0692,
-     "crpss_vs_persistence": 0.5304,
-     "coverage_q10_q90": 0.7667,
-     "width": 0.3448,
+     "n_days": 48,
+     "window_end": "2026-12-04",
+     "skill": 0.3593,
+     "skill_ci_low": 0.2958,
+     "skill_ci_high": 0.4582,
+     "mae_mw": 2.8001,
+     "crps": 0.0708,
+     "crpss_vs_persistence": 0.5064,
+     "coverage_q10_q90": 0.7639,
+     "width": 0.3508,
      "stable": false
     }
    ],
@@ -559,37 +615,93 @@
     {
      "date": "2026-11-23",
      "n_days": 27,
-     "skill": 0.4066,
+     "skill": 0.4069,
      "ci_low": 0.2796,
      "ci_high": 0.5133
     },
     {
      "date": "2026-11-24",
      "n_days": 27,
-     "skill": 0.3969,
+     "skill": 0.3975,
      "ci_low": 0.2734,
-     "ci_high": 0.5137
+     "ci_high": 0.5138
     },
     {
      "date": "2026-11-25",
      "n_days": 27,
-     "skill": 0.4009,
-     "ci_low": 0.2718,
+     "skill": 0.402,
+     "ci_low": 0.2728,
      "ci_high": 0.5115
+    },
+    {
+     "date": "2026-11-27",
+     "n_days": 26,
+     "skill": 0.3988,
+     "ci_low": 0.2662,
+     "ci_high": 0.5144
+    },
+    {
+     "date": "2026-11-28",
+     "n_days": 26,
+     "skill": 0.3947,
+     "ci_low": 0.2719,
+     "ci_high": 0.5146
+    },
+    {
+     "date": "2026-11-29",
+     "n_days": 26,
+     "skill": 0.3815,
+     "ci_low": 0.2707,
+     "ci_high": 0.5136
+    },
+    {
+     "date": "2026-11-30",
+     "n_days": 26,
+     "skill": 0.3887,
+     "ci_low": 0.2751,
+     "ci_high": 0.511
+    },
+    {
+     "date": "2026-12-01",
+     "n_days": 26,
+     "skill": 0.3927,
+     "ci_low": 0.2691,
+     "ci_high": 0.5041
+    },
+    {
+     "date": "2026-12-02",
+     "n_days": 26,
+     "skill": 0.3913,
+     "ci_low": 0.2685,
+     "ci_high": 0.4991
+    },
+    {
+     "date": "2026-12-03",
+     "n_days": 26,
+     "skill": 0.3793,
+     "ci_low": 0.2649,
+     "ci_high": 0.4784
+    },
+    {
+     "date": "2026-12-04",
+     "n_days": 26,
+     "skill": 0.3682,
+     "ci_low": 0.2315,
+     "ci_high": 0.4698
     }
    ],
    "bias": {
-    "bias_pct": -1.0,
+    "bias_pct": 1.9,
     "bias_ci": [
-     -7.4,
-     9.5
+     -8.9,
+     7.6
     ],
     "ci_estimable": true,
-    "n_days": 30,
-    "from": "2026-10-27",
-    "to": "2026-11-25",
-    "forecast_mwh": 9268.8,
-    "realized_mwh": 9175.9,
+    "n_days": 29,
+    "from": "2026-11-05",
+    "to": "2026-12-04",
+    "forecast_mwh": 9018.0,
+    "realized_mwh": 9189.3,
     "window_days": 30
    }
   }
