@@ -1,0 +1,88 @@
+# Pinned versions for CI (every workflow installs with `-c constraints.txt`).
+# Constraints only restrict versions; they never add packages, so the era5 /
+# dev tool pins below are inert in workflows that do not install those extras.
+#
+# The five pins that matter for numerical reproducibility are the ones the
+# daily pipeline was validated with: pandas 3.0.6, numpy 2.5.4, lightgbm 4.7.0,
+# pyarrow 26.0.0, pydantic 2.14.1. The model artifacts under
+# data/operational/models are LightGBM boosters: bump lightgbm/numpy only with
+# a refit (python scripts/operational_d1.py --stage refit) and a green suite.
+#
+# To update (from the repo root, in a clean shell):
+#   1. edit the five seed pins in a scratch file, e.g. pins.in
+#        pandas==X  numpy==X  lightgbm==X  pyarrow==X  pydantic==X
+#   2. regenerate:
+#        uv pip compile pyproject.toml pins.in --extra era5 --extra models \
+#          --extra dev --python-version 3.12 --universal --no-header \
+#          | grep -v '^ *#' > constraints.body   # then keep this header
+#   3. prove it: fresh venv, `pip install -c constraints.txt -e ".[models,dev]"`,
+#      `python -m pytest -q` must pass, then commit pyproject.toml + this file.
+# Python 3.12 (the CI interpreter); `--universal` keeps it valid on macOS/Linux.
+annotated-types==0.8.0
+anyio==4.15.1
+ast-serialize==0.13.0
+attrs==26.1.0
+black==26.10.1
+cdsapi==0.7.7
+certifi==2026.7.22
+cftime==1.6.6
+charset-normalizer==3.5.2
+click==8.5.0
+cloudpickle==3.1.2
+colorama==0.4.6 ; sys_platform == 'win32'
+coverage==7.16.2
+ecmwf-datastores-client==0.5.3
+et-xmlfile==2.0.0
+execnet==2.1.2
+h11==0.16.0
+h5py==3.16.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.20
+iniconfig==2.3.1
+joblib==1.6.0
+librt==0.16.0 ; platform_python_implementation != 'PyPy'
+lightgbm==4.7.0
+multiurl==0.3.9
+mypy==2.4.0
+mypy-extensions==1.1.0
+narwhals==2.27.1
+netcdf4==1.7.4
+numpy==2.5.4
+openpyxl==3.1.5
+packaging==26.3
+pandas==3.0.6
+pandas-stubs==3.0.5.260914
+pathspec==1.1.1
+platformdirs==4.13.0
+pluggy==1.6.0
+pvlib==0.16.1
+pyarrow==26.0.0
+pydantic==2.14.1
+pydantic-core==2.50.1
+pydantic-settings==2.15.0
+pygments==2.21.0
+pytest==9.1.1
+pytest-cov==7.1.0
+pytest-xdist==3.8.0
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.4
+pytokens==0.4.1
+pytz==2026.5
+pyyaml==6.0.3
+requests==2.34.2
+respx==0.23.1
+ruff==0.17.0
+scikit-learn==1.9.1
+scipy==1.18.1
+shap==0.53.0
+six==1.17.0
+slicer==0.0.8
+tenacity==9.2.1
+threadpoolctl==3.7.0
+tqdm==4.70.1
+typing-extensions==4.16.0
+typing-inspection==0.4.4
+tzdata==2026.5
+urllib3==2.8.0
+xarray==2026.9.0

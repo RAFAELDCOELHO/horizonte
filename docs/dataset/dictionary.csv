@@ -1,0 +1,137 @@
+table,column,unit,timezone,description,source,source_column
+ons_plant_curtailment,tech,,,"Technology of the ONS file the row came from: eol = wind (RESTRICAO_COFF_EOLICA), sol = solar (RESTRICAO_COFF_FOTOVOLTAICA).",exporter,
+ons_plant_curtailment,timestamp,,UTC-03:00,"Half-hour of the row (din_instante as published, ONS time, BRT = UTC-3 without DST).",ONS restricao_coff_eolica / restricao_coff_fotovoltaica,din_instante
+ons_plant_curtailment,id_subsistema,,,Subsystem id (always NE here; the export keeps id_subsistema == NE).,ONS (dictionary v1.5),id_subsistema
+ons_plant_curtailment,nom_subsistema,,,Subsystem name.,ONS (dictionary v1.5),nom_subsistema
+ons_plant_curtailment,id_estado,,,State abbreviation.,ONS (dictionary v1.5),id_estado
+ons_plant_curtailment,nom_estado,,,State name.,ONS (dictionary v1.5),nom_estado
+ons_plant_curtailment,nom_usina,,,Name of the plant or of the set of plants (conjunto).,ONS (dictionary v1.5),nom_usina
+ons_plant_curtailment,id_ons,,,ONS identifier of the plant or set of plants.,ONS (dictionary v1.5),id_ons
+ons_plant_curtailment,ceg,,,"ANEEL generation enterprise code (CEG); sets of plants have no CEG and carry ""-"".",ONS (dictionary v1.5),ceg
+ons_plant_curtailment,val_geracao,MW (half-hour mean),,"Verified generation, received by the ONS through SCADA; the agent may change it in post-operation.",ONS (dictionary v1.5),val_geracao
+ons_plant_curtailment,val_geracaolimitada,MW (half-hour mean),,Generation limit set by the ONS in real time. Null: no ONS limitation in that half hour; zero: the ONS asked the plant to stay off or at zero active power.,ONS (dictionary v1.5),val_geracaolimitada
+ons_plant_curtailment,val_disponibilidade,MW (half-hour mean),,Verified electromechanical availability of the plants in commercial operation.,ONS (dictionary v1.5),val_disponibilidade
+ons_plant_curtailment,val_geracaoreferencia,MW (half-hour mean),,"Reference (estimated) generation: what the plant could have generated without the limitation, by the rules of ONS RO-AO.BR.13.",ONS (dictionary v1.5),val_geracaoreferencia
+ons_plant_curtailment,val_geracaoreferenciafinal,MW (half-hour mean),,Final reference generation (RO-AO.BR.13 rules applied); computed only for half hours with an external-unavailability (REL) restriction and sent by the ONS to the CCEE.,ONS (dictionary v1.5),val_geracaoreferenciafinal
+ons_plant_curtailment,cod_razaorestricao,,,"Reason of the restriction: REL external (electrical) unavailability, CNF reliability requirements, ENE energy reason, PAR restriction set in the access opinion.",ONS (dictionary v1.5),cod_razaorestricao
+ons_plant_curtailment,cod_origemrestricao,,,"Origin of the restriction: LOC local, SIS systemic.",ONS (dictionary v1.5),cod_origemrestricao
+ons_plant_curtailment,dsc_restricao,,,Free-text detail of the reason (Portuguese).,ONS (dictionary v1.5),dsc_restricao
+ons_plant_curtailment,id_pontoconexao,,,Connection point id of the plant or set of plants.,ONS (dictionary v1.5),id_pontoconexao
+ons_plant_curtailment,nom_pontoconexao,,,Connection point name.,ONS (dictionary v1.5),nom_pontoconexao
+ons_plant_curtailment,nom_agenteoperador,,,Agent responsible for operating the plant.,ONS (dictionary v1.5),nom_agenteoperador
+ons_plant_curtailment,val_geracaonaorealizadaapurada,MW (half-hour mean),,"Assessed non-realized generation (GNRa, curtailed generation): reference minus verified generation, floored at 0, in the half hours with a limitation. The ONS dictionary does not define a blank; the repository's reading (src/data/sources/ons_curtailment.py) is: blank = no ONS limitation in that half hour.",ONS (dictionary v1.5),val_geracaonaorealizadaapurada
+ons_plant_curtailment,num_minutos_rel,min,,Minutes of the half hour with an external-unavailability (REL) restriction.,ONS (dictionary v1.5),num_minutos_rel
+ons_plant_curtailment,num_minutos_cnf,min,,Minutes of the half hour with a reliability (CNF) restriction.,ONS (dictionary v1.5),num_minutos_cnf
+ons_plant_curtailment,num_minutos_ene,min,,Minutes of the half hour with an energy-reason (ENE) restriction.,ONS (dictionary v1.5),num_minutos_ene
+ons_plant_curtailment,num_minutos_restricao,min,,Minutes of the half hour with a restriction for any reason.,ONS (dictionary v1.5),num_minutos_restricao
+ne_hourly,timestamp,,UTC-03:00,Start of the hour.,Horizonte (scripts/operational_d1.py ONS store),timestamp
+ne_hourly,ne_eol,MW (hourly mean),,"Realized NE wind generation, as kept by the service from the ONS hourly plant generation.",ONS geracao_usina_2 via the Horizonte store,ne_eol
+ne_hourly,ne_sol,MW (hourly mean),,"Realized NE solar generation, as kept by the service from the ONS hourly plant generation.",ONS geracao_usina_2 via the Horizonte store,ne_sol
+d1_ne,issue_date,,,Issue day D (date). The issue forecasts the 24 hours of D+1.,Horizonte locked log (scripts/forecast_daily.py),issue_date
+d1_ne,issued_at,,UTC,"When the issue was written (UTC, with offset). The log is write-once.",Horizonte locked log,issued_at
+d1_ne,tech,,,eol = NE wind; sol = NE solar.,Horizonte locked log,tech
+d1_ne,hour,h,,Hour of day of target_time (0-23).,Horizonte locked log,hour
+d1_ne,target_time,,UTC-03:00,Start of the forecast hour on D+1.,Horizonte locked log,target_time
+d1_ne,horizon_h,h,,Lead time from the last observation the issue may use (D-1 23:00) to target_time: 25 + hour.,Horizonte locked log,horizon_h
+d1_ne,q10,MW (hourly mean),,"Published lower bound: the conformally calibrated 10 % quantile, clipped to [0, capacity]. On climatology rows (served_by = climatology): the empirical 10 % quantile of past generation, not calibrated (equal to raw_q10).",Horizonte locked log,q10
+d1_ne,q50,MW (hourly mean),,"Published median: the model's 50 % quantile, clipped to [0, capacity]. On climatology rows (served_by = climatology): the empirical median of past generation.",Horizonte locked log,q50
+d1_ne,q90,MW (hourly mean),,"Published upper bound: the conformally calibrated 90 % quantile, clipped to [0, capacity]. On climatology rows (served_by = climatology): the empirical 90 % quantile, not calibrated (equal to raw_q90).",Horizonte locked log,q90
+d1_ne,raw_q10,MW (hourly mean),,The model's 10 % quantile before calibration and clipping. On climatology rows (served_by = climatology): the empirical quantile.,Horizonte locked log,raw_q10
+d1_ne,raw_q90,MW (hourly mean),,The model's 90 % quantile before calibration and clipping. On climatology rows (served_by = climatology): the empirical quantile.,Horizonte locked log,raw_q90
+d1_ne,persistence,MW (hourly mean),,Persistence reference: the realized generation of the same hour on D-1 (null when that hour was missing).,Horizonte locked log,persistence
+d1_ne,clearsky_ghi,W/m2,,Clear-sky global horizontal irradiance of the target hour (a feature of the model).,Horizonte locked log,clearsky_ghi
+d1_ne,nwp_version,,,Open-Meteo Previous Runs version the row used (lead of the run in days: normally 1 for hours 00-08 and 2 for hours 09-23 of D+1; a larger value means an older run was used). On climatology rows (served_by = climatology): 0 (no NWP read).,Horizonte locked log,nwp_version
+d1_ne,model_sha256,,,sha256 of the model artifact that issued the row. On climatology rows (served_by = climatology): the text climatology.,Horizonte locked log,model_sha256
+d1_ne,model_trained_through,,UTC-03:00,Last target hour of the model's training data (text with offset). On climatology rows (served_by = climatology): the last observation used.,Horizonte locked log,model_trained_through
+d1_ne,calibrator,,,Name of the conformal calibrator applied to the raw quantiles. On climatology rows (served_by = climatology): the text climatology.,Horizonte locked log,calibrator
+d1_ne,served_by,,,"What issued the row: primary (the configured model), gfs_twin (its GFS-only twin), climatology (last resort). Null in the logs written before the column existed.",Horizonte locked log,served_by
+d1_ne,inputs_sha256,,,"sha256 of the input snapshot the issue read, kept in the service's repository (not in this dataset). Null before the column existed.",Horizonte locked log,inputs_sha256
+d1_ne,code_sha,,,Git commit of the code that issued the row. Null before the column existed.,Horizonte locked log,code_sha
+d1_ne,regime_flag,,,Whether the NWP of D+1 left the model's training support: ok; psi:<variables joined by +> (above their PSI drift threshold); sem_dados (no PSI computable); sem_referencia (no reference file). Recorded only; nothing reads it. Null before the column existed.,Horizonte locked log,regime_flag
+d1_ne,recipe,,,"Which recipe served the tech (production, a named recipe such as ne_points, or production_fallback); see docs/data-contracts.md of the repository. Null before 2026-11-04.",Horizonte locked log,recipe
+d1_plants,issue_date,,,Issue day D (date). The issue forecasts the 24 hours of D+1.,Horizonte locked log (scripts/forecast_plants.py),issue_date
+d1_plants,issued_at,,UTC,"When the issue was written (UTC, with offset). Write-once.",Horizonte locked log,issued_at
+d1_plants,plant_id,,,"Plant id of the service (cacimbas, malhadinha); rows of plants no longer in config/plants.toml at the export commit are dropped (decision D6).",Horizonte locked log,plant_id
+d1_plants,tech,,,eol = wind; sol = solar.,Horizonte locked log,tech
+d1_plants,capacity_mw,MW,,Installed capacity used to clip the forecast that day.,Horizonte locked log,capacity_mw
+d1_plants,hour,h,,Hour of day of target_time (0-23).,Horizonte locked log,hour
+d1_plants,target_time,,UTC-03:00,Start of the forecast hour on D+1.,Horizonte locked log,target_time
+d1_plants,horizon_h,h,,Lead time from D-1 23:00 to target_time: 25 + hour.,Horizonte locked log,horizon_h
+d1_plants,q10,MW (hourly mean),,"Published lower bound: the conformally calibrated 10 % quantile, clipped to [0, capacity]. On climatology rows (served_by = climatology): the empirical 10 % quantile, not calibrated (equal to raw_q10).",Horizonte locked log,q10
+d1_plants,q50,MW (hourly mean),,"Published median, clipped to [0, capacity]. On climatology rows (served_by = climatology): the empirical median of past generation.",Horizonte locked log,q50
+d1_plants,q90,MW (hourly mean),,"Published upper bound: the conformally calibrated 90 % quantile, clipped to [0, capacity]. On climatology rows (served_by = climatology): the empirical 90 % quantile, not calibrated (equal to raw_q90).",Horizonte locked log,q90
+d1_plants,raw_q10,MW (hourly mean),,The model's 10 % quantile before calibration and clipping. On climatology rows (served_by = climatology): the empirical quantile.,Horizonte locked log,raw_q10
+d1_plants,raw_q90,MW (hourly mean),,The model's 90 % quantile before calibration and clipping. On climatology rows (served_by = climatology): the empirical quantile.,Horizonte locked log,raw_q90
+d1_plants,persistence,MW (hourly mean),,Realized generation of the same hour on D-1 (null when that hour was missing).,Horizonte locked log,persistence
+d1_plants,clearsky_ghi,W/m2,,Clear-sky global horizontal irradiance of the target hour.,Horizonte locked log,clearsky_ghi
+d1_plants,nwp_version,,,Open-Meteo Previous Runs version the row used (lead of the run in days; a larger value means an older run). On climatology rows (served_by = climatology): 0 (no NWP read).,Horizonte locked log,nwp_version
+d1_plants,model_sha256,,,sha256 of the model artifact that issued the row. On climatology rows (served_by = climatology): the text climatology.,Horizonte locked log,model_sha256
+d1_plants,model_trained_through,,UTC-03:00,Last target hour of the model's training data (text with offset). On climatology rows (served_by = climatology): the last observation used.,Horizonte locked log,model_trained_through
+d1_plants,calibrator,,,Name of the conformal calibrator. On climatology rows (served_by = climatology): the text climatology.,Horizonte locked log,calibrator
+d1_plants,served_by,,,"What issued the row (primary, gfs_twin, climatology). Null before the column existed.",Horizonte locked log,served_by
+d1_plants,inputs_sha256,,,"sha256 of the input snapshot the issue read, kept in the service's repository (not in this dataset). Null before the column existed.",Horizonte locked log,inputs_sha256
+d1_plants,code_sha,,,Git commit of the code that issued the row. Null before the column existed.,Horizonte locked log,code_sha
+d1_plants,regime_flag,,,Whether the NWP of D+1 left the training support: ok; psi:<variables joined by +>; sem_dados; sem_referencia. Recorded only. Null before the column existed.,Horizonte locked log,regime_flag
+d1_night,series,,,"Series of the night re-issue: ne_eol, ne_sol, cacimbas, malhadinha.",Horizonte locked log (scripts/forecast_night.py),series
+d1_night,issue_date,,,"Issue day D (date), the same D as the 13:00 issue it re-issues.",Horizonte locked log,issue_date
+d1_night,issued_at,,UTC,When the night re-issue was written (UTC). Write-once.,Horizonte locked log,issued_at
+d1_night,tech,,,eol = wind; sol = solar.,Horizonte locked log,tech
+d1_night,plant_id,,,Plant id for the plant series; null for the NE series.,Horizonte locked log,plant_id
+d1_night,capacity_mw,MW,,Capacity used to clip the series.,Horizonte locked log,capacity_mw
+d1_night,hour,h,,Hour of day of target_time (0-23).,Horizonte locked log,hour
+d1_night,target_time,,UTC-03:00,Start of the forecast hour on D+1.,Horizonte locked log,target_time
+d1_night,p_q10,MW (hourly mean),,"P: the 10 % quantile of the 13:00 issue's production recipe for the same series and hour. Equal to q10 of d1_ne / d1_plants where that log's recipe is production or null; on the days another recipe served the NE tech (recipe of d1_ne), P comes from the repository's shadow/prod_legacy log, which is not in this dataset.",Horizonte locked log,p_q10
+d1_night,p_q50,MW (hourly mean),,P: the median of the 13:00 issue's production recipe (same rule as p_q10).,Horizonte locked log,p_q50
+d1_night,p_q90,MW (hourly mean),,P: the 90 % quantile of the 13:00 issue's production recipe (same rule as p_q10).,Horizonte locked log,p_q90
+d1_night,o_mw,MW (hourly mean),,"O: the ONS val_previsao of the programming day D+1 (the archived live copy, ons_d1_forecast_live), summed over the series' dispatch points (the repository's config/ons_ne_mapping.csv for the NE series, the plant's ONS PDP code for a plant); hour = mean of its two half-hour patamares.",Horizonte locked log,o_mw
+d1_night,g_mw,MW (hourly mean),,"G: the ONS val_programado, summed and averaged to the hour the same way as o_mw.",Horizonte locked log,g_mw
+d1_night,w_p,,,Frozen blend weight of P (config/night_blend.toml).,Horizonte locked log,w_p
+d1_night,w_o,,,Frozen blend weight of O.,Horizonte locked log,w_o
+d1_night,w_g,,,Frozen blend weight of G.,Horizonte locked log,w_g
+d1_night,q10,MW (hourly mean),,"Re-issued lower bound: conformally calibrated 10 % quantile of the blend, clipped to [0, capacity].",Horizonte locked log,q10
+d1_night,q50,MW (hourly mean),,"Re-issued median (the blend), clipped to [0, capacity].",Horizonte locked log,q50
+d1_night,q90,MW (hourly mean),,"Re-issued upper bound: conformally calibrated 90 % quantile of the blend, clipped to [0, capacity].",Horizonte locked log,q90
+d1_night,raw_q10,MW (hourly mean),,The blend's 10 % quantile before calibration and clipping.,Horizonte locked log,raw_q10
+d1_night,raw_q90,MW (hourly mean),,The blend's 90 % quantile before calibration and clipping.,Horizonte locked log,raw_q90
+d1_night,clearsky_ghi,W/m2,,Clear-sky global horizontal irradiance of the target hour.,Horizonte locked log,clearsky_ghi
+d1_night,p_log_sha256,,,"sha256 of the log P was read from (the 13:00 log, or shadow/prod_legacy on the days another recipe served; repository files).",Horizonte locked log,p_log_sha256
+d1_night,seed_sha256,,,sha256 of the calibration seed table of the series.,Horizonte locked log,seed_sha256
+d1_night,ons_sha256,,,sha256 of the ONS file the re-issue read.,Horizonte locked log,ons_sha256
+d1_night,ons_last_modified,,,HTTP Last-Modified of that ONS file (RFC 1123 text).,Horizonte locked log,ons_last_modified
+d1_night,weights_sha256,,,sha256 of config/night_blend.toml.,Horizonte locked log,weights_sha256
+d1_night,mapping_sha256,,,sha256 of config/ons_ne_mapping.csv (ONS dispatch points to NE series).,Horizonte locked log,mapping_sha256
+d1_night,obs_sha256,,,sha256 of the realized-generation snapshot the calibration read.,Horizonte locked log,obs_sha256
+d1_night,code_sha,,,Git commit of the code that wrote the row.,Horizonte locked log,code_sha
+ons_d1_forecast_live,dat_programacao,,,"Programming day (the target day D+1, ONS time), from the archive file name.",Horizonte archive of ONS programacao_x_previsao,dat_programacao
+ons_d1_forecast_live,cod_usinapdp,,,ONS dispatch-point (PDP) code.,ONS programacao_x_previsao,cod_usinapdp
+ons_d1_forecast_live,nom_usinapdp,,,ONS dispatch-point name.,ONS programacao_x_previsao,nom_usinapdp
+ons_d1_forecast_live,num_patamar,,,"Half-hour index of the programming day, 1-48, as published; patamar 1 = 00:00-00:30 (UTC-3), as the service reads it.",ONS programacao_x_previsao,num_patamar
+ons_d1_forecast_live,val_previsao,MW,,ONS wind/solar forecast as published the evening before (two decimals as published).,ONS programacao_x_previsao,val_previsao
+ons_d1_forecast_live,val_programado,MW,,ONS programmed value as published the evening before.,ONS programacao_x_previsao,val_programado
+ons_d1_forecast_live,copy_source,,,URL the live copy was downloaded from.,Horizonte archive header,source
+ons_d1_forecast_live,copy_last_modified,,,HTTP Last-Modified of the copy (RFC 1123 text).,Horizonte archive header,last_modified
+ons_d1_forecast_live,copy_etag,,,HTTP ETag of the copy.,Horizonte archive header,etag
+ons_d1_forecast_live,copy_sha256,,,sha256 of the bytes as downloaded from the ONS.,Horizonte archive header,sha256
+ons_d1_forecast_live,copy_fetched_utc,,UTC,When the copy was downloaded (ISO-8601 text with offset).,Horizonte archive header,fetched_utc
+ons_capacity,tech,,,"eol = EOLIELÉTRICA, sol = FOTOVOLTAICA (from nom_tipousina).",exporter,
+ons_capacity,id_subsistema,,,Subsystem id (always NE here).,ONS CAPACIDADE_GERACAO,id_subsistema
+ons_capacity,nom_subsistema,,,Subsystem name.,ONS CAPACIDADE_GERACAO,nom_subsistema
+ons_capacity,id_estado,,,State abbreviation.,ONS CAPACIDADE_GERACAO,id_estado
+ons_capacity,nom_estado,,,State name.,ONS CAPACIDADE_GERACAO,nom_estado
+ons_capacity,nom_modalidadeoperacao,,,"ONS operation modality (for example TIPO I, TIPO II-C).",ONS CAPACIDADE_GERACAO,nom_modalidadeoperacao
+ons_capacity,nom_agenteproprietario,,,Owner agent as listed by the ONS.,ONS CAPACIDADE_GERACAO,nom_agenteproprietario
+ons_capacity,nom_agenteoperador,,,Operator agent as listed by the ONS.,ONS CAPACIDADE_GERACAO,nom_agenteoperador
+ons_capacity,nom_tipousina,,,Plant type as listed by the ONS.,ONS CAPACIDADE_GERACAO,nom_tipousina
+ons_capacity,nom_usina,,,Plant name.,ONS CAPACIDADE_GERACAO,nom_usina
+ons_capacity,ceg,,,ANEEL generation enterprise code (CEG).,ONS CAPACIDADE_GERACAO,ceg
+ons_capacity,nom_unidadegeradora,,,Generating unit name (whitespace trimmed).,ONS CAPACIDADE_GERACAO,nom_unidadegeradora
+ons_capacity,cod_equipamento,,,ONS equipment code of the unit.,ONS CAPACIDADE_GERACAO,cod_equipamento
+ons_capacity,num_unidadegeradora,,,Unit number or label.,ONS CAPACIDADE_GERACAO,num_unidadegeradora
+ons_capacity,nom_combustivel,,,Fuel as listed by the ONS (kept as published).,ONS CAPACIDADE_GERACAO,nom_combustivel
+ons_capacity,dat_entradateste,,,Date the unit entered test operation (YYYY-MM-DD text).,ONS CAPACIDADE_GERACAO,dat_entradateste
+ons_capacity,dat_entradaoperacao,,,Date the unit entered commercial operation (YYYY-MM-DD text).,ONS CAPACIDADE_GERACAO,dat_entradaoperacao
+ons_capacity,dat_desativacao,,,Deactivation date (YYYY-MM-DD text; null while active).,ONS CAPACIDADE_GERACAO,dat_desativacao
+ons_capacity,val_potenciaefetiva,MW,,Effective capacity of the unit.,ONS CAPACIDADE_GERACAO,val_potenciaefetiva
+pld,timestamp,,UTC-03:00,Start of the hour.,CCEE pld_horario via the Horizonte store,timestamp
+pld,pld_brl_mwh,BRL/MWh,,Hourly settlement price (PLD) of the submarket.,CCEE pld_horario,
+pld,submarket,,,"Submarket: N, NE, S, SE.",exporter (file name),

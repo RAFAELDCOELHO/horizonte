@@ -1,0 +1,5 @@
+# PyTorch CPU wheel, the single pin for the workflows: `pip install -r requirements-torch.txt`.
+# The default PyPI wheel drags in GBs of CUDA, so the index is the CPU one. torch is not in
+# pyproject.toml or constraints.txt; bump the version here only.
+--index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1

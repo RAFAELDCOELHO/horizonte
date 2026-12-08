@@ -1,0 +1,110 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nordeste-energy-ml"
+version = "0.1.0"
+description = "ML para previsão solar/eólica e despacho otimizado — Nordeste Brasileiro"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "httpx>=0.27",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "pyarrow>=15.0",
+    "tenacity>=8.2",
+    "scipy>=1.11",  # models.seasonal
+    "pvlib>=0.11",  # data.plants / data.operational clear-sky (runs daily in CI)
+    "openpyxl>=3.1",  # api.site_xlsx: the per-issue Excel export
+]
+
+[project.optional-dependencies]
+# Heavy / source-specific deps installed only when their phase needs them.
+era5 = ["cdsapi>=0.7", "xarray>=2024.3", "netCDF4>=1.6"]
+models = ["lightgbm>=4.0", "shap>=0.44", "scikit-learn>=1.3"]  # sklearn: thermal_dispatch, curtailment_risk
+paper = ["matplotlib>=3.8"]  # scripts/paper_figures.py only (paper/horizonte, paper/whitepaper)
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "pytest-xdist>=3.6",  # CI runs the suite on all runner cores (-n auto)
+    "respx>=0.21",
+    "ruff>=0.4",
+    "black>=24.0",
+    "mypy>=1.10",
+    "pandas-stubs",
+    "pyyaml>=6.0",  # tests/scripts: the workflow-hardening and manifest tests parse .github/workflows
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# importorskip of the optional ``era5`` extra must precede the guarded imports.
+"tests/data/test_era5.py" = ["E402"]
+"tests/data/test_integration.py" = ["E402"]
+# Research-phase (paper) code kept as-is; long lines are not worth a diff there.
+"scripts/pipeline.py" = ["E501"]
+# The portfolio facts table is plain-Portuguese prose, one fact per entry.
+"scripts/portfolio_facts.py" = ["E501"]
+"src/models/quantile_forecaster.py" = ["E501"]
+"tests/models/test_quantile_forecaster.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+# pandas/numpy ship stubs that use 3.12-only `type` syntax; don't analyze them
+# while targeting 3.11. Our own code is still checked against 3.11.
+[[tool.mypy.overrides]]
+module = ["pandas.*", "numpy.*"]
+follow_imports = "skip"
+follow_imports_for_stubs = true
+
+# cdsapi ships no type stubs.
+[[tool.mypy.overrides]]
+module = ["cdsapi"]
+ignore_missing_imports = true
+
+# lightgbm / shap ship no type stubs (lazy-imported in models.forecasting).
+# scikit-learn, scipy, pvlib, openpyxl and pyarrow are also untyped for mypy (no py.typed / stubs).
+# xarray is in the optional ``era5`` extra, which CI does not install.
+[[tool.mypy.overrides]]
+module = ["lightgbm", "shap", "sklearn.*", "scipy.*", "pvlib.*", "openpyxl.*", "pyarrow.*", "xarray.*"]
+ignore_missing_imports = true
+
+# A local venv with the ne_ens shadow deps (requirements-ens-shadow.txt) has xarray
+# installed, which pulls in zarr, whose sources use 3.12-only syntax and stop the whole
+# run under python_version 3.11. Skip it, as CI (which lacks it) effectively does.
+[[tool.mypy.overrides]]
+module = ["xarray.*"]
+follow_imports = "skip"
+
+[tool.coverage.run]
+# Paths relative to the repo root, so the .coverage.<shard> files made by the CI test
+# shards combine in the job that reports (a different checkout).
+relative_files = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts"]
+testpaths = ["tests"]
+addopts = "--cov=src --cov-report=term-missing --cov-fail-under=80"
+markers = [
+    "network: hits a live external API; excluded from the CI coverage gate (run with -m network)",
+]

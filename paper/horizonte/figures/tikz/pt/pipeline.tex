@@ -1,0 +1,52 @@
+% GERADO por src/build.py a partir de src/pipeline.tex.in (pt). Edite o modelo e as strings, não este arquivo.
+\begin{tikzpicture}[hz]
+  % --- camadas ---------------------------------------------------------------
+  \foreach \r/\lab/\col in {0/DADOS/brandA, 1/MODELO/brandB, 2/CALIBRAÇÃO/brandC,
+                            3/ENTREGA/graphite, 4/VERIFICAÇÃO/ok}{
+    \pgfmathsetmacro\ty{-\r*2.65}
+    \draw[hzband, draw=\col!40] (0.04,\ty-2.3) rectangle (16.96,\ty);
+    \node[hzlab, text=\col] at (0.3,\ty-0.13) {\lab};
+  }
+  % --- DADOS (y = -1,30) -----------------------------------------------------
+  \hzcard{src}{(2.85,-1.3)}{4.9cm}{1.5cm}{brandA}{ico cloud=brandA}{Fontes públicas}{ONS, ANEEL, CCEE, NOAA ONI; modelos de tempo GFS, IFS, ICON}
+  \hzcard{ds}{(8.5,-1.3)}{4.9cm}{1.5cm}{brandA}{ico table=brandA}{Dataset D+1}{ancorado na emissão: obs. até D$-$1 23:00, NWP às 13:00}
+  \hzcard{feat}{(14.15,-1.3)}{4.9cm}{1.5cm}{brandA}{ico sliders=brandA}{Features}{NWP, defasagens, calendário, capacidade, GHI de céu limpo}
+  \draw[hzflow] (src.east) -- (ds.west);
+  \draw[hzflow] (ds.east) -- (feat.west);
+  % --- MODELO (y = -3,95), da direita para a esquerda -------------------------
+  \hzcard{lgbm}{(14.15,-3.95)}{4.9cm}{1.5cm}{brandB}{ico gear=brandB}{LightGBM quantílico}{multi-NWP (GFS, IFS, ICON); reserva: só GFS}
+  \hzcard{mix}{(8.5,-3.95)}{4.9cm}{1.5cm}{brandB}{ico blend=brandB}{Mistura (só eólicas)}{LightGBM + Analog Ensemble + N-HiTS + TFT}
+  \hzcard{bias}{(2.85,-3.95)}{4.9cm}{1.5cm}{brandB}{ico shift=brandB}{Correção de viés}{tira o desvio sistemático das últimas semanas}
+  \draw[hzflow] (feat.south) -- (lgbm.north);
+  \draw[hzflow] (lgbm.west) -- (mix.east);
+  \draw[hzflow] (mix.west) -- (bias.east);
+  % --- CALIBRAÇÃO (y = -6,60) ------------------------------------------------
+  \node[hzbox, draw=brandC, minimum width=16.2cm, minimum height=1.5cm] (conf) at (8.5,-6.6) {};
+  \pic at (1.0,-6.6) {ico chart=brandC};
+  \node[anchor=west, text width=4.7cm, align=left, inner sep=0pt] at (1.47,-6.6)
+    {\textbf{Conformal Mondrian ACI}\\[1.5pt]{\scriptsize calibração por hora que se adapta no ar; faixa central de 80\,\% (q10 a q90)}};
+  % mini-ilustração: previsão q50, faixa de 80 % e observações
+  \begin{scope}[shift={(6.55,-6.6)}]
+    \fill[brandA!28] plot[smooth] coordinates {(0,0.12) (0.6,0.0) (1.2,-0.18) (1.8,-0.05) (2.4,0.3) (3.0,0.45) (3.6,0.32) (4.2,0.15)}
+      -- plot[smooth] coordinates {(4.2,-0.5) (3.6,-0.4) (3.0,-0.25) (2.4,-0.3) (1.8,-0.62) (1.2,-0.7) (0.6,-0.5) (0,-0.35)} -- cycle;
+    \draw[brandB, line width=1.1pt] plot[smooth] coordinates {(0,-0.12) (0.6,-0.25) (1.2,-0.44) (1.8,-0.34) (2.4,0.0) (3.0,0.1) (3.6,-0.04) (4.2,-0.17)};
+    \foreach \x/\y in {0.3/-0.2,0.9/-0.42,1.5/-0.36,2.1/-0.12,2.7/0.12,3.3/0.04,3.9/-0.22}{\fill[graphite] (\x,\y) circle (0.04);}
+    \node[hzsmall, text=brandB, anchor=west] at (4.35,0.0) {q50};
+    \node[hzsmall, text=brandC, anchor=west] at (4.35,-0.3) {faixa 80 \%};
+  \end{scope}
+  \node[anchor=west, text width=3.45cm, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (12.95,-6.6) {Atualizado só com alvos que já tinham sido observados na hora da emissão.};
+  \draw[hzflow] (bias.south) -- (bias.south |- conf.north);
+  % --- ENTREGA (y = -9,25) ---------------------------------------------------
+  \hzcard{log}{(2.85,-9.25)}{4.9cm}{1.5cm}{graphite}{ico lock=graphite}{Log write-once}{um arquivo por emissão; sha256 no MANIFEST}
+  \hzcard{page}{(8.5,-9.25)}{4.9cm}{1.5cm}{graphite}{ico page=graphite}{Página}{site estático, endpoints JSON/CSV, Excel}
+  \hzcard{alr}{(14.15,-9.25)}{4.9cm}{1.5cm}{graphite}{ico bell=graphite}{Alertas}{resumo por e-mail e Slack; avisos do vigia}
+  \draw[hzflow] (bias.south |- conf.south) -- (log.north);
+  \draw[hzflow] (log.east) -- (page.west);
+  \draw[hzflow] (page.east) -- (alr.west);
+  % --- VERIFICAÇÃO (y = -11,90) ----------------------------------------------
+  \hzcard{score}{(2.85,-11.9)}{4.9cm}{1.5cm}{ok}{ico chart=ok}{Placar}{previsto contra realizado: RMSE, CRPS, skill, cobertura}
+  \hzcard{real}{(8.5,-11.9)}{4.9cm}{1.5cm}{ok}{ico cloud=ok}{Realizado do ONS}{geração publicada hora a hora (usinas e Nordeste)}
+  \hzcard{ledg}{(14.15,-11.9)}{4.9cm}{1.5cm}{ok}{ico doc=ok}{Ledger de hipóteses}{toda melhoria passa pelo \mbox{pré-registro}}
+  \draw[hzflow] (log.south) -- (score.north);
+  \draw[hzflow] (real.west) -- (score.east);
+\end{tikzpicture}

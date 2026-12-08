@@ -1,0 +1,23 @@
+# Limiares do alerta de vento extremo e de rampa (src/data/wind_events.py,
+# scripts/wind_events.py). Nao ha modelo de turbina nos dados: os valores abaixo
+# sao padroes razoaveis, nao especificacao de fabricante. Sobrescreva por usina em
+# [plant.<id>] quando souber o cut-out real.
+#
+#   vento_forte_ms   vento previsto a 100 m (media horaria do GFS) a partir do qual
+#                    avisamos "vento muito forte".
+#   desligamento_ms  idem, "risco de desligamento por seguranca" (cut-out tipico
+#                    de aerogeradores: 22-25 m/s).
+#   rampa_pct        rampa REAL que conta como evento: variacao da geracao maior que
+#                    este % da capacidade em ate 3 h (subida ou descida). Fixado a
+#                    priori com dados ANTES de 2025 (so geracao, sem previsao): 40 %
+#                    ocorre em ~60 % dos dias (e o ciclo diario normal, nao evento);
+#                    60 % ocorre em ~20 % dos dias.
+#
+# O limiar do ALERTA sobre a previsao (q50, que e suavizada) e uma fracao de
+# rampa_pct escolhida na validacao 2024-10..12 e gravada no backtest
+# (data/operational/plants/wind_events_backtest.json); nao e configuravel aqui.
+
+[default]
+vento_forte_ms = 20.0
+desligamento_ms = 25.0
+rampa_pct = 0.60

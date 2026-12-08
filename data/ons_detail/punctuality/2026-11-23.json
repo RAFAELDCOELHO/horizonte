@@ -1,0 +1,24 @@
+{
+ "data_day": "2026-11-23",
+ "issue_day": "2026-11-24",
+ "fetched_utc": "2026-11-24T03:33:37+00:00",
+ "files": {
+  "2026-10": {
+   "source": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_10.csv",
+   "status": 200,
+   "last_modified": "Mon, 23 Nov 2026 22:08:16 GMT",
+   "etag": "\"e2bd451a60c259b213fc4bd7d3d288fb-9\"",
+   "content_length": 44028163
+  },
+  "2026-11": {
+   "source": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_11.csv",
+   "status": 200,
+   "last_modified": "Mon, 23 Nov 2026 22:06:56 GMT",
+   "etag": "\"920cf8cf17ccf8313dee7e1666c57569-6\"",
+   "content_length": 30367635,
+   "tail_last_instant": "2026-11-22 23:30:00",
+   "tail_etag": "\"920cf8cf17ccf8313dee7e1666c57569-6\"",
+   "has_d1_2330": false
+  }
+ }
+}

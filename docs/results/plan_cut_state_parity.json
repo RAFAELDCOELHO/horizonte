@@ -1,0 +1,388 @@
+{
+ "days": 37,
+ "enough": true,
+ "valid_days": {
+  "hist": 37,
+  "live": 37
+ },
+ "series": [
+  "cacimbas",
+  "malhadinha",
+  "ne_eol",
+  "ne_sol"
+ ],
+ "cacimbas": {
+  "plan_ret_h": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  },
+  "plan_sin_h": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  },
+  "plan_sin_dia": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  },
+  "plan_ser_dia": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  }
+ },
+ "malhadinha": {
+  "plan_ret_h": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  },
+  "plan_sin_h": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  },
+  "plan_sin_dia": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  },
+  "plan_ser_dia": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  }
+ },
+ "ne_eol": {
+  "plan_ret_h": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  },
+  "plan_sin_h": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  },
+  "plan_sin_dia": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  },
+  "plan_ser_dia": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  }
+ },
+ "ne_sol": {
+  "plan_ret_h": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  },
+  "plan_sin_h": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  },
+  "plan_sin_dia": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  },
+  "plan_ser_dia": {
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "share_days_differ": 0.0,
+   "nan_one_side": 0
+  }
+ },
+ "plants_hourly": {
+  "cacimbas": {
+   "prev": {
+    "hours": 864,
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_hours_differ": 0.0
+   },
+   "prog": {
+    "hours": 864,
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_hours_differ": 0.0
+   }
+  },
+  "malhadinha": {
+   "prev": {
+    "hours": 864,
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_hours_differ": 0.0
+   },
+   "prog": {
+    "hours": 864,
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_hours_differ": 0.0
+   }
+  }
+ },
+ "without_partial_ons_issues": {
+  "excluded": [
+   "2026-11-14",
+   "2026-11-15",
+   "2026-11-16"
+  ],
+  "days": 34,
+  "enough": true,
+  "valid_days": {
+   "hist": 34,
+   "live": 34
+  },
+  "series": [
+   "cacimbas",
+   "malhadinha",
+   "ne_eol",
+   "ne_sol"
+  ],
+  "cacimbas": {
+   "plan_ret_h": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   },
+   "plan_sin_h": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   },
+   "plan_sin_dia": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   },
+   "plan_ser_dia": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   }
+  },
+  "malhadinha": {
+   "plan_ret_h": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   },
+   "plan_sin_h": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   },
+   "plan_sin_dia": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   },
+   "plan_ser_dia": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   }
+  },
+  "ne_eol": {
+   "plan_ret_h": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   },
+   "plan_sin_h": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   },
+   "plan_sin_dia": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   },
+   "plan_ser_dia": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   }
+  },
+  "ne_sol": {
+   "plan_ret_h": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   },
+   "plan_sin_h": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   },
+   "plan_sin_dia": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   },
+   "plan_ser_dia": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "share_days_differ": 0.0,
+    "nan_one_side": 0
+   }
+  },
+  "plants_hourly": {
+   "cacimbas": {
+    "prev": {
+     "hours": 792,
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "share_hours_differ": 0.0
+    },
+    "prog": {
+     "hours": 792,
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "share_hours_differ": 0.0
+    }
+   },
+   "malhadinha": {
+    "prev": {
+     "hours": 792,
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "share_hours_differ": 0.0
+    },
+    "prog": {
+     "hours": 792,
+     "mean_abs": 0.0,
+     "max_abs": 0.0,
+     "share_hours_differ": 0.0
+    }
+   }
+  }
+ },
+ "inputs": {
+  "hist": {
+   "2026-10-18": "acb9f5898519073e1336fb1c3008bed94d7efc2e4322984aacd22b7bfc30fd18",
+   "2026-10-19": "bd420e5bc641d30d3caaaa14406fb056c4c8d055caf58eab5809bbd1865fdbbf",
+   "2026-10-20": "483a284bf93239d6b369655c531d4c1e3c6aadf9d4cac3cd2c5c11d7ebb1abe7",
+   "2026-10-21": "e201325215e9584b48384b294de3f8ff7df26d1c38cd5d02b653d75721cf4800",
+   "2026-10-22": "bb1d1f053858525be40173f187f56c1825b5cf76fb79e5ddf1003defee76d2cb",
+   "2026-10-23": "e4cb25fa74fceb6469abcfa1e3d8029284c1d978ab3945956bba9177edad4956",
+   "2026-10-24": "a42f3041d6acd2434ee26744dfb638d237c0655d8684f54ec14073e1495d3d11",
+   "2026-10-25": "eb5518cf23caced15d5d753904f6784317ff471fc646345c4c54ea0afa088978",
+   "2026-10-26": "4663a11aecfd30b43bbad7c1f4a8a720949953eb4ed1f6ea532ccc568d9c1e17",
+   "2026-10-27": "b544e7e02ad8913a78435270adcb6906bb7d7b6e9c52fa946096eec9aca69ae3",
+   "2026-10-28": "828c6e5e331e11ba87fbf794b90e6a5f9d695374187026bb67f4b8e24eb2a94f",
+   "2026-10-29": "6b637e43558ac792d177185ff085e9a19fa038353f8436627a426cef2a1c3c2b",
+   "2026-10-30": "233f2c62d87e5a9adbb68e872bc66a8bac7993cc35e3bd2834f3da72c4617974",
+   "2026-10-31": "3adaec70ef73ed8a946fae4882f8f46405220c81aba7e71b0f5714b1079823c6",
+   "2026-11-01": "8af378100b8f12e6d054a03850bac270a80664382d61f8a3ee63faf573fbc058",
+   "2026-11-02": "92d4238c749ad10078866e5886b6e2bb31fed7e0a494e1c227cd10bf79c896dc",
+   "2026-11-03": "d3a00367e79fddc1f5db3a72f8d7238c8a757f2666f1c1c8269ac0ea2c643ade",
+   "2026-11-04": "333564e01c82a42b30077b830e1642cc8ddb437ec13c6e7b18bbe432a1cf723f",
+   "2026-11-05": "3d81fdfe3d7385367d9366a463e2dc05439639be9339281d73e7a6a5d669e8b9",
+   "2026-11-06": "c796305049ccca010d86aa81c69699639320e19673e5ef648fc74862161d5ee4",
+   "2026-11-07": "296df392288267a74f76d5d74783f31ced483ed0f81f90d129c4b62dea0cecc5",
+   "2026-11-08": "ff12caffe4dc885d8d45e78f2dffab875bf9d83e9e3c8cce619d715e4de46c01",
+   "2026-11-09": "1bb8673bb1abde5e1683cb1a8ad45a42ee623b4a1fb4699b8fa43297437ab038",
+   "2026-11-10": "c6a7f8b81e9876f9f2a0003fb2315dccebfcbd55bb3b39c3d341d4c557b5db6c",
+   "2026-11-11": "d17728c79f2f1bd081d6dafc65308ce7fde802fb207603dd97a5045554e51c4e",
+   "2026-11-12": "1d856124d71ee6210903216b1fd040f7a101865570b608ba61c9dc3f2dc4a456",
+   "2026-11-13": "cb6399bd28585056653812873a0394b78053ebfe2ab8451389477a93924c3924",
+   "2026-11-14": "118ae6d73c8356b7e2e79eac8eca9d62d25ac59345099f0bb7c7055dc6c6ec46",
+   "2026-11-15": "4bb83e74adbb447663fb07461ab3c6901247813da4cbdf53dfd7a0c92624bfed",
+   "2026-11-16": "3b2a1424c7926edbd95f73fff33d54bc2e34f34d46817b0c87618f8c474f83d8",
+   "2026-11-17": "11c3a7f2fb616019576fd66b413fd37c410478b0b58af1a9832c6b011900c568",
+   "2026-11-18": "9e8f76a279996a4e0d97c777d49614e834f1cf1d4e6dfec53fba5186697a1d41",
+   "2026-11-19": "43f7dd9286bd09699e28f80801439aae26b64a8312705ddfb91eeb55b192bafa",
+   "2026-11-20": "dbb246bcb53369c28d7441eb50a3f0fe0b33837cf2b8c938276d557107dec74e",
+   "2026-11-21": "a3d87dcf7c26737b5403e1a57d063debb823679a019501e90d3be76f3f33ae4f",
+   "2026-11-22": "480885e7ba3f913dc2fceb089fa0221e4347e302e6b8b46534ca9aaf3889587b",
+   "2026-11-23": "4b210c62370508a1a4a044930d41f8751c235fcad0db65431b93a412bb98b324"
+  },
+  "live": {
+   "2026-10-18": "831eaf9f5cdb1942099e53df847b2aa040f5be536147103b80a328de2f811ebd",
+   "2026-10-19": "8dd9cbffbf550f25f2ce18053e3dca9780f992e88531dfac87d84dd047b91489",
+   "2026-10-20": "0cf3b8c12c7cc0bfc0f727d30eaa11620d98bc54ce2983b14a9e70d933f400e6",
+   "2026-10-21": "b60734ca62918e6d95df6a97eff8e4759c8d2429c9b129d39bb8d4b49d0509bb",
+   "2026-10-22": "599c962a3eaad0c45dde7c6e2e718caa91305ae910fb14ed185725e04ebfe0d7",
+   "2026-10-23": "fa5c58c016f0b76d10e57bf0005dece9c2f90d41a6b4cf5b9211dff72296bb16",
+   "2026-10-24": "d422c99df2d8c75dd6f032a986d29436016ffc21ede8555cae1f31cd1249e0ca",
+   "2026-10-25": "0c78789a76efa6b9d53d10af627b685f67065c1afc07450806e6ebf38df896e2",
+   "2026-10-26": "39c64ebceb2f65f4e99f34f23146ed2e8981cbc8c07f44888aaad37e3c0c593c",
+   "2026-10-27": "7f6397bc0cb47af48609388b9163f02c442f8ee1e1a3b585d03683c9859ab201",
+   "2026-10-28": "19da8e925bd5341657e7be33116f0ca542d8ccb87ef3c86c423927d8e932bc36",
+   "2026-10-29": "edfa24857d5c63d8561de1e8ddcd451aebde00aaf28794b646bd00652b0ae037",
+   "2026-10-30": "2274112b8002ce05c309ae010c4e697d10e9f4dbeee3164781979336ce6f4376",
+   "2026-10-31": "ee7e100d00f3f3525fe7772bbd079281d0a130d0ca091d91fadebf61549504a9",
+   "2026-11-01": "be34b39fe1a607bdc03ffebf57057404584f77710397a33b7a647194de8e62ea",
+   "2026-11-02": "52e6dcfecc6b73c18cd3a55bb48f68c1c4274af8814e7fca2b806b2e59481409",
+   "2026-11-03": "123b9bcabc2b7ac2c5b8517eaaa20201c36e489c8e041836ee56c01e6e7d04ea",
+   "2026-11-04": "cd5f5e091faa9b565aaa4edd07691ab9fd39c26d543aab19aa10922e3ca4887b",
+   "2026-11-05": "b6b4c5f75de59d656ae4715d5f1cc8cc914395483509c9d6bfd2e46074351075",
+   "2026-11-06": "79fde66048551608be51356ca0254fc552c4bc5e6f453ef6605298b55b9ada77",
+   "2026-11-07": "d6efc994a6628f08f95092fad955721d10cee2fc1c26fa900e36f96be24ee10e",
+   "2026-11-08": "85c03bcb147551e8ffc6e6ac99716f3d190d956170bd425ed4369b2e928bd073",
+   "2026-11-09": "dd3a79f44d8f2c24aafef0e1e69e32313b84d06dffd85a88a09b6f4c95138bad",
+   "2026-11-10": "f0c1b32a4a8767fc95e496b7b25a660be01c3d8fec3061cfca66a262461084f1",
+   "2026-11-11": "2f985188807f44f2090781d9121edfa4bc8e536c324de0593de36d45f193051a",
+   "2026-11-12": "6031956cf015267eaa4e0ad410248768f4242a93e3c0acc247fbea5bb6d74163",
+   "2026-11-13": "02467c8f82352a3f1fd99cfacfb9d66f867fdb95aacf33c95f2eb87b91e49682",
+   "2026-11-14": "3b2b5dfbfb512164580e9d8ae067ebb200a31392d7cebd96586dd2a374d59be0",
+   "2026-11-15": "11af773a6268c4ed383b5514eeb66c43a37ad2f0751576bd9ed4805eb9c3c6d6",
+   "2026-11-16": "e1219ef70319f0eae16ef080b353ff2b026bfa8ab08d9ff4c5393f95015c0ab2",
+   "2026-11-17": "eb26c0d993ae535681215883ccc3a923e92e98db80d7e3e0de4af1c84abc44e3",
+   "2026-11-18": "7b8436727da874eda0d250d3d7a2c9ae530264ada79c3ac7fd67ecc44c0d80b7",
+   "2026-11-19": "c7ec93fcdbf05dbdbd539402e36e578bbef7aa2e0410106066b7ce6fceaca848",
+   "2026-11-20": "ecc2ddba80aabe2cf980bd6d5c4356a57b7485724a4a8a9fdc424537a518f73b",
+   "2026-11-21": "a715020116e3bbc5c1a982f9ff139d9f2e39bc10451813675160176e2a928c39",
+   "2026-11-22": "c22075ca7cc30bd3beebecee08d7eba74864636c0f1b3a9e295e03d80e76ed65",
+   "2026-11-23": "b3cf6f20f748e0f03b06670774d00c42d4ac044ca0b7d8c574bfd3d6b4dd870a"
+  },
+  "code": "41a500d73592c60fa183f626568cae9b106149e0badf841532bc6aebe5509a61",
+  "mapping": "0bfa84f8f48efc26f0015722ff9c81e3172858cd25087ba52b10bed83622c6f3",
+  "forecast_cache": {
+   "cacimbas": "1645eccc1d1902d2c929f6793723aefbedffb4134fda0973574b41918b00e15e",
+   "malhadinha": "52111a9ff70ecef3af1933f714f4e40e8276483c66d20dd392ea0e66da1b8a0e"
+  }
+ },
+ "generated": "2026-11-23 15:31 BRT"
+}

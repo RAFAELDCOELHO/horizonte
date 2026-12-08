@@ -1,0 +1,90 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Data — raw/interim/processed are DVC-tracked, never committed to git
+data/raw/
+data/interim/
+data/processed/*
+# Per-plant walk-forward preds: the CI daily report scores past days with them
+# (locked plant forecasts only exist from 2026-10-13 on).
+!data/processed/operational_d1_preds_plant_*_b.parquet
+*.parquet
+*.nc
+*.grib
+
+# Secrets / local config
+.env
+.cdsapirc
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Operational state + prospective forecast log ARE committed: DVC has no
+# remote, so the GitHub Actions runner can only see what is in git.
+!data/forecasts/*.parquet
+!data/operational/*.parquet
+!data/operational/plants/*.parquet
+!data/operational/nwp_cache/*/*/*.parquet
+!data/operational/ifs_ens/*.parquet
+# plan_cut_state (H81b): the frozen consolidated history of the 4 ONS plan columns
+!data/operational/plan_cut_state/*.parquet
+# The shadow's calibration seed (written once by scripts/train_shadow.py): the CI
+# refit's promotion gate and the daily shadow issue read it.
+!data/operational/models/shadow/*.parquet
+!data/operational/ons_forecast/*.parquet
+!data/operational/night/*.parquet
+!data/operational/plants/*.json
+!data/operational/thermal/*.parquet
+!data/forecasts/*/*.parquet
+!data/forecasts/*/*/*.parquet
+!data/forecasts/night/shadow/*/*.parquet
+# any depth: MANIFEST.sha256 lists every issued file and `git add` skips an ignored one
+# silently (the sol_week IFS record under shadow/sol_week/inputs/ was lost on 2026-11-07)
+!data/forecasts/**/*.parquet
+# Golden replay fixture (tests/fixtures/replay/make_fixture.py)
+!tests/fixtures/replay/**/*.parquet
+!tests/fixtures/replay/*.parquet
+# H90 replay fixture of ne_ens_mos (tests/fixtures/ne_ens_mos/make_fixture.py)
+!tests/fixtures/ne_ens_mos/*.parquet
+
+# Generated static site (scripts/build_site.py); uploaded as a private Actions
+# artifact, never committed.
+site/
+
+# Daily real-ensemble archive (scripts/archive_ensembles.py); it cannot be refetched.
+!data/nwp_ensembles/*.parquet
+
+# Single Runs variables the Previous Runs API lacks (cloud layers, BLH, visibility, PWAT),
+# per issue day (scripts/archive_single_runs.py); the API keeps ~200 days only.
+!data/nwp_single_runs/*.parquet
+
+# ONS wind/solar forecast as published the evening before (scripts/archive_ons_forecast.py).
+!data/ons_forecast/*.csv.xz
+
+# ONS per-plant detail (measured wind / irradiance) of D-1 as published, and its 19h
+# version (scripts/archive_ons_detail.py); the ONS revises it later.
+!data/ons_detail/*/*.parquet
+
+# ONS scheduled load of D+1 as published (scripts/archive_ons_load.py); the API keeps no
+# versions, so this is the only point-in-time copy (it was ignored until 2026-10-24).
+!data/ons_load_programmed/*/*.parquet

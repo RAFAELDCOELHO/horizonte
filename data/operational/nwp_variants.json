@@ -1,0 +1,68 @@
+{
+ "criterion": "promote multi iff the 95 % block-bootstrap CI of 1 - RMSE(multi)/RMSE(gfs) is entirely > 0 and the 80 % coverage of multi is in [0.75, 0.85]",
+ "decided": "2026-10-14",
+ "week": {
+  "cacimbas": {
+   "2": [
+    "ecmwf_ifs025",
+    "icon_global"
+   ],
+   "3": [
+    "ecmwf_ifs025",
+    "icon_global"
+   ],
+   "4": [
+    "ecmwf_ifs025"
+   ],
+   "5": [],
+   "6": []
+  },
+  "malhadinha": {
+   "2": [
+    "ecmwf_ifs025",
+    "icon_global"
+   ],
+   "3": [
+    "ecmwf_ifs025",
+    "icon_global"
+   ],
+   "4": [
+    "ecmwf_ifs025"
+   ],
+   "5": [],
+   "6": []
+  }
+ },
+ "morning": {
+  "cacimbas": {
+   "today": [
+    "ecmwf_ifs025",
+    "icon_global"
+   ],
+   "tomorrow": [
+    "ecmwf_ifs025",
+    "icon_global"
+   ]
+  },
+  "malhadinha": {
+   "today": [
+    "ecmwf_ifs025",
+    "icon_global"
+   ],
+   "tomorrow": [
+    "ecmwf_ifs025",
+    "icon_global"
+   ]
+  }
+ },
+ "ne": {
+  "sol": [
+   "ecmwf_ifs025",
+   "icon_global"
+  ],
+  "eol": [
+   "ecmwf_ifs025",
+   "icon_global"
+  ]
+ }
+}

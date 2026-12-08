@@ -1,0 +1,111 @@
+\section{Data and operational setting}\label{sec:data}
+
+\subsection{Sources}
+The service reads five public sources (\cref{tab:sources}). Generation is the ONS per-plant dataset
+filtered to the NE subsystem and to wind (EOL) or solar (SOL) plants, summed across plants at each
+instant and averaged within the hour. Distributed generation (MMGD) is excluded; including it would
+nearly double the solar peak, from about 5.4 to about 9.0\,GW in the source's check. Sums are validated
+against ANEEL capacity with a 5\,\% tolerance. Weather comes exclusively from Open-Meteo, which serves
+three global NWP systems: NOAA GFS (\code{gfs\_global}), ECMWF IFS (\code{ecmwf\_ifs025}) and DWD ICON
+(\code{icon\_global}), for four variables: shortwave radiation, wind speed at 100\,m, cloud cover and
+2\,m temperature. NASA POWER and ERA5 were used in an earlier research phase and are not used by the
+service.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Data sources of the service. All are public and free; the free Open-Meteo API is restricted
+to non-commercial use.}\label{tab:sources}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+\textbf{Source} & \textbf{Content used} & \textbf{Role} \\
+\midrule
+ONS \citep{onsdados} & \code{geracao-usina-2} (EOL/SOL, NE); \code{restricao\_coff\_eolica} /
+  \code{\_fotovoltaica} (half-hourly curtailment by reason) & target; curtailment studies \\
+ONS & \code{programacao\_x\_previsao}: \vprev, \vprog{} for $\approx$540 points, 48 half-hour steps &
+  comparison; H68 and H81 inputs \\
+ANEEL SIGA \citep{aneelsiga} & installed capacity & validation, scaling \\
+CCEE & PLD (spot price) & monitored, not a model input \\
+NOAA CPC \citep{noaaoni} & Oceanic Niño Index, lagged 3--6 months & feature \\
+Open-Meteo \citep{openmeteo} & GFS, IFS, ICON: radiation, wind at 100\,m, cloud, temperature; Previous
+  Runs (training), Single Runs (issue) & main predictors \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Series and periods}
+Four series are scored by the protocol (\cref{fig:map}): the NE solar and NE wind aggregates, and the
+wind plants Cacimbas (Bons Ventos Cacimbas 2, 3, 4, 5 and 7; $23.1+14.7+10.5+21.0+16.8=\SI{86.1}{MW}$)
+and Malhadinha~1 (\hzCapMalhadinha\,MW), both near Ibiapina, Ceará. Solar is scored only in daylight hours
+(clear-sky GHI $>0$). The NE model with NWP trains from March 2024, when the archive of wind at 100\,m
+begins; the model without NWP trains on ONS data from 2019.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{0.52\linewidth}\centering\hzfig[\linewidth]{map_ne}\end{minipage}\hfill
+\begin{minipage}[c]{0.45\linewidth}\small
+\begin{tabular}{@{}l r l@{}}
+\toprule
+\textbf{Series} & \textbf{Capacity} & \textbf{Scored hours} \\
+\midrule
+{\color{solar}\textbf{NE solar}} & \SI{11653}{MW}$^\dagger$ & daylight \\
+{\color{wind}\textbf{NE wind}} & \SI{32295}{MW}$^\dagger$ & 00--23\,h \\
+\textbf{Cacimbas} & \hzCapCacimbas\,MW & 00--23\,h \\
+\textbf{Malhadinha~1} & \hzCapMalhadinha\,MW & 00--23\,h \\
+\bottomrule
+\end{tabular}\\[4pt]
+{\footnotesize $^\dagger$ONS, September 2026.}\\[8pt]
+\begin{tabular}{@{}l l@{}}
+\toprule
+\textbf{Window} & \textbf{Issue days} \\
+\midrule
+Development (seen) & 2025-01-01 to \\
+ & 2026-10-12 \\
+\quad NE: 646 days & \\
+\quad (\num{15414} target hours) & \\
+\quad plants: 647 days & \\
+Prospective (locked) & from 2026-10-13 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{Left: the NE subsystem with the NWP points used by the regional-index shadows (wind points
+in blue, solar points in orange, marker area proportional to the capacity they represent) and the two
+plants in Ceará. Right: the four scored series and the two evaluation windows. Only the prospective
+window can promote a model.}\label{fig:map}
+\end{figure}
+
+\paragraph{Development window.} Issues from 2025-01-01 to 2026-10-12 form the development window:
+646 scored days in the NE (\num{15414} target hours) and 647 at the plants. The protocol marks it
+\code{status = "seen"} and \code{usable\_for\_promotion = false}: every promotion study so far reused
+it, and the production recipe itself (including the sunrise calibrator and the holiday flag) was chosen
+while looking at those days. Its history comes from a walk-forward backtest with monthly refits, not
+from locked issues.
+
+\paragraph{Prospective holdout.} Issues from 2026-10-13 on count only if the forecast was written before
+the first target hour and all 24 target hours were published; the scoreboard is append-only and is the
+only data with \code{usable\_for\_promotion = true}. On 2026-10-21, nine D+1 logs were locked
+(2026-10-13 to 2026-10-21) and no scoreboard cell had more than three scored days.
+
+\subsection{What is known at 13:00}
+\Cref{fig:timeline} shows the information set at issue time. The observation cut-off is D$-$1 23:00:
+ONS had that hour available at about 12:40 BRT on day D in the author's measurement. Weather inputs
+are the NWP runs that already existed at 13:00, counting a run as available 8\,h after its
+initialisation: Open-Meteo's \code{previous\_day1} run for target hours 00--08 and
+\code{previous\_day2} for 09--23. Training uses the Previous Runs API and issue uses the Single Runs
+API with the same rule, so that training and serving see runs of the same age. The ONS forecast and
+schedule for D+1 are published only later, at about 19:47 BRT on D for the PDP and about 16:18 BRT for
+DESSEM, i.e.\ roughly 3 to 7\,h after our issue; we use them only for comparison and in the evening
+re-issue (\cref{sec:night}).
+
+\begin{figure}[t]
+  \centering
+  \hztikz{timeline}
+  \caption{Information available at the 13:00 BRT issue on day D. Observed generation is cut at
+  D$-$1 23:00; the NWP runs are those already published (8\,h after initialisation); the operator's own
+  D+1 forecast and schedule arrive hours after the issue and are therefore comparators, not inputs.}
+  \label{fig:timeline}
+\end{figure}
+
+\paragraph{Climate index and calendar.} The ONI centred on month $m$ is treated as published on
+day~15 of month $m+2$ (a conservative rule) and enters with lags of 3 to 6 months. The backtest uses the
+current ONI vintage, a small look-ahead that cannot be removed because past vintages are not archived.
+National holidays enter as a flag.

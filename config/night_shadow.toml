@@ -1,0 +1,30 @@
+# Night shadow NA (H128, docs/results/ne_points_night.md): the NE wind night update with the
+# weights refit on the served 13:00 input (ne_points, H50) instead of P, issued NEXT TO the
+# served night (scripts/forecast_night_shadow.py), never instead of it. The author's
+# decision of 2026-11-03 ("Sim, sombra da noite"): own family (H128, m = 1), verdict with
+# n >= 90 issue days, the input of the served night is not changed before the verdict.
+# Weights = FROZEN["NA"] of scripts/experiments/ne_points_night.py (2025 issue days, H68's
+# rule), blocks as in config/night_blend.toml. A separate file: the served night's log
+# carries the sha256 of night_blend.toml, which therefore stays as it is.
+
+[meta]
+hypothesis = "H128"
+series = "ne_eol"
+input = "ne_points"  # data/forecasts/shadow/ne_points/D+1_<D>.parquet, the eol rows
+seed = "data/operational/night/seed_ne_eol_h128_na.parquet"  # ne_points_night.py --stage seed
+
+[weights]
+b0 = [0.5, 0.0, 0.5]
+b1 = [0.25, 0.0, 0.75]
+b2 = [0.0, 0.0, 1.0]
+b3 = [0.5, 0.0, 0.5]
+
+[emission]
+start = "2026-11-05"  # the day after the merge (push on 2026-11-04)
+# Added 2026-11-23 (weights untouched): the first issue day NOT issued. Stopped with the
+# served night (H68, stopped by its abandon rule 1 on the same day): N0, the comparator of
+# the only verdict-bearing comparison, is no longer issued, and NA's own rule 1 (H68's,
+# docs/results/ne_points_night.md) would fire at its first reading on 2026-12-05 (6
+# misses already, the same reserves defect, PR #30). The logs stay; N0 and NA fold into
+# the H68b re-registration after PR #30. The author's decision of 2026-11-23.
+stop = "2026-11-23"

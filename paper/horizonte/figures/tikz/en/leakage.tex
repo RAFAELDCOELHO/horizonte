@@ -1,0 +1,45 @@
+% GERADO por src/build.py a partir de src/leakage.tex.in (en). Edite o modelo e as strings, não este arquivo.
+\begin{tikzpicture}[hz]
+  % moldura dos dois blocos
+  \draw[hzband, draw=ok!50] (0,1.0) rectangle (16.9,-2.95);
+  \node[hzlab, text=ok!80!txt] at (0.25,0.9) {PRODUCTION PIPELINE: changing the future must change nothing};
+  \draw[hzband, draw=alert!50, fill=alert!5] (0,-3.95) rectangle (16.9,-7.9);
+  \node[hzlab, text=alert] at (0.25,-4.05) {PERMANENT RED CONTROL: a model that reads the future on purpose must be caught};
+  % linha: ox, y, tipo (0 = real, 1 = envenenado), estilo do pipeline, cor da curva, forma, rótulo
+  \def\row#1#2#3#4#5#6#7{%
+    \draw[ok, fill=ok!16] (0.25,#2-0.28) rectangle (3.25,#2+0.28);
+    \node[hzsmall] at (1.75,#2) {past, as observed};
+    \ifnum#1=0
+      \draw[graphite, fill=white] (3.25,#2-0.28) rectangle (5.65,#2+0.28);
+      \node[hzsmall] at (4.45,#2) {real future};
+    \else
+      \draw[alert, fill=alert!22] (3.25,#2-0.28) rectangle (5.65,#2+0.28);
+      \fill[alert] (3.5,#2+0.17) -- (3.4,#2-0.02) -- (3.48,#2-0.02) -- (3.42,#2-0.17) -- (3.6,#2+0.03) -- (3.52,#2+0.03) -- cycle;
+      \node[hzsmall, text=alert] at (4.72,#2) {future altered};
+    \fi
+    \draw[graphite, dashed, line width=0.7pt] (3.25,#2+0.42) -- (3.25,#2-0.42);
+    \draw[hzflow] (5.75,#2) -- (6.55,#2);
+    \node[hzbox, draw=#3, minimum width=2.7cm, minimum height=0.95cm] (pp#7) at (7.9,#2) {};
+    \pic at ([xshift=0.5cm]pp#7.west) {ico gear=#3};
+    \node[anchor=west, inner sep=0pt, text width=1.55cm, align=left, font=\sffamily\bfseries\scriptsize] at ([xshift=0.85cm]pp#7.west) {#4};
+    \draw[hzflow] (9.35,#2) -- (10.05,#2);
+    \draw[#5, line width=1.2pt] plot[smooth] coordinates {#6};
+    \node[anchor=west, text=#5, inner sep=0pt] at (12.2,#2) {#7};
+    \draw[hzflow, draw=#5] (12.65,#2) -- (13.55,#2);}
+  % ---- bloco A: pipeline de produção --------------------------------------------
+  \row{0}{0}{brandB}{Production pipeline}{brandB}{(10.15,-0.1) (10.5,0.1) (10.85,-0.05) (11.2,0.2) (11.55,0.1) (11.9,0.25)}{$P$}
+  \row{1}{-1.9}{brandB}{Production pipeline}{ok}{(10.15,-2.0) (10.5,-1.8) (10.85,-1.95) (11.2,-1.7) (11.55,-1.8) (11.9,-1.65)}{$P'$}
+  \node[hzsmall, anchor=north, text=graphite] at (3.25,-2.35) {issue time};
+  \node[hzsmall, anchor=north, text=graphite] at (3.25,-7.35) {issue time};
+  \node[hzbox, draw=ok, fill=ok!10, line width=1pt, minimum width=3.3cm, minimum height=2.3cm] (cmpA) at (15.2,-0.95) {};
+  \draw[ok, line width=2pt] ([shift={(-1.4,0.65)}]cmpA.center) -- ++(0.14,-0.17) -- ++(0.3,0.36);
+  \node[anchor=west, inner sep=0pt, font=\sffamily\bfseries\small] at ([shift={(-0.75,0.65)}]cmpA.center) {$P = P'$};
+  \node[anchor=north west, inner sep=0pt, text width=2.9cm, align=left, font=\sffamily\scriptsize] at ([shift={(-1.45,0.3)}]cmpA.center) {identical, bit for bit: the future does not enter and the test is green.};
+  % ---- bloco B: controle vermelho permanente -------------------------------------
+  \row{0}{-5.1}{alert}{Leaky control}{alert}{(10.15,-5.2) (10.5,-5.0) (10.85,-5.15) (11.2,-4.9) (11.55,-5.0) (11.9,-4.85)}{$Q$}
+  \row{1}{-6.9}{alert}{Leaky control}{alert}{(10.15,-7.1) (10.5,-6.75) (10.85,-7.05) (11.2,-6.55) (11.55,-7.0) (11.9,-6.45)}{$Q'$}
+  \node[hzbox, draw=alert, fill=alert!8, line width=1pt, minimum width=3.3cm, minimum height=2.3cm] (cmpB) at (15.2,-6.0) {};
+  \draw[ok, line width=2pt] ([shift={(-1.4,0.65)}]cmpB.center) -- ++(0.14,-0.17) -- ++(0.3,0.36);
+  \node[anchor=west, inner sep=0pt, font=\sffamily\bfseries\small] at ([shift={(-0.75,0.65)}]cmpB.center) {$Q \neq Q'$};
+  \node[anchor=north west, inner sep=0pt, text width=2.9cm, align=left, font=\sffamily\scriptsize] at ([shift={(-1.45,0.3)}]cmpB.center) {the leak is caught: the test is red by design. If it ever turned green, the test would be blind.};
+\end{tikzpicture}

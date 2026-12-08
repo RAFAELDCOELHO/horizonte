@@ -1,0 +1,16 @@
+# Dependencies of the shadow `ne_ens` (docs/results/ne_ifs_ens.md, H76b) live emission ONLY:
+# `scripts/shadow.py emit-ens` reads the 00 UTC run of D of the ECMWF IFS ENS from the
+# dynamical.org Icechunk store. Installed by its own step of forecast-daily.yml, AFTER the
+# production issue, never by the production step (the production step must not depend on
+# them); nothing in src/ imports them. The pins are the ones the H76a fetch was measured
+# with (requirements-experiments.txt); xarray is pinned by constraints.txt.
+#   pip install -c constraints.txt -r requirements-ens-shadow.txt
+dynamical-catalog==1.0.1
+icechunk==2.3.0
+zarr==3.4.1
+numcodecs==0.17.1
+donfig==0.8.1.post1
+google-crc32c==1.9.0
+gribberish==1.8.4
+msgspec==0.22.0
+xarray

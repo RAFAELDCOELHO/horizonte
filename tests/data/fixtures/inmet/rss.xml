@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+<channel>
+<title>Avisos</title>
+<link>https://avisos.inmet.gov.br</link>
+<description>Avisos atuais na América do Sul</description>
+<!-- About Copyright: Licenca de Uso: O conteudo deste site, podera ser reproduzido desde que citada a fonte, excetuando os casos especificados em contrario e os conteudos replicados de outras fontes. O INMET nao se responsabiliza por eventuais danos que o conteudo hospedado por terceiros possa causar, sejam estes morais ou materiais. -->
+<copyright>public domain</copyright>
+<language>pt-BR</language>
+<pubDate>Fri, 23 Oct 2026 20:06:16 +0000</pubDate>
+<item>
+<title>Aviso de Baixa Umidade. Severidade Grau: Perigo Potencial</title>
+<link>https://apiprevmet3.inmet.gov.br/avisos/rss/56156</link>
+<description><![CDATA[<table border="0" cellspacing="0" cellpadding="3"><tr><th align="left">Status</th><td>Alert</td></tr><tr><th align="left">Evento</th><td>Baixa Umidade</td></tr><tr><th align="left">Severidade</th><td>Perigo Potencial</td></tr><tr><th align="left">Início</th><td>2026-10-22 12:00:00.0</td></tr><tr><th align="left">Fim</th><td>2026-10-23 20:00:00.0</td></tr><tr><th align="left">Descrição</th><td>INMET publica aviso iniciando em: 22/10/2026 12:00. Umidade relativa do ar variando entre 30% e 20%. Baixo risco de incêndios florestais e à saúde.</td></tr><tr><th align="left">Área</th><td>Aviso para as Áreas: Sul Cearense, Vale São-Franciscano da Bahia, Sudeste Piauiense, Sertões Cearenses, Sertão Pernambucano, Leste Maranhense, São Francisco Pernambucano, Centro-Norte Piauiense, Sertão Alagoano, Sertão Paraibano, Oeste Potiguar, Oriental do Tocantins, Norte Goiano, Sul Maranhense, Jaguaribe, Sudoeste Piauiense, Leste Goiano, Borborema, Extremo Oeste Baiano, Centro-Sul Cearense, Norte Piauiense, Norte Maranhense, Norte de Minas, Agreste Pernambucano, Noroeste de Minas, Central Potiguar, Norte Cearense, Noroeste Cearense, Centro Maranhense</td></tr><tr><th align="left">Link Gráfico</th><td><a href='https://avisos.inmet.gov.br/56156'>https://avisos.inmet.gov.br/56156</a></td></tr></table>]]></description>
+<pubDate>Thu, 22 Oct 2026 12:00:00 +0000</pubDate>
+<guid>https://apiprevmet3.inmet.gov.br/avisos/rss/56156</guid>
+</item>
+<item>
+<title>Aviso de Acumulado de Chuva. Severidade Grau: Perigo</title>
+<link>https://apiprevmet3.inmet.gov.br/avisos/rss/56123</link>
+<description><![CDATA[<table border="0" cellspacing="0" cellpadding="3"><tr><th align="left">Status</th><td>Alert</td></tr><tr><th align="left">Evento</th><td>Acumulado de Chuva</td></tr><tr><th align="left">Severidade</th><td>Perigo</td></tr><tr><th align="left">Início</th><td>2026-10-20 00:01:00.0</td></tr><tr><th align="left">Fim</th><td>2026-10-20 23:59:00.0</td></tr><tr><th align="left">Descrição</th><td>INMET publica aviso iniciando em: 20/10/2026 00:01. Chuva entre 30 a 60 mm/h ou 50 a 100 mm/dia. Risco de alagamentos, deslizamentos de encostas, transbordamentos de rios, em cidades com tais áreas de risco.</td></tr><tr><th align="left">Área</th><td>Aviso para as Áreas: Sul Baiano, Jequitinhonha, Vale do Mucuri, Centro Sul Baiano</td></tr><tr><th align="left">Link Gráfico</th><td><a href='https://avisos.inmet.gov.br/56123'>https://avisos.inmet.gov.br/56123</a></td></tr></table>]]></description>
+<pubDate>Tue, 20 Oct 2026 00:01:00 +0000</pubDate>
+<guid>https://apiprevmet3.inmet.gov.br/avisos/rss/56123</guid>
+</item>
+</channel>
+</rss>

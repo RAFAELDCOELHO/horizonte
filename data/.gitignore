@@ -1,0 +1,3 @@
+/raw
+/processed/*
+!/processed/operational_d1_preds_plant_*_b.parquet

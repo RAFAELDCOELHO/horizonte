@@ -1,0 +1,27 @@
+# Dependencies of the shadow `ne_chronos_c9` (docs/results/ne_chronos_shadow.md, H126)
+# live emission ONLY: its child process (scripts/chronos_infer.py) runs Chronos-2 on the
+# pinned weights. Installed by its own step of forecast-daily.yml with --no-deps, so that
+# nothing the service already has (numpy, pandas, torch, click, ...) moves; the list is
+# closed (checked with `uv pip check` on a clean service env). Nothing in src/ or in the
+# production issue imports them; without them the shadow is simply not issued.
+#   pip install --no-deps -r requirements-chronos-shadow.txt
+# torch is production's (requirements-torch.txt).
+chronos-forecasting==2.3.2
+transformers==5.22.1
+accelerate==1.15.0
+einops==0.8.2
+huggingface-hub==2.4.0
+hf-xet==1.8.0
+httpx2==2.16.0
+httpcore2==2.16.0
+truststore==0.10.5
+safetensors==0.8.0
+tokenizers==0.23.3
+regex==2026.9.29
+psutil==7.2.2
+typer==0.26.8
+shellingham==1.5.4
+rich==15.0.0
+markdown-it-py==4.2.0
+mdurl==0.1.2
+annotated-doc==0.0.4

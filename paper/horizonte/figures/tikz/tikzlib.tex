@@ -1,0 +1,79 @@
+% Biblioteca comum dos diagramas TikZ. Entrar uma vez no preâmbulo, depois de palette.tex:
+%   \usepackage{tikz} \input{palette} \input{figures/tikz/tikzlib}
+\usetikzlibrary{arrows.meta,positioning,shapes,fit,calc,backgrounds,shadows}
+\tikzset{
+  hz/.style={font=\sffamily\footnotesize, text=txt, line cap=round, line join=round,
+    every node/.append style={execute at begin node={\hyphenpenalty=10000\relax}},
+    >={Stealth[length=4.2pt,width=3.6pt]}},
+  hzbox/.style={rounded corners=4pt, draw=brandB, fill=white, line width=0.7pt,
+    drop shadow={shadow xshift=0.4pt, shadow yshift=-0.6pt, fill=graphite, opacity=0.14}},
+  hzband/.style={rounded corners=8pt, fill=soft, line width=0.6pt},
+  hzflow/.style={-{Stealth[length=4.2pt,width=3.6pt]}, line width=0.9pt, draw=brandB},
+  hzdash/.style={-{Stealth[length=4.2pt,width=3.6pt]}, line width=0.8pt, draw=graphite, dash pattern=on 2.4pt off 2pt},
+  hzlab/.style={font=\sffamily\bfseries\scriptsize, anchor=north west, inner sep=0pt},
+  hzbadge/.style={circle, fill=brandC, text=white, font=\sffamily\bfseries\scriptsize, inner sep=0pt,
+    minimum size=0.46cm},
+  hzsmall/.style={font=\sffamily\scriptsize, text=txt},
+  hzchip/.style={rounded corners=5pt, fill=brandB!12, draw=none, font=\sffamily\bfseries\scriptsize,
+    text=brandC, inner xsep=6pt, inner ysep=3pt},
+}
+% ---- ícones (≈0,6 cm); argumento = cor ------------------------------------------------
+\tikzset{
+  pics/ico cloud/.style args={#1}{code={
+    \fill[#1] (-0.2,-0.07) circle (0.13) (0,0.05) circle (0.19) (0.2,-0.04) circle (0.14);
+    \fill[#1] (-0.2,-0.2) rectangle (0.2,0.0);}},
+  pics/ico gear/.style args={#1}{code={
+    \fill[#1] circle (0.17);
+    \foreach \a in {0,45,...,315}{\fill[#1,rotate=\a] (-0.05,0.12) rectangle (0.05,0.26);}
+    \fill[white] circle (0.075);}},
+  pics/ico lock/.style args={#1}{code={
+    \draw[#1, line width=1.6pt] (-0.1,0.02) -- (-0.1,0.12) arc (180:0:0.1) -- (0.1,0.02);
+    \fill[#1, rounded corners=1.5pt] (-0.2,-0.25) rectangle (0.2,0.04);
+    \fill[white] (0,-0.1) circle (0.04); \fill[white] (-0.015,-0.2) rectangle (0.015,-0.1);}},
+  pics/ico chart/.style args={#1}{code={
+    \fill[#1] (-0.2,-0.2) rectangle (-0.09,-0.02) (-0.055,-0.2) rectangle (0.055,0.1) (0.09,-0.2) rectangle (0.2,0.24);
+    \draw[#1, line width=0.6pt] (-0.25,-0.235) -- (0.25,-0.235);}},
+  pics/ico page/.style args={#1}{code={
+    \draw[#1, line width=0.9pt, rounded corners=1.5pt] (-0.25,-0.2) rectangle (0.25,0.2);
+    \fill[#1] (-0.25,0.1) rectangle (0.25,0.2);
+    \fill[#1] (-0.17,-0.02) rectangle (0.0,0.0) (-0.17,-0.1) rectangle (0.12,-0.08);}},
+  pics/ico bell/.style args={#1}{code={
+    \fill[#1] (-0.2,-0.12) -- (-0.14,-0.12) arc (180:0:0.14 and 0.28) -- (0.2,-0.12) -- cycle;
+    \fill[#1] (-0.24,-0.2) rectangle (0.24,-0.12);
+    \fill[#1] (0,-0.25) circle (0.06);}},
+  pics/ico table/.style args={#1}{code={
+    \draw[#1, line width=0.9pt, rounded corners=1.5pt] (-0.24,-0.2) rectangle (0.24,0.2);
+    \draw[#1, line width=0.6pt] (-0.24,0.04) -- (0.24,0.04) (-0.24,-0.08) -- (0.24,-0.08) (-0.04,0.2) -- (-0.04,-0.2);
+    \fill[#1] (-0.24,0.04) rectangle (0.24,0.2);}},
+  pics/ico sliders/.style args={#1}{code={
+    \foreach \x/\y in {-0.17/0.08,0/-0.08,0.17/0.12}{
+      \draw[#1, line width=0.9pt] (\x,-0.22) -- (\x,0.22);
+      \fill[#1] (\x,\y) circle (0.065);}}},
+  pics/ico blend/.style args={#1}{code={
+    \draw[#1, line width=1.1pt] (-0.25,0.17) .. controls (0,0.17) and (0,0) .. (0.2,0)
+      (-0.25,0) -- (0.2,0) (-0.25,-0.17) .. controls (0,-0.17) and (0,0) .. (0.2,0);
+    \fill[#1] (0.19,0) -- (0.1,0.07) -- (0.1,-0.07) -- cycle;}},
+  pics/ico shift/.style args={#1}{code={
+    \draw[#1, line width=0.8pt] (-0.25,0) -- (0.25,0);
+    \draw[#1, line width=1.1pt] (-0.12,-0.2) -- (-0.12,0.18) (0.12,0.2) -- (0.12,-0.18);
+    \fill[#1] (-0.12,0.24) -- (-0.2,0.12) -- (-0.04,0.12) -- cycle (0.12,-0.24) -- (0.04,-0.12) -- (0.2,-0.12) -- cycle;}},
+  pics/ico doc/.style args={#1}{code={
+    \fill[#1, rounded corners=1.5pt] (-0.18,-0.25) rectangle (0.18,0.25);
+    \foreach \y in {0.12,0.02,-0.08}{\fill[white] (-0.1,\y) rectangle (0.1,\y+0.03);}
+    \fill[white] (-0.1,-0.18) rectangle (0.02,-0.15);}},
+  pics/ico mail/.style args={#1}{code={
+    \draw[#1, line width=0.9pt, rounded corners=1.5pt] (-0.25,-0.17) rectangle (0.25,0.17);
+    \draw[#1, line width=0.9pt] (-0.25,0.17) -- (0,-0.04) -- (0.25,0.17);}},
+  pics/ico chat/.style args={#1}{code={
+    \fill[#1, rounded corners=3pt] (-0.25,-0.14) rectangle (0.25,0.2);
+    \fill[#1] (-0.12,-0.12) -- (-0.18,-0.26) -- (0.0,-0.12) -- cycle;
+    \foreach \x in {-0.12,0,0.12}{\fill[white] (\x,0.03) circle (0.032);}}},
+  pics/ico json/.style args={#1}{code={
+    \node[font=\sffamily\bfseries\large, text=#1, inner sep=0pt] {\{\,\}};}},
+}
+% Cartão com ícone: nome, centro, largura, altura, cor, ícone (ex.: ico cloud=brandA), título, corpo
+\newcommand{\hzcard}[8]{%
+  \node[hzbox, draw=#5, minimum width=#3, minimum height=#4] (#1) at #2 {};
+  \pic at ([xshift=0.62cm]#1.west) {#6};
+  \node[anchor=west, text width=\dimexpr#3-1.4cm\relax, align=left, inner sep=0pt]
+    at ([xshift=1.08cm]#1.west) {\textbf{#7}\\[1.5pt]{\scriptsize #8}};}

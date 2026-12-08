@@ -1,0 +1,191 @@
+% Horizonte -- technical report (registered-report preprint), English.
+% Build:  cd paper/horizonte && tectonic --keep-logs -o build main.tex
+% Every number in the text comes from FACTS.md (file:line) or the primary source it cites.
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------- page & fonts
+\usepackage[a4paper, textwidth=16cm, top=2.5cm, bottom=2.6cm, headsep=0.9cm, footskip=1.1cm]{geometry}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Semibold,
+  ItalicFont=*-Italic, BoldItalicFont=*-SemiboldItalic]
+\setsansfont{LibertinusSans}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic]
+\setmonofont{LibertinusMono}[Extension=.otf, UprightFont=*-Regular, Scale=0.86]
+\setmathfont{LibertinusMath-Regular.otf}
+\usepackage{microtype}
+\linespread{1.04}
+\setlength{\emergencystretch}{1.5em}
+
+% ---------------------------------------------------------------- colour & graphics
+\usepackage{xcolor}
+\input{palette.tex}
+\input{numbers.tex}  % generated: scripts/paper_numbers.py
+\usepackage{graphicx}
+\usepackage{tikz}
+\input{figures/tikz/tikzlib.tex}
+\usepackage[most]{tcolorbox}
+
+% ---------------------------------------------------------------- tables & numbers
+\usepackage{booktabs, longtable, array, multirow, tabularx}
+\usepackage{siunitx}
+\sisetup{group-separator={,}, group-minimum-digits=4, detect-all, retain-explicit-plus,
+  range-phrase={--}, range-units=single, per-mode=symbol}
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt, leftmargin=1.4em}
+
+% ---------------------------------------------------------------- headings, captions, header
+\usepackage[explicit]{titlesec}
+\titleformat{\section}{\sffamily\Large\bfseries\color{brandC}}
+  {\colorbox{brandC}{\makebox[1.6em]{\color{white}\thesection}}}{0.6em}{#1}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{brandC}}{\thesubsection}{0.6em}{#1}
+\titleformat{\subsubsection}[runin]{\sffamily\normalsize\bfseries\color{brandB}}{}{0pt}{#1.}
+\titlespacing*{\section}{0pt}{2.2ex plus 0.6ex minus 0.3ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus 0.5ex minus 0.3ex}{0.8ex}
+\titlespacing*{\subsubsection}{0pt}{1.2ex plus 0.4ex}{0.6em}
+\usepackage[font={small}, labelfont={sf,bf,color=brandC}, labelsep=period, justification=justified,
+  singlelinecheck=false, skip=6pt]{caption}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\scriptsize\color{graphite}Horizonte \textperiodcentered{} a pre-registered,
+  public-data D+1 forecast for Northeast Brazil}
+\fancyhead[R]{\sffamily\scriptsize\color{graphite}Registered-report preprint, v1.4 draft \textperiodcentered{} 2026-11-23}
+\fancyfoot[C]{\sffamily\small\color{brandC}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\color{brandA!60}\hrule height \headrulewidth width\headwidth}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\sffamily\small\color{brandC}\thepage}}
+
+% ---------------------------------------------------------------- bibliography & links
+\usepackage[round, authoryear, sort]{natbib}
+\setlength{\bibsep}{2pt}
+\PassOptionsToPackage{hyphens}{url}% long URLs of the external references break at hyphens
+\usepackage[hyperfootnotes=false]{hyperref}
+\hypersetup{colorlinks=true, linkcolor=brandC, citecolor=brandB, urlcolor=brandB,
+  pdftitle={Horizonte: a pre-registered, public-data, day-ahead probabilistic forecast of
+  wind and solar power in Northeast Brazil}, pdfauthor={Rafael D. Coelho},
+  pdfkeywords={probabilistic forecasting, wind power, solar power, conformal prediction,
+  pre-registration, curtailment, Brazil}}
+\usepackage[capitalise, noabbrev]{cleveref}
+\crefname{hypothesis}{hypothesis}{hypotheses}
+
+% ---------------------------------------------------------------- house macros
+\newcommand{\pendingbox}[2][\linewidth]{%
+  \typeout{figure pending: #2}%
+  \fcolorbox{graphite!50}{soft}{\parbox[c][4.2cm][c]{\dimexpr#1-2\fboxsep-2\fboxrule\relax}{%
+    \centering\sffamily\small\color{graphite}figure pending: \texttt{#2}}}}
+% Data figure (PDF from scripts/paper_figures.py) with fallback box
+\newcommand{\hzfig}[2][\linewidth]{%
+  \IfFileExists{figures/en/#2.pdf}{\includegraphics[width=#1]{figures/en/#2.pdf}}{\pendingbox[#1]{#2}}}
+% TikZ diagram (17 cm canvas) scaled to the given width, with fallback box
+\newcommand{\hztikz}[2][\linewidth]{%
+  \IfFileExists{figures/tikz/en/#2.tex}{\resizebox{#1}{!}{\input{figures/tikz/en/#2.tex}}}{\pendingbox[#1]{#2}}}
+\newcommand{\outcome}[2]{\textcolor{#1}{\sffamily\bfseries #2}}
+\newcommand{\prereg}{\tikz[baseline=-0.55ex]\draw[brandC, line width=0.9pt, line cap=round, line join=round] (0,0.02)--(0.06,-0.05)--(0.18,0.1);}
+\newcommand{\ci}[2]{\,{\color{graphite}[$#1$;\,$#2$]}}     % [lo; hi] confidence interval (math minus)
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\pth}[1]{\nolinkurl{#1}}  % file path, breaks at / and .
+\newcommand{\vprev}{\texttt{val\_\allowbreak{}previsao}}
+\newcommand{\vprog}{\texttt{val\_\allowbreak{}programado}}
+\newcommand{\Hy}[1]{\textsf{\bfseries\color{brandC}H#1}}  % hypothesis id
+\newcommand{\Gt}[1]{\textsf{\bfseries\color{brandB}G#1}}  % gate id
+\newcommand{\crpsfull}{CRPS\textsubscript{full}}
+\DeclareMathOperator{\CRPS}{CRPS}
+\DeclareMathOperator{\RMSE}{RMSE}
+
+\newtcolorbox{keybox}[1][Key findings]{enhanced, breakable, colback=soft, colframe=brandC,
+  boxrule=0.6pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\sffamily\bfseries\small, coltitle=white, colbacktitle=brandC, title={#1},
+  attach boxed title to top left={xshift=8pt, yshift=-2.2mm}, boxed title style={arc=2pt, boxrule=0pt}}
+\newtcolorbox{gatebox}[1]{enhanced, breakable, colback=white, colframe=brandB, boxrule=0.6pt,
+  borderline west={2.5pt}{0pt}{brandB}, arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\sffamily\bfseries\small, coltitle=brandB, colbacktitle=brandB!8,
+  title={Pre-registered gate #1}, fontupper=\small}
+\newtcolorbox{cautionbox}[1][Read with care]{enhanced, colback=alert!4, colframe=alert!70!black,
+  boxrule=0.5pt, arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt, fonttitle=\sffamily\bfseries\small,
+  coltitle=alert!70!black, colbacktitle=alert!8, title={#1}, fontupper=\small}
+
+% ---------------------------------------------------------------- title block
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  \begingroup\setlength{\parindent}{0pt}\raggedright
+  {\sffamily\scriptsize\bfseries\color{brandB}\MakeUppercase{Registered-report preprint
+    \textperiodcentered{} stage 1 with development results \textperiodcentered{} prospective verdicts due 2027}\par}
+  \vspace{6pt}
+  {\sffamily\fontsize{19}{23}\selectfont\bfseries\color{brandC}\hyphenpenalty=10000\exhyphenpenalty=10000\@title\par}
+  \vspace{10pt}
+  {\large Rafael D.\ Coelho\par}
+  {\small\color{graphite}Independent Researcher, Brazil\par}
+  {\small\color{graphite}Version 1.4 draft, 23 November 2026: v1.3 of 25 October with its errors corrected (checked against repository HEAD \texttt{1cef2c02}); not yet submitted\par}
+  \vspace{4pt}{\color{brandA}\rule{\linewidth}{1.2pt}}\par
+  \endgroup}
+\makeatother
+
+\title{Horizonte: a pre-registered, public-data, day-ahead probabilistic forecast of wind and
+solar power in Northeast Brazil, and the \hzHypAllTotalWords{} hypotheses it reported}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+
+\begin{figure}[h!]
+  \centering
+  \IfFileExists{figures/extra/graphical_abstract.tex}{\input{figures/extra/graphical_abstract.tex}}{\pendingbox{graphical_abstract}}
+  \caption{Graphical abstract. A D+1 probabilistic forecast built only from public data is described on
+  a development window that it has already seen, and judged only on a locked prospective holdout. The
+  strip below counts the 111 hypotheses of the ledger by outcome (\cref{sec:ledger}).}
+  \label{fig:graphical}
+\end{figure}
+
+\input{sections/01_introduction}
+\input{sections/02_related}
+\input{sections/03_data}
+\input{sections/04_method}
+\input{sections/05_protocol}
+\input{sections/06_results}
+\input{sections/07_curtailment}
+\input{sections/08_ledger}
+\input{sections/09_limitations}
+\input{sections/10_conclusion}
+
+\section*{Use of AI tools}
+\addcontentsline{toc}{section}{Use of AI tools}
+This is a single-author work done with AI coding agents. The author chose the problem, set the design and the
+evaluation protocol, and made the decisions that the protocol reserves for a person: what is served, when a shadow
+is declared, deviations from a pre-registration, and how disputed ledger rows are classified. The ledger and the
+result documents record these decisions in the author's own words, marked ``decisão do autor'' or ``decisão do
+usuário''. The author did not approve each pre-registration one by one. Coding agents built on Anthropic's Claude,
+run by the author in Claude Code sessions (some of which coordinated others), proposed many of the hypotheses and
+wrote their pre-registrations under the author's standing instructions; they also wrote most of the code, ran the
+analyses, and drafted and revised the text, this paper included. Other agents reviewed the work: daily reviews by
+Claude agents and, on some days, by xAI's Grok, and an audit that re-derived the quantitative claims of
+version~1.3 from their sources and found errors that this version corrects. The commit history does not record
+which changes an agent wrote.
+
+The checks are the same whoever wrote a line. A generator (\code{paper\_numbers.py}) produces the main tables, the
+confidence intervals quoted in the text, the hypothesis counts and the state of the service from the repository at
+pinned commits, and a test fails if they are edited by hand (\cref{app:repro}); other numbers are still typed in
+the text, and those of version~1.3 were checked one by one in the audit. Of the \hzVerdictComparisons{} verdict
+comparisons on the development window, \hzPreregDeclared{} are declared pre-registered, and git proves the
+pre-registration-before-result order for \hzPreregGit{} (\cref{sec:ledger}). Tests cover the code, and a catalogue of
+deliberate bugs (\code{mutants.py}) checks that the tests still catch them. No AI system is an author; the author is
+responsible for all of the content.
+
+\section*{Acknowledgements and data}
+\addcontentsline{toc}{section}{Acknowledgements and data}
+All inputs are public: ONS open data, ANEEL SIGA, CCEE, NOAA CPC and the Open-Meteo APIs. The free
+Open-Meteo API is for non-commercial use only; a commercial deployment needs its paid plan. The author
+received no funding for this work and declares no competing interests.
+
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\appendix
+\crefalias{section}{appendix}
+\input{sections/11_appendix}
+
+\end{document}

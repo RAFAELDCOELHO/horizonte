@@ -1,0 +1,62 @@
+\begin{tikzpicture}[hz]
+  % painel: x0, número, título
+  \def\panel#1#2#3{%
+    \draw[hzband, draw=brandB!35] (#1,0) rectangle (#1+3.92,-7.4);
+    \node[hzbadge] at (#1+0.4,-0.42) {#2};
+    \node[anchor=west, text width=2.95cm, align=left, inner sep=0pt, font=\sffamily\bfseries\footnotesize] at (#1+0.72,-0.42) {#3};}
+  \def\cap#1#2{\node[anchor=north west, text width=3.55cm, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (#1+0.2,-5.0) {#2};}
+  % ---- 1 carga leve e excedente --------------------------------------------------
+  \panel{0}{1}{@@p1@@}
+  \begin{scope}[shift={(0.45,-4.4)}]
+    \draw[graphite!60, ->] (0,0) -- (3.3,0); \draw[graphite!60, ->] (0,0) -- (0,2.7);
+    \begin{scope}
+      \clip (0,0) rectangle (3.3,1.2);
+      \fill[alert!32] plot[smooth] coordinates {(0.05,2.3) (0.5,2.0) (0.9,1.2) (1.4,0.45) (1.9,0.3) (2.4,0.5) (2.8,1.25) (3.2,2.0)}
+        -- (3.2,1.2) -- (0.05,1.2) -- cycle;
+    \end{scope}
+    \draw[brandB, line width=1.4pt] (0,1.2) -- (3.2,1.2);
+    \draw[graphite, line width=1.4pt] plot[smooth] coordinates {(0.05,2.3) (0.5,2.0) (0.9,1.2) (1.4,0.45) (1.9,0.3) (2.4,0.5) (2.8,1.25) (3.2,2.0)};
+    \node[hzsmall, text=graphite, anchor=south east] at (3.25,2.15) {@@load@@};
+    \node[hzsmall, text=brandB, anchor=south] at (1.65,1.25) {@@gen@@};
+    \node[hzsmall, text=alert] at (1.7,0.8) {@@sur@@};
+    \foreach \x/\h in {0/0h,1.6/12h,3.2/24h}{\node[hzsmall, text=graphite, anchor=north] at (\x,-0.03) {\h};}
+  \end{scope}
+  \cap{0}{@@c1@@}
+  % ---- 2 ordem de redução -------------------------------------------------------
+  \panel{4.35}{2}{@@p2@@}
+  \draw[hzflow, draw=graphite] (4.67,-1.4) -- (4.67,-4.25);
+  \foreach \i/\y/\f/\t in {1/-1.65/ene/@@o1@@, 2/-2.45/cnf/@@o2@@, 3/-3.25/ene/@@o3@@}{
+    \draw[\f, fill=\f!30, rounded corners=4pt, line width=0.8pt] (4.95,\y-0.33) rectangle (8.1,\y+0.33);
+    \node[hzbadge, fill=graphite, minimum size=0.4cm] at (5.25,\y) {\i};
+    \node[anchor=west, text width=2.4cm, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (5.55,\y) {\t};}
+  \draw[alert, line width=1.3pt, rounded corners=4pt] (4.95,-4.05-0.33) rectangle (8.1,-4.05+0.33);
+  \fill[wind!25, rounded corners=4pt] (4.95,-4.05-0.33) rectangle (6.5,-4.05+0.33);
+  \fill[solar!30, rounded corners=4pt] (6.5,-4.05-0.33) rectangle (8.1,-4.05+0.33);
+  \fill[wind!25] (6.2,-4.05-0.33) rectangle (6.5,-4.05+0.33);
+  \draw[alert, line width=1.3pt, rounded corners=4pt] (4.95,-4.05-0.33) rectangle (8.1,-4.05+0.33);
+  \node[hzbadge, fill=alert, minimum size=0.4cm] at (5.25,-4.05) {4};
+  \node[anchor=west, text width=2.4cm, align=left, inner sep=0pt, font=\sffamily\bfseries\scriptsize] at (5.55,-4.05) {@@o4@@};
+  \cap{4.35}{@@c2@@}
+  % ---- 3 rateio no SIN inteiro --------------------------------------------------
+  \panel{8.7}{3}{@@p3@@}
+  \fill[wind] (9.1,-1.6) rectangle (9.2,-1.75); \fill[solar] (9.2,-1.6) rectangle (9.3,-1.75); \node[hzsmall, anchor=west, inner sep=1pt] at (9.37,-1.68) {@@lg1@@};
+  \fill[alert!35] (9.1,-1.92) rectangle (9.28,-2.07); \node[hzsmall, anchor=west, inner sep=1pt] at (9.35,-2.0) {@@lg2@@};
+  \foreach \i/\h/\c in {0/1.9/wind, 1/1.1/solar, 2/1.5/wind, 3/0.8/solar, 4/2.0/wind, 5/1.3/solar, 6/0.9/wind}{
+    \pgfmathsetmacro\bx{9.0+\i*0.5}
+    \pgfmathsetmacro\cut{\h*0.35}
+    \fill[\c] (\bx,-4.4) rectangle (\bx+0.36,-4.4+\h-\cut);
+    \draw[alert, fill=alert!35, dashed] (\bx,-4.4+\h-\cut) rectangle (\bx+0.36,-4.4+\h);}
+  \draw[graphite!60] (8.9,-4.4) -- (12.45,-4.4);
+  \cap{8.7}{@@c3@@}
+  % ---- 4 plano do ONS na véspera ------------------------------------------------
+  \panel{13.05}{4}{@@p4@@}
+  \draw[graphite!50, line width=1pt] (13.55,-1.6) -- (13.55,-4.2);
+  \def\ev#1#2#3{\fill[#2] (13.55,#1) circle (0.12);
+    \node[anchor=west, text width=2.85cm, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.82,#1) {#3};}
+  \ev{-1.6}{graphite}{@@s1@@}
+  \ev{-2.9}{brandC}{@@s2@@}
+  \ev{-4.2}{brandA}{@@s3@@}
+  \cap{13.05}{@@c4@@}
+  % ---- setas entre painéis -------------------------------------------------------
+  \foreach \x in {3.95,8.3,12.65}{\draw[hzflow] (\x+0.04,-3.2) -- (\x+0.36,-3.2);}
+\end{tikzpicture}

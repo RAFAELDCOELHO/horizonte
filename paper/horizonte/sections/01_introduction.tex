@@ -1,0 +1,75 @@
+\section{Introduction}\label{sec:intro}
+
+The Northeast (NE) subsystem of the Brazilian grid is where the country's wind and centralised solar
+fleets concentrate. By September 2026 the ONS capacity-factor dataset listed \SI{32295}{MW} of wind
+and \SI{11653}{MW} of solar capacity in the NE, up from \SI{30340}{MW} and \SI{9326}{MW} in June 2025,
+and the NE solar peak reached \SI{9788}{MW} in September 2026. Forecasting that output one day ahead
+is routine for the system operator (ONS), which publishes its own forecast and dispatch schedule for
+every plant. For anyone outside the operator, however, a day-ahead forecast has to be rebuilt from
+public data, and the generation it must predict is increasingly shaped by a decision rather than by the
+weather: \emph{curtailment}. The mean curtailment in the target hours of the NE wind series rose from
+\SI{1159}{MW} in October--December 2024 to \SI{2939}{MW} in 2025 and \SI{2978}{MW} in 2026, and 71.6\,\%
+of wind hours and 38.2\,\% of solar hours in the development window had NE curtailment above 1\,\% of
+potential generation. Because ONS reports \emph{realised} generation, which already includes the cut,
+a forecaster who predicts the weather well can still be wrong by gigawatts.
+
+This report describes Horizonte, a forecasting service that issues, every day at 13:00 Brasília
+time (BRT, UTC$-3$), a probabilistic forecast of hourly generation for the next day (D+1, 00--23\,h)
+for the NE wind and NE solar aggregates and for two wind plants in Ceará, Cacimbas (\hzCapCacimbas\,MW) and
+Malhadinha~1 (\hzCapMalhadinha\,MW). The model is deliberately ordinary: quantile gradient boosting on three
+public weather models, a small ensemble for the plants, a recent-bias correction and a conformal
+calibration step (\cref{sec:method}). What we think is worth reporting is the \emph{protocol} around it
+(\cref{sec:protocol}). The service was developed by an iterative process, with dozens of studies run
+on the same 21~months of data. Such a process produces optimistic numbers by construction, since
+every winner of a sweep is the best of $N$. Rather than present those numbers as if they were a test,
+we froze an evaluation protocol on 2026-10-17, declared the development window \emph{seen}, and moved
+all promotion decisions to a prospective holdout that started on 2026-10-13 and is written once,
+hash-indexed and replayable. The development numbers are reported here as descriptions; the
+prospective verdicts, which need at least \hzMinDays{} days, will arrive around January 2027. This is therefore
+a registered-report preprint in the sense of \citet{chambers2013registered} and
+\citet{nosek2018preregistration}: the methods, gates and analysis plan are fixed and public before the
+data that will judge them exist.
+
+\paragraph{Contributions.}
+\begin{enumerate}[label=\textbf{C\arabic*}, leftmargin=2.2em]
+  \item \textbf{A reproducible public-data D+1 forecast} for a large, fast-growing renewable region, with
+  a full predictive distribution (99 quantile levels) and an 80\,\% interval that is calibrated by
+  construction, running unattended at zero monetary cost (\cref{sec:data,sec:method}).
+  \item \textbf{A complete probabilistic evaluation}: full CRPS, PIT, coverage by hour and by ramp,
+  weak and strong baselines, and a comparison with both of the operator's own day-ahead products,
+  \vprev{} and \vprog{}, including the cases where the operator wins (\cref{sec:results}).
+  \item \textbf{A pre-registration protocol for an operational forecaster}: a hypothesis ledger, a
+  two-commit rule (registration first, code second), leakage tests that must be seen failing before they
+  pass, development gates that can only open a shadow, write-once prospective logs with sha256, and a
+  Holm family whose size grows with every shadow admitted (\cref{sec:protocol}).
+  \item \textbf{A full account of what failed}: all \hzHypAllTotal{} hypotheses and all \hzVerdictComparisons{} verdict comparisons made on
+  the development window, of which \hzPreregDeclared{} are declared pre-registered and only \hzPreregGit{} have the
+  pre-registration-before-result order proved by git (\cref{sec:ledger}, \cref{app:hypotheses}).
+  \item \textbf{Descriptive evidence on curtailment} as the dominant residual: its growth, its
+  reasons, a \hzOracleRetention\,\% oracle head-room, and the first ex-ante signal (the operator's own plan) that
+  passed a pre-registered gate, in one of four series (\cref{sec:curtailment}).
+\end{enumerate}
+
+\begin{keybox}
+\begin{itemize}[leftmargin=1.2em]
+  \item On the (seen) development window the delivered 80\,\% band covers \hzCovDevLo--\hzCovDevHi{} of hours in all
+  four series, and the full-CRPS gain over 48-hour persistence is \hzCrpsPersLo--\hzCrpsPersHi\,\%.
+  \item Against a strong, regularised linear quantile regression the gain shrinks to \hzStrongLo--\hzStrongHi\,\%, and
+  the best-tuned regression ties our model in the NE aggregates. The plants are where the model clearly
+  earns its complexity.
+  \item We beat the operator's forecast \vprev{} in all four series, but in the aggregates only because
+  \vprev{} ignores curtailment; the operator's schedule \vprog{} beats us in the aggregates.
+  \item Curtailment is the residual that matters, and almost everything we tried against it failed;
+  the operator's published plan for day D passed its gate only in the NE wind.
+  \item No model has yet been promoted by the protocol. The first prospective reads are due around
+  2027-01-18.
+\end{itemize}
+\end{keybox}
+
+\paragraph{Reading guide.} \Cref{sec:related} places the work. \Cref{sec:data} describes the data
+and the information available at issue time, \cref{sec:method} the forecasting chain and
+\cref{sec:protocol} the protocol. \Cref{sec:results} reports the development-window evaluation,
+\cref{sec:curtailment} the curtailment findings and \cref{sec:ledger} the ledger. Limitations and the
+prospective update plan close the report. Unless stated otherwise, intervals are 95\,\% moving-block
+bootstrap intervals with 7-day blocks, all times are BRT, and ``gain'' is positive when the candidate is
+better than the reference.

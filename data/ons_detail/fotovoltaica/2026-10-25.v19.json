@@ -1,0 +1,11 @@
+{
+ "source": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_fotovoltaica_detail_tm/RESTRICAO_COFF_FOTOVOLTAICA_DETAIL_2026_10.parquet",
+ "last_modified": "Mon, 26 Oct 2026 22:06:50 GMT",
+ "etag": "\"b9066d56246f18c771764aab9eec4748\"",
+ "sha256": "8b10a1b8148102a7fe9bdfb8ca93ccacfc4d3be3be479cf9c1a29a536c07f618",
+ "bytes": 5098257,
+ "fetched_utc": "2026-10-26T23:46:48+00:00",
+ "rows": 14832,
+ "plants": 309,
+ "identical_to_first": true
+}

@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "source": "ANEEL SIGEL - capacidade instalada NE, referência 2024 (aprox.)",
+    "unit": "MW",
+    "note": "Por tipo (código canônico) agregado por subsistema. EOL/SOL são valores aproximados de 2024 usados como teto de sanidade e constante de normalização; SUBSTITUIR por fetch autoritativo da SIGEL (TODO 4b). Skill scores são invariantes à escala de normalização — só o gate e a escala de y dependem destes números. Valores acima do pico de geração 2024 observado (SOL centralizado ~5.4 GW, EOL ~16.2 GW) com folga de fator de capacidade.",
+    "updated": "2024 approx; pending SIGEL"
+  },
+  "NE": {
+    "EOL": 30000,
+    "SOL": 8000,
+    "UHE": 11200,
+    "PCH": 980,
+    "CGH": 120,
+    "UTE": 9800
+  }
+}

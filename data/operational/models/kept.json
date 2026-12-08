@@ -1,0 +1,23 @@
+{
+ "confirmed": {
+  "2026-09-30 23:00:00-03:00": "2026-11-01"
+ },
+ "history": [
+  {
+   "active_sha256": "e9779141d593451d4a275038b17132e8fc03bf677f0662755a0a1f8dc51dc564",
+   "candidate_sha256": "59a7fa7f6dd05cea01f1955218f3d0543d72c800b1722f2a8d6be3d446fe35e3",
+   "created_at": "2026-11-06T19:25:46.108529+00:00",
+   "month": "2026-11-01",
+   "name": "malhadinha_d3_gfs",
+   "reason": "crps (piora significativa, limite inferior +0.04%)"
+  },
+  {
+   "active_sha256": "c3db61f6b92cf125b1ca89b959e68a9520ead2aa88ba6bcc78222046462d9091",
+   "candidate_sha256": "919e6b44a1053ea6756a6d5a918584acb3a1b48236e96d99de1977fbb79dca4e",
+   "created_at": "2026-11-06T19:25:46.831341+00:00",
+   "month": "2026-11-01",
+   "name": "malhadinha_d5",
+   "reason": "crps (piora significativa, limite inferior +0.89%)"
+  }
+ ]
+}

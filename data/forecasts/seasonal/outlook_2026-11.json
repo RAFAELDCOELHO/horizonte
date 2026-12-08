@@ -1,0 +1,297 @@
+{
+  "capacity_mw": {
+    "eol": 32604.653,
+    "sol": 12355.56
+  },
+  "data_months": [
+    "2019-01",
+    "2026-10",
+    94
+  ],
+  "issue": "2026-11",
+  "issue_date": "2026-11-06",
+  "oni_used": {
+    "center_month": "2026-08",
+    "published": "2026-10-15",
+    "value": 2.16
+  },
+  "outlook": {
+    "eol": {
+      "2026-12": {
+        "anomaly_pct": 0.0,
+        "anomaly_pct_p10": -17.3,
+        "anomaly_pct_p90": 17.3,
+        "cf_enso": 0.3349,
+        "cf_expected": 0.3875,
+        "cf_normal": 0.3875,
+        "cf_p10": 0.3206,
+        "cf_p90": 0.4544,
+        "enso_anomaly_pct": -13.6,
+        "horizon": 1,
+        "method": "climatology",
+        "mw_expected": 12634.0,
+        "oni_used": {
+          "center_month": "2026-08",
+          "published": "2026-10-15",
+          "value": 2.16
+        }
+      },
+      "2027-01": {
+        "anomaly_pct": 0.0,
+        "anomaly_pct_p10": -21.7,
+        "anomaly_pct_p90": 21.7,
+        "cf_enso": 0.2652,
+        "cf_expected": 0.3087,
+        "cf_normal": 0.3087,
+        "cf_p10": 0.2418,
+        "cf_p90": 0.3756,
+        "enso_anomaly_pct": -14.1,
+        "horizon": 2,
+        "method": "climatology",
+        "mw_expected": 10065.0,
+        "oni_used": {
+          "center_month": "2026-08",
+          "published": "2026-10-15",
+          "value": 2.16
+        }
+      },
+      "2027-02": {
+        "anomaly_pct": 0.0,
+        "anomaly_pct_p10": -23.2,
+        "anomaly_pct_p90": 23.2,
+        "cf_enso": 0.2557,
+        "cf_expected": 0.2884,
+        "cf_normal": 0.2884,
+        "cf_p10": 0.2215,
+        "cf_p90": 0.3553,
+        "enso_anomaly_pct": -11.3,
+        "horizon": 3,
+        "method": "climatology",
+        "mw_expected": 9403.0,
+        "oni_used": {
+          "center_month": "2026-08",
+          "published": "2026-10-15",
+          "value": 2.16
+        }
+      },
+      "quarter": {
+        "anomaly_pct": 0.0,
+        "anomaly_pct_p10": -20.4,
+        "anomaly_pct_p90": 20.4,
+        "cf_enso": 0.2853,
+        "cf_expected": 0.3282,
+        "cf_normal": 0.3282,
+        "cf_p10": 0.2613,
+        "cf_p90": 0.3951,
+        "enso_anomaly_pct": -13.1,
+        "method": "climatology",
+        "months": [
+          "2026-12",
+          "2027-01",
+          "2027-02"
+        ],
+        "mw_expected": 10701.0
+      }
+    },
+    "sol": {
+      "2026-12": {
+        "anomaly_pct": 0.0,
+        "anomaly_pct_p10": -15.6,
+        "anomaly_pct_p90": 15.6,
+        "cf_enso": 0.2192,
+        "cf_expected": 0.223,
+        "cf_normal": 0.223,
+        "cf_p10": 0.1882,
+        "cf_p90": 0.2577,
+        "enso_anomaly_pct": -1.7,
+        "horizon": 1,
+        "method": "climatology",
+        "mw_expected": 2755.0,
+        "oni_used": {
+          "center_month": "2026-08",
+          "published": "2026-10-15",
+          "value": 2.16
+        }
+      },
+      "2027-01": {
+        "anomaly_pct": 0.0,
+        "anomaly_pct_p10": -15.8,
+        "anomaly_pct_p90": 15.8,
+        "cf_enso": 0.2138,
+        "cf_expected": 0.22,
+        "cf_normal": 0.22,
+        "cf_p10": 0.1853,
+        "cf_p90": 0.2548,
+        "enso_anomaly_pct": -2.8,
+        "horizon": 2,
+        "method": "climatology",
+        "mw_expected": 2719.0,
+        "oni_used": {
+          "center_month": "2026-08",
+          "published": "2026-10-15",
+          "value": 2.16
+        }
+      },
+      "2027-02": {
+        "anomaly_pct": 0.0,
+        "anomaly_pct_p10": -16.1,
+        "anomaly_pct_p90": 16.1,
+        "cf_enso": 0.207,
+        "cf_expected": 0.2163,
+        "cf_normal": 0.2163,
+        "cf_p10": 0.1816,
+        "cf_p90": 0.2511,
+        "enso_anomaly_pct": -4.3,
+        "horizon": 3,
+        "method": "climatology",
+        "mw_expected": 2673.0,
+        "oni_used": {
+          "center_month": "2026-08",
+          "published": "2026-10-15",
+          "value": 2.16
+        }
+      },
+      "quarter": {
+        "anomaly_pct": 0.0,
+        "anomaly_pct_p10": -15.8,
+        "anomaly_pct_p90": 15.8,
+        "cf_enso": 0.2133,
+        "cf_expected": 0.2198,
+        "cf_normal": 0.2198,
+        "cf_p10": 0.185,
+        "cf_p90": 0.2545,
+        "enso_anomaly_pct": -2.9,
+        "method": "climatology",
+        "months": [
+          "2026-12",
+          "2027-01",
+          "2027-02"
+        ],
+        "mw_expected": 2716.0
+      }
+    }
+  },
+  "skill": {
+    "eol_h1": {
+      "cover80_clim": 0.74468,
+      "cover80_enso": 0.71277,
+      "crps_clim": 0.03233,
+      "crps_diff_hi": 0.00204,
+      "crps_diff_lo": -0.00519,
+      "crps_diff_mean": -0.00158,
+      "crps_enso": 0.03077,
+      "crpss": 0.04828,
+      "enso_significant": false,
+      "mae_clim": 0.04645,
+      "mae_enso": 0.04476,
+      "mae_skill": 0.03636,
+      "n": 94.0,
+      "rmse_clim": 0.0558,
+      "rmse_enso": 0.05282,
+      "slope": -0.02497,
+      "years": 8.0,
+      "years_enso_better": 6.0
+    },
+    "eol_h2": {
+      "cover80_clim": 0.74468,
+      "cover80_enso": 0.7234,
+      "crps_clim": 0.03233,
+      "crps_diff_hi": 0.00257,
+      "crps_diff_lo": -0.00376,
+      "crps_diff_mean": -0.00059,
+      "crps_enso": 0.0317,
+      "crpss": 0.01951,
+      "enso_significant": false,
+      "mae_clim": 0.04645,
+      "mae_enso": 0.04617,
+      "mae_skill": 0.00616,
+      "n": 94.0,
+      "rmse_clim": 0.0558,
+      "rmse_enso": 0.05437,
+      "slope": -0.02056,
+      "years": 8.0,
+      "years_enso_better": 5.0
+    },
+    "eol_h3": {
+      "cover80_clim": 0.74468,
+      "cover80_enso": 0.75532,
+      "crps_clim": 0.03233,
+      "crps_diff_hi": 0.00241,
+      "crps_diff_lo": -0.00223,
+      "crps_diff_mean": 9e-05,
+      "crps_enso": 0.03236,
+      "crpss": -0.00082,
+      "enso_significant": false,
+      "mae_clim": 0.04645,
+      "mae_enso": 0.04694,
+      "mae_skill": -0.0105,
+      "n": 94.0,
+      "rmse_clim": 0.0558,
+      "rmse_enso": 0.05551,
+      "slope": -0.01538,
+      "years": 8.0,
+      "years_enso_better": 4.0
+    },
+    "sol_h1": {
+      "cover80_clim": 0.78723,
+      "cover80_enso": 0.80851,
+      "crps_clim": 0.01645,
+      "crps_diff_hi": 0.00084,
+      "crps_diff_lo": -0.00018,
+      "crps_diff_mean": 0.00033,
+      "crps_enso": 0.01679,
+      "crpss": -0.02049,
+      "enso_significant": false,
+      "mae_clim": 0.02347,
+      "mae_enso": 0.02404,
+      "mae_skill": -0.02427,
+      "n": 94.0,
+      "rmse_clim": 0.02908,
+      "rmse_enso": 0.02964,
+      "slope": -0.00179,
+      "years": 8.0,
+      "years_enso_better": 2.0
+    },
+    "sol_h2": {
+      "cover80_clim": 0.78723,
+      "cover80_enso": 0.78723,
+      "crps_clim": 0.01645,
+      "crps_diff_hi": 0.00069,
+      "crps_diff_lo": -0.0001,
+      "crps_diff_mean": 0.0003,
+      "crps_enso": 0.01674,
+      "crpss": -0.01757,
+      "enso_significant": false,
+      "mae_clim": 0.02347,
+      "mae_enso": 0.02398,
+      "mae_skill": -0.02169,
+      "n": 94.0,
+      "rmse_clim": 0.02908,
+      "rmse_enso": 0.02956,
+      "slope": -0.00294,
+      "years": 8.0,
+      "years_enso_better": 3.0
+    },
+    "sol_h3": {
+      "cover80_clim": 0.78723,
+      "cover80_enso": 0.78723,
+      "crps_clim": 0.01645,
+      "crps_diff_hi": 0.00109,
+      "crps_diff_lo": -0.00047,
+      "crps_diff_mean": 0.00031,
+      "crps_enso": 0.01673,
+      "crpss": -0.01712,
+      "enso_significant": false,
+      "mae_clim": 0.02347,
+      "mae_enso": 0.02395,
+      "mae_skill": -0.02038,
+      "n": 94.0,
+      "rmse_clim": 0.02908,
+      "rmse_enso": 0.02952,
+      "slope": -0.00438,
+      "years": 8.0,
+      "years_enso_better": 4.0
+    }
+  },
+  "verdict": "O ENSO não ajuda de forma estatisticamente demonstrável: em nenhuma combinação tecnologia x horizonte o ganho de CRPS sobre a climatologia tem IC95% (entre anos) inteiramente abaixo de zero (melhor CRPSS = +4.8%). A perspectiva entregue é a climatologia do mês com faixa 10-90%."
+}

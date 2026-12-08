@@ -1,0 +1,56 @@
+% Graphical abstract (page 1). Drawn at the text width (16 cm); needs palette.tex and tikzlib.tex.
+% Every number here is in FACTS.md (sections 1, 4, 5 and 6).
+\begin{tikzpicture}[hz, x=1cm, y=1cm]
+  \tikzset{
+    gacard/.style={hzbox, minimum width=3.72cm, minimum height=3.85cm, anchor=north west},
+    gahead/.style={font=\sffamily\bfseries\footnotesize\linespread{0.9}\selectfont, inner sep=0pt},
+    gabody/.style={font=\sffamily\scriptsize, anchor=north west, inner sep=0pt, text width=3.3cm,
+      align=left, text=txt},
+    gastep/.style={hzbadge, minimum size=0.42cm},
+  }
+  % ---- four cards -----------------------------------------------------------
+  \foreach \i/\col/\ico/\head in {
+      0/brandA/ico cloud/Public data only,
+      1/brandB/ico gear/D+1 probabilistic forecast,
+      2/graphite/ico chart/Development window,
+      3/ok/ico lock/Prospective holdout}{
+    \node[gacard, draw=\col] (c\i) at (\i*4.093,0) {};
+    \fill[\col!10, rounded corners=4pt] ([xshift=0.35pt,yshift=-0.35pt]c\i.north west) rectangle ([xshift=-0.35pt,yshift=-0.95cm]c\i.north east);
+    \pic at ([xshift=0.42cm, yshift=-0.475cm]c\i.north west) {\ico=\col};
+    \node[gahead, anchor=west, text=\col!85!black, text width=2.7cm, align=left] at ([xshift=0.82cm, yshift=-0.475cm]c\i.north west) {\head};
+  }
+  \node[gabody] at ([xshift=0.2cm, yshift=-1.12cm]c0.north west) {%
+    ONS, ANEEL, CCEE, NOAA ONI and three NWP centres (GFS, IFS, ICON) via Open-Meteo.\\[3pt]
+    \textbf{Zero cost}: runs unattended on GitHub Actions.};
+  \node[gabody] at ([xshift=0.2cm, yshift=-1.12cm]c1.north west) {%
+    Issued 13:00 BRT for D+1 00--23\,h; 99 quantile levels, 80\,\% band
+    (Mondrian ACI conformal).\\[3pt]
+    {\color{wind}\textbf{NE wind}} $\cdot$ {\color{solar}\textbf{NE solar}} $\cdot$
+    \textbf{Cacimbas} 86.1\,MW $\cdot$ \textbf{Malhadinha} 23.1\,MW};
+  \node[gabody] at ([xshift=0.2cm, yshift=-1.12cm]c2.north west) {%
+    2025-01-01 to 2026-10-12, already seen:\\
+    median skill vs.\ 48\,h persistence \textbf{0.31--0.43};
+    80\,\% coverage \textbf{0.800--0.807}.\\[3pt]
+    {\color{alert}\textbf{Describes, never promotes.}}};
+  \node[gabody] at ([xshift=0.2cm, yshift=-1.12cm]c3.north west) {%
+    From 2026-10-13: write-once logs indexed by sha256, Holm family $m=12$.\\[3pt]
+    {\color{ok!80!black}\textbf{Verdicts at $n\ge 90$ days}} (first reads $\approx$\,2027-01);
+    this preprint will be updated.};
+  \foreach \a/\b in {0/1,1/2,2/3}{\draw[hzflow] (c\a.east) -- (c\b.west);}
+  % ---- ledger strip ---------------------------------------------------------
+  \def\W{0.131532}% 111 hypotheses span 14.6 cm
+  \def\y{-4.7}
+  \node[font=\sffamily\bfseries\footnotesize, text=brandC, anchor=south west, inner sep=0pt]
+    at (0,\y+0.12) {The ledger: 111 hypotheses, every outcome reported};
+  \node[font=\sffamily\scriptsize, text=graphite, anchor=south east, inner sep=0pt]
+    at (15.92,\y+0.12) {249 verdict comparisons, 47 pre-registered by commit before the result};
+  \newcommand{\gaseg}[4]{% start, count, colour, label
+    \fill[#3, rounded corners=1.5pt] ({#1*\W},\y) rectangle ({(#1+#2)*\W-0.04},\y-0.5);
+    \node[font=\sffamily\bfseries\scriptsize, text=white] at ({(#1+#2/2)*\W},\y-0.25) {#4};}
+  \gaseg{0}{21}{ok}{21 passed}
+  \gaseg{21}{45}{alert}{45 failed or inconclusive}
+  \gaseg{66}{22}{graphite}{22 descriptive}
+  \gaseg{88}{13}{brandB}{13 shadow}
+  \gaseg{101}{10}{rel}{10}
+  \node[font=\sffamily\scriptsize, text=rel, anchor=west] at (14.62,\y-0.25) {pending};
+\end{tikzpicture}

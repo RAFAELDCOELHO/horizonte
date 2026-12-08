@@ -1,0 +1,22 @@
+{
+ "RESTRICAO_COFF_EOLICA_DETAIL_2026_10.parquet": {
+  "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_detail_tm/RESTRICAO_COFF_EOLICA_DETAIL_2026_10.parquet",
+  "sha256": "f04c4d43f584d0a44b7e10dc387fa3a68ade3a6ef8ceebef16eb51d6e26510aa",
+  "bytes": 16370777,
+  "last_modified": "Sat, 07 Nov 2026 22:08:44 GMT",
+  "etag": "\"414a2163c08a3ed073bd7161bbf363c8-4\"",
+  "downloaded_at_utc": "2026-11-08T13:41:09Z",
+  "authorized": "Rafael, 2026-11-08",
+  "license": "CC-BY 4.0 (ONS open data)"
+ },
+ "RESTRICAO_COFF_EOLICA_DETAIL_2026_11.parquet": {
+  "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_detail_tm/RESTRICAO_COFF_EOLICA_DETAIL_2026_11.parquet",
+  "sha256": "8beb869455a2cf79f1691959f2717f856decb725175ab5373d2e51d641845607",
+  "bytes": 3118558,
+  "last_modified": "Sat, 07 Nov 2026 22:06:24 GMT",
+  "etag": "\"bb779577279ff7c5280d502645dae449\"",
+  "downloaded_at_utc": "2026-11-08T13:41:09Z",
+  "authorized": "Rafael, 2026-11-08",
+  "license": "CC-BY 4.0 (ONS open data)"
+ }
+}

@@ -1,0 +1,54 @@
+\begin{tikzpicture}[hz]
+  \tikzset{pstep/.style={hzbox, draw=brandB, minimum width=3.7cm, minimum height=2.3cm},
+           pgate/.style={hzbox, draw=brandC, fill=soft, line width=1.2pt, minimum height=2.3cm},
+           pfail/.style={hzbox, draw=alert, fill=alert!8, minimum width=3.5cm, minimum height=1.0cm},
+           ptxt/.style={anchor=north west, align=left, inner sep=0pt}}
+  % nó, número, título, descrição, largura do texto
+  \def\stx#1#2#3#4#5{%
+    \node[ptxt, text width=#5] at ([shift={(0.22,-0.22)}]#1.north west) {\textbf{#3}\\[1.5pt]{\scriptsize #4}};
+    \node[hzbadge] at ([xshift=0.3cm]#1.north west) {#2};}
+  % ---- linha 1 -----------------------------------------------------------------
+  \node[pstep] (b1) at (1.85,0) {};
+  \node[pstep] (b2) at (6.25,0) {};
+  \node[pstep] (b3) at (10.65,0) {};
+  \node[pstep] (b4) at (15.05,0) {};
+  \stx{b1}{1}{@@t1@@}{@@d1@@}{3.3cm}
+  \stx{b2}{2}{@@t2@@}{@@d2@@}{3.3cm}
+  \stx{b3}{3}{@@t3@@}{@@d3@@}{3.3cm}
+  \stx{b4}{4}{@@t4@@}{@@d4@@}{3.3cm}
+  % vermelho -> verde (passo 4)
+  \fill[alert] ([shift={(0.4,0.27)}]b4.south west) circle (0.1);
+  \node[font=\sffamily\bfseries\tiny, anchor=west, text=alert, inner sep=0pt] at ([shift={(0.55,0.27)}]b4.south west) {@@red@@};
+  \draw[hzflow, line width=0.7pt, draw=graphite] ([shift={(1.75,0.27)}]b4.south west) -- ([shift={(2.15,0.27)}]b4.south west);
+  \fill[ok] ([shift={(2.3,0.27)}]b4.south west) circle (0.1);
+  \node[font=\sffamily\bfseries\tiny, anchor=west, text=ok, inner sep=0pt] at ([shift={(2.45,0.27)}]b4.south west) {@@green@@};
+  \draw[hzflow] (b1.east) -- (b2.west);
+  \draw[hzflow] (b2.east) -- (b3.west);
+  \draw[hzflow] (b3.east) -- (b4.west);
+  % ---- linha 2 -----------------------------------------------------------------
+  \node[pgate, minimum width=4.0cm] (g1) at (2.0,-3.8) {};
+  \node[pstep, minimum width=3.1cm] (sh) at (6.65,-3.8) {};
+  \node[pgate, minimum width=3.9cm] (g2) at (10.85,-3.8) {};
+  \node[pstep, draw=ok, fill=ok!10, minimum width=3.0cm] (pr) at (15.4,-3.8) {};
+  \stx{g1}{5}{@@t5@@}{@@d5@@}{3.5cm}
+  \stx{sh}{6}{@@t6@@}{@@d6@@}{2.7cm}
+  \stx{g2}{7}{@@t7@@}{@@d7@@}{3.4cm}
+  \stx{pr}{8}{@@t8@@}{@@d8@@}{2.5cm}
+  \draw[hzflow] (b4.south) -- ++(0,-0.55) -| (g1.north);
+  \draw[hzflow, draw=ok] (g1.east) -- node[above, hzsmall, text=ok] {@@pas@@} (sh.west);
+  \draw[hzflow] (sh.east) -- (g2.west);
+  \draw[hzflow, draw=ok] (g2.east) -- node[above, hzsmall, text=ok] {@@pas@@} (pr.west);
+  % ---- saídas de falha ---------------------------------------------------------
+  \node[pfail] (f1) at (2.0,-6.6) {};
+  \node[pfail] (f2) at (10.85,-6.6) {};
+  \foreach \b in {f1,f2}{\node[align=center, inner sep=0pt, text width=3.2cm] at (\b) {\textbf{@@tf@@}\\{\scriptsize @@df@@}};}
+  \draw[hzflow, draw=alert] (g1.south) -- node[right, hzsmall, text=alert] {@@nopass@@} (f1.north);
+  \draw[hzflow, draw=alert] (g2.south) -- node[right, hzsmall, text=alert] {@@nopromo@@} (f2.north);
+  % ---- ledger ------------------------------------------------------------------
+  \node[hzbox, draw=graphite, fill=soft, minimum width=16.9cm, minimum height=0.95cm] (led) at (8.45,-8.75) {};
+  \pic at ([xshift=0.6cm]led.west) {ico doc=graphite};
+  \node[anchor=west, inner sep=0pt, text width=15.2cm, align=left] at ([xshift=1.05cm]led.west) {\textbf{@@tl@@} @@dl@@};
+  \draw[hzdash] (f1.south) -- (f1.south |- led.north);
+  \draw[hzdash] (f2.south) -- (f2.south |- led.north);
+  \draw[hzdash] (pr.south) -- (pr.south |- led.north);
+\end{tikzpicture}

@@ -1,0 +1,47 @@
+# H68 night_blend: weights (w_P, w_O, w_G) per series and 6-h target block (hour // 6).
+# Frozen by `ons_night_blend.py --stage train` on the 2025 issue days; docs/results/ons_night_blend.md.
+
+[meta]
+hypothesis = "H68"
+train_issue_days = "2025-01-01..2025-12-31"
+mapping_sha256 = "0bfa84f8f48efc26f0015722ff9c81e3172858cd25087ba52b10bed83622c6f3"
+min_gain = "0.01"
+
+[weights.cacimbas]
+b0 = [1.0, 0.0, 0.0]
+b1 = [0.75, 0.0, 0.25]
+b2 = [0.5, 0.0, 0.5]
+b3 = [1.0, 0.0, 0.0]
+
+[weights.malhadinha]
+b0 = [1.0, 0.0, 0.0]
+b1 = [0.5, 0.0, 0.5]
+b2 = [0.5, 0.0, 0.5]
+b3 = [1.0, 0.0, 0.0]
+
+[weights.ne_eol]
+b0 = [0.25, 0.0, 0.75]
+b1 = [0.25, 0.0, 0.75]
+b2 = [0.0, 0.0, 1.0]
+b3 = [0.25, 0.0, 0.75]
+
+[weights.ne_sol]
+b0 = [0.5, 0.5, 0.0]
+b1 = [0.5, 0.0, 0.5]
+b2 = [0.25, 0.0, 0.75]
+b3 = [1.0, 0.0, 0.0]
+
+# Added after the weights were frozen (the weights above are untouched):
+# the first issue day of the night update, and the series of the product Holm family
+# (m = 2: the gate G68 held on NE wind and NE solar; Cacimbas and Malhadinha are descriptive).
+[emission]
+start = "2026-10-20"
+# Added 2026-11-23 (weights untouched): the first issue day NOT issued. Abandon rule 1 of
+# docs/results/ons_night_blend.md ("dados": the re-issue stops whole) fired on 2026-11-19;
+# 7 of the 30 days to 2026-11-22 without a valid re-issue (23.3 %), all infra (the
+# reserves; PR #30). The logs stay. The logs issued before this line carry the sha256 of
+# the file without it (git history). Re-registration (H68b) only after PR #30.
+stop = "2026-11-23"
+
+[family]
+members = ["ne_eol", "ne_sol"]

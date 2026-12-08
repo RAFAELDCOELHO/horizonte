@@ -1,0 +1,188 @@
+\section{Curtailment, the dominant residual}\label{sec:curtailment}
+
+ONS's realised generation \emph{includes} curtailment: the production model forecasts the generation
+that will be measured, already cut, and has no explicit model of the cut. On 2026-10-12 curtailment
+explained 99\,\% of that day's NE solar error. This section collects what the project has learnt about
+it. Everything here is descriptive or a development-window gate; none of it has verdict power.
+
+\subsection{Growth and reasons}
+In the NE wind series the mean curtailment in the target hours rose from \SI{1159}{MW}
+(October--December 2024) to \SI{2939}{MW} in 2025 and \SI{2978}{MW} in 2026: it stepped up once and then
+stayed. Over the same period the normalising scale grew by about 8\,\% while the energy per unit of NWP
+wind did not, i.e.\ curtailment absorbed the fleet's expansion. A monthly regression of the median bias on
+the curtailment drift has slope 0.11 and $r=0.34$ ($n=25$ months): curtailment explains the diurnal shape
+of the residual, not its level (\cref{fig:curtgrowth}a). At the plants the share of ``relevant'' days
+(curtailment above 5\,\% of potential energy) did not rise: 0.695 in 2025 (728 plant-days) and 0.640 in
+2026 (572 plant-days), pooled.
+
+Curtailment is frequent at the plants. At Cacimbas the hourly cut exceeds 1\,\% of capacity in 62.3\,\% of
+the hours between 06 and 17\,h (650 days), and at Malhadinha in 58.0\,\%. (Over all hours of the 647 issue
+days the Cacimbas figure is 34.3\,\%, and over the whole series since February 2024 it is 29.3\,\%; the
+denominators differ and we quote the daytime one.) The reasons are those of ANEEL's REN~1.030/2022
+\citep{aneelren1030}: ENE (energy surplus, i.e.\ frequency control at light load), CNF (reliability
+requirements) and REL (external unavailability). Of the Cacimbas daytime hours, ENE accounts for 47.8\,\%,
+CNF for 10.3\,\% and REL for 5.2\,\% (the reasons overlap); at Malhadinha, 44.1\,\%, 10.1\,\% and 4.9\,\%
+(\cref{fig:curtgrowth}b).
+
+\begin{figure}[t]
+  \centering
+  \hzfig{curtailment_growth}
+  \caption{(a)~Monthly curtailed share of potential generation (realised + curtailed) for the NE wind
+  and NE solar fleets and for Cacimbas. (b)~Cacimbas curtailment by reason, monthly: ENE (energy surplus),
+  CNF (reliability), REL (external unavailability) and other. Complete months only; ONS data.}
+  \label{fig:curtgrowth}
+\end{figure}
+
+\subsection{How the operator cuts}
+\Cref{fig:curtmech} draws the mechanism as summarised by the project's source survey of the ONS
+technical note on energy surplus (NT-ONS DOP 0022/2025; the note itself was cited, not read). The surplus
+is absorbed in a fixed order: hydro without spillage, out-of-merit thermal, hydro with spillage, and only
+then wind and solar. The cut is then shared across the whole interconnected system (SIN), in proportion
+to each plant's starting point and adjusted only where transmission binds; it is planned in the daily
+programme by submarket and source and executed in real time. The implication for a forecaster is that
+the useful signal is \emph{systemic} (load and planned cuts of the whole SIN), not the local weather of a
+plant. Two descriptive studies agree. With season controlled (tercile within hour$\times$month), high
+versus low NWP radiation is not associated with the Cacimbas cut (ratio \hzCiFifteen{}; 1.07 at
+Malhadinha), whereas forecast wind is (\hzCiSixteen{}; \hzCiSeventeen{}) (\Hy{73}). And under
+curtailment the Cacimbas median is biased (P$(y\le\hat q_{0.5})=0.625$) and night coverage falls to 0.533
+(00--05\,h) and 0.642 (18--23\,h), conditioning on the realised cut state (\Hy{71}).
+
+\begin{figure}[t]
+  \centering
+  \hztikz{curtailment}
+  \caption{How an energy-surplus (ENE) cut arises and why the operator's plan is an ex-ante signal: light
+  load creates a surplus, which is absorbed in a fixed order before wind and solar are cut; the cut is
+  shared across the SIN; and the plan for day D is published at 17--21\,h of D$-$1, before our 13:00 issue
+  on D. \Hy{81} tests this plan as four cut-state columns.}
+  \label{fig:curtmech}
+\end{figure}
+
+\subsection{The head-room: an oracle (H78)}\label{sec:h78}
+\Hy{78} forecast NE solar in two stages: the potential (realised plus curtailed), predicted by the
+production recipe, times an expected retention. Pre-registered against production on 646 days, it
+\emph{lost}: full CRPS \hzCiEighteen{} and q50 RMSE \hzCiNineteen{} (2025
+$-2.77\,\%$, 2026 $-2.80\,\%$), and its gain over a placebo was not significant (\hzCiTwenty{}).
+The same structure with the \emph{realised} retention, an oracle, would gain \hzOracleRetention\,\%. The potential is
+predictable; the bottleneck is predicting the retention.
+
+\subsection{Searching for ex-ante signals}
+Everything tried before used the same kind of information (NWP, calendar and the realised cut up to
+D$-$1), and none of it worked well enough. The D+1 curtailment-risk model (\Hy{18}), the only curtailment
+product on the site, beats climatology (Brier skill \hzCiFiftySix{} at Cacimbas,
+\hzCiFiftySeven{} at Malhadinha) but not a 30-day moving rate (pooled \hzCiFiftyEight{}),
+so part of its skill is base-rate drift. Bands by curtailment-probability tercile (\Hy{74}), curtailment-state
+arms (\Hy{20}) and drift arms for the risk model (\Hy{19}) all failed. A source survey therefore looked
+outside meteorology for information about the \emph{system} that exists at 13:00 on D. The ONS file
+\code{programacao\_x\_previsao} for day D is published at about 17--21\,h on D$-$1, so at our issue the plan
+for D already exists (the plan for D+1 does not). In a descriptive check on the development window, adding
+the SIN-wide planned cut of D to a logistic baseline (30-day rate, yesterday's cut, weekend) raised the AUC
+for a relevant cut at Cacimbas on D+1 from about 0.60 to about 0.70, with a small Brier gain
+(\hzCiTwentyOne{}): the surplus regime persists from one day to the next. This motivated \Hy{81}.
+
+\subsection{The operator's plan as a feature (H81)}\label{sec:h81}
+\Hy{81} adds four columns computed from the plan of day D to the LightGBM features of each production
+recipe, leaving everything else unchanged. With $p=\vprev$ and $g=\vprog$ per plant point and half
+hour: (a)~the series' planned retention at hour $h$, $\sum g/\sum p$; (b)~the SIN-wide planned-cut
+fraction at hour $h$, $\sum(p-g)^+/\sum p$ over all $\approx$630 wind and solar points; (c)~its mean over 06--17\,h; and (d)~the series' own planned-cut
+fraction over the whole day. The registration (\cref{sec:protocol}, box G81), a declared deviation and the
+leakage tests (seen red under injected defects, then green) were each committed before any gate number.
+
+\begin{table}[tbp]
+\centering
+\caption{Gate G81 by series (development window; 646--647 days). Gains of V (production + plan columns)
+over P (production) in \%, 95\,\% block CI. Vp is the placebo with the columns permuted within months.
+P reproduced the production caches exactly in every series.}\label{tab:h81}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l c c c c c c c@{}}
+\toprule
+Series & CRPS gain & RMSE gain & 2025 & 2026 & V vs.\ Vp (CRPS) & Coverage & G81 \\
+\midrule
+{\color{wind}\textbf{NE wind}} & \hzHEightyOneNeEol & \outcome{ok}{holds} \\
+{\color{solar}\textbf{NE solar}} & \hzHEightyOneNeSol & \outcome{alert}{fails} \\
+\textbf{Cacimbas} & \hzHEightyOneCacimbas & \outcome{alert}{fails} \\
+\textbf{Malhadinha} & \hzHEightyOneMalhadinha & \outcome{alert}{fails} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:h81} gives the result. G81 holds only in the NE wind; Cacimbas has a real but tiny gain (below
+the 2\,\% threshold), Malhadinha, the control, is not rejected but gains nothing, and NE solar is unstable
+across years. On the 2026 slice that ledger item~6 requires, the NE wind gain is \hzCiTwentyTwo{}
+in CRPS and \hzCiTwentyThree{} in RMSE. \Cref{fig:h81} shows where the NE wind gain sits: mostly in the
+06--11\,h block and on days with a high SIN-wide planned cut.
+
+\begin{cautionbox}[The placebo caveat]
+In the NE wind the placebo Vp alone improves q50 RMSE over P by \hzCiTwentyFour{}: permuting the
+plan within each month keeps its monthly level, and that level carries part of the gain. The day-specific
+part is what V adds over Vp, +1.70\,\% in CRPS. The gate held, but the honest reading is ``a modest
+day-specific signal on top of a seasonal one''.
+\end{cautionbox}
+
+Nothing has been declared. The training history uses the consolidated ONS files, which ONS sometimes
+rewrites (about 5\,\% of the plan files of the last 60 days were rewritten after the target day began),
+whereas the issue would read the live copy archived since 2026-10-18. The registration therefore requires
+30 days of overlap to measure the parity between the two (measured on \hzParityDate{} over \hzParityDays{} days: the consolidated and the live plan agree
+exactly, the largest absolute difference is \hzParityMaxAbs{} in every column and series and
+\hzParityShareDiffer\,\% of the days differ, also over the \hzParityDaysWithout{} days left after excluding the
+issues that read a partial ONS day (largest difference \hzParityMaxAbsWithout)) before the shadow
+\code{plan\_cut\_state} is declared for the NE wind. If it then passes item~6, it would add one cell to the promotion
+family ($m=\hzHolmM$ when v1.3 was written, $m=\hzHolmMNow$ on the scoreboard of 2026-11-22).
+
+\begin{figure}[t]
+  \centering
+  \hzfig{h81_breakdown}
+  \caption{Where the H81 gain sits: full-CRPS gain of the plan-cut-state variant over production by
+  (a)~target-hour block and (b)~tercile of the SIN-wide planned-cut fraction for day D, per series, with
+  95\,\% intervals; the dashed line is the 2\,\% gate threshold. Issues of 2025--2026; the ``no plan''
+  group (2 days) is omitted.}
+  \label{fig:h81}
+\end{figure}
+
+\subsection{The ensemble and the plan together (H82)}\label{sec:h82}
+Two signals passed their development gates in the NE wind alone: the 100\,m wind distribution of the
+ECMWF IFS ensemble (\Hy{76}, 12 columns: mean, p10, p90 and standard deviation of the 51 members at
+Fortaleza, Mossoró and Caetité; full-CRPS gain \hzCiTwentyFive{}) and the operator's plan
+(\Hy{81}, the four columns above; \hzCiTwentySix{}). One is probabilistic meteorology, the
+other the operator's curtailment decision, so \Hy{82} asks whether they add up. It reuses the exact
+columns and code of both studies in five arms: P (production), E (+12), V (+4), EV (+16) and the
+placebo EVp (the 16 columns permuted between days within the month, one permutation for all). Because
+each source had already passed on this same window and its 2026 slice had been seen, the gate G82
+demands more than a gain over production: EV must also beat E \emph{and} V with CI $>0$, beat EVp, gain
+in both years, keep coverage at $0.80\pm0.03$, and P, E and V must reproduce the cached arms exactly.
+The registration (\code{1ae26ce}, text only), the declared deviation (\code{f389778}) and the code with
+its leakage tests (\code{dd98a6a}) were committed before any gate number; the result is \code{2899963}
+and the ledger verdict \code{83d6dfb}.
+
+\begin{table}[tbp]
+\centering
+\caption{Gate G82 in the NE wind (development window; 646 issue days, \num{15414} hours). Gains of EV
+(production + 12 IFS ensemble + 4 plan columns) in \%, 95\,\% block CI. All seven gate items hold;
+P, E and V reproduce the cached arms with $\max|\Delta q_{50}|=0$.}\label{tab:h82}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+EV against & Full-CRPS gain & q50 RMSE gain & CRPS 2025 & CRPS 2026 \\
+\midrule
+P (production) & \hzHEightyTwoP \\
+E (IFS ensemble only) & \hzHEightyTwoE \\
+V (plan only) & \hzHEightyTwoV \\
+EVp (placebo) & \hzHEightyTwoEVp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:h82} gives the result. G82 holds in all seven items, and the gain is nearly additive: E
+alone +2.04\,\%, V alone +\hzPlanGainEol\,\%, their sum +4.61\,\%, EV +\hzEnsPlanGain\,\%. The coverage of EV's 80\,\% band
+is 0.803, as for P, with a band 3.3\,\% narrower (4864 against 5032\,MW), and its median bias shrinks
+(P$(y\le q_{50})$ 0.574 against 0.614). Against the strong reference of \Hy{57} the full-CRPS gain of EV
+is \hzCiTwentySeven{}, against +8.56\,\% for P (descriptive).
+
+\begin{cautionbox}[A candidate, not production]
+Ledger item~6 does not hold: on the 2026 slice EV against V is \hzCiTwentyEight{}, an interval
+that crosses zero, so \code{ne\_wind\_combo} would be a descriptive shadow (\code{family = false}) and
+$m$ does not change ($m=\hzHolmMNow$ on the scoreboard of 2026-11-22). Nothing has been declared or issued. The registration allows the shadow only after both
+sources' start conditions: the \code{ne\_ens} shadow of \Hy{76}, declared on 2026-10-22 (\code{a5b38aa})
+with first issue on 2026-10-23, and the 30-day consolidated-versus-live parity of the plan required by
+\Hy{81} (measured on \hzParityDate: no difference in \hzParityDays{} days). Like every number in this section, the gain is a development-window
+number: it can justify a shadow, never a promotion.
+\end{cautionbox}

@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "label": "Contra uma regressão quantílica linear (referência forte, teste com dados passados)",
+ "source": "docs/results/strong_baseline.md (H57); números de data/processed/strong_baseline/results.json, braço primário alpha = 0,001; crps_cap_model e crps_cap_ref: tabela 'Skill de CRPS completo de P sobre R' do mesmo documento (CRPS dividido pela capacidade da série)",
+ "metric": "skill de CRPS completo do modelo entregue sobre a regressão quantílica linear por hora, mesmo calibrador conformal nos dois",
+ "window": {
+  "from": "2025-01-01",
+  "to": "2026-10-12"
+ },
+ "series": {
+  "ne_sol": {
+   "n_days": 646,
+   "skill": 0.0459,
+   "ci_low": 0.0202,
+   "ci_high": 0.0757,
+   "p_holm": 0.00159,
+   "skill_vs_best": 0.0041,
+   "reading": "P acima da referência forte",
+   "crps_cap_model": 0.0619,
+   "crps_cap_ref": 0.0649
+  },
+  "ne_eol": {
+   "n_days": 646,
+   "skill": 0.0856,
+   "ci_low": 0.0546,
+   "ci_high": 0.118,
+   "p_holm": 4.84e-06,
+   "skill_vs_best": 0.0317,
+   "reading": "P acima da referência forte",
+   "crps_cap_model": 0.0374,
+   "crps_cap_ref": 0.0409
+  },
+  "cacimbas": {
+   "n_days": 647,
+   "skill": 0.0666,
+   "ci_low": 0.0471,
+   "ci_high": 0.0849,
+   "p_holm": 2.53e-09,
+   "skill_vs_best": 0.0347,
+   "reading": "P acima da referência forte",
+   "crps_cap_model": 0.1126,
+   "crps_cap_ref": 0.1206
+  },
+  "malhadinha": {
+   "n_days": 647,
+   "skill": 0.0826,
+   "ci_low": 0.0593,
+   "ci_high": 0.1048,
+   "p_holm": 7.7e-10,
+   "skill_vs_best": 0.0486,
+   "reading": "P acima da referência forte",
+   "crps_cap_model": 0.1153,
+   "crps_cap_ref": 0.1257
+  }
+ },
+ "protocol": "config/eval_protocol.toml v3 (holdout.development, usable_for_promotion = false)"
+}

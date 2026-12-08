@@ -1,0 +1,136 @@
+\section{Method}\label{sec:method}
+
+\Cref{fig:pipeline} draws the forecasting chain end to end, from the public sources to the
+verification that closes the loop. Every stage is recomputed by the same code in the backtest and in
+the daily issue, so that the two cannot drift apart.
+
+\begin{figure}[t]
+  \centering
+  \hztikz{pipeline}
+  \caption{The forecasting chain. \textsf{Data}: public sources are cut at the issue hour and turned
+  into features. \textsf{Model}: one quantile LightGBM per quantile on three NWP centres; for the two
+  wind plants, a fixed blend with three other members; a recent-bias shift. \textsf{Calibration}: a
+  per-hour adaptive conformal step sets the 80\,\% band using only targets already observed at issue.
+  \textsf{Delivery}: a write-once log with sha256 and the published products. \textsf{Verification}:
+  the scoreboard and the watchdog read only locked logs.}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{Features}
+The features fall into three classes. (i)~\emph{Tomorrow's weather}, hour by hour, from each of GFS,
+IFS and ICON: shortwave radiation (at the target hour and the next one), wind speed at 100\,m, cloud
+cover and 2\,m temperature. (ii)~\emph{What happened up to yesterday}: the last observed hour, the
+24-hour mean, the same hour on D$-$1 and D$-$7, and, for solar, yesterday's clear-sky index. (iii)
+\emph{What is known in advance}: calendar (hour, season, national holiday), clear-sky GHI, capacity,
+and ONI lags 3--6. There is no 10\,m wind and no shear exponent. Every feature carries its provenance
+time; \code{assert\_point\_in\_time} fails closed if any timestamp exceeds D$-$1 23:00.
+
+\subsection{Quantile LightGBM on three NWP centres}
+For each series and each $\tau\in\{0.1,0.5,0.9\}$ a separate LightGBM model \citep{ke2017lightgbm}
+minimises the pinball loss
+\begin{equation}
+  \rho_\tau(u) = u\,\bigl(\tau - \mathbb{1}\{u<0\}\bigr),\qquad u = y - \hat q_\tau ,
+\end{equation}
+on a scaled target $y/s$, where $s$ is the 365-day rolling maximum of generation known at the cut-off.
+Quantiles are sorted to avoid crossing and clipped at zero. The default configuration has 300 trees,
+31 leaves, learning rate 0.05 and a minimum of 20 samples per leaf, run deterministically. For the two
+wind plants the recipe chosen on the 2024 validation year (\Hy{34}) is more conservative: 4 leaves,
+learning rate 0.05, at least 150 samples per leaf, row subsampling 0.7, and the number of trees set by
+temporal early stopping on the last 28 days (patience 50, cap 1000). Models are refitted monthly on an
+expanding window.
+
+Replacing a GFS-only model by GFS\,+\,IFS\,+\,ICON (\Hy{11}) is the core of the current model. The
+pipeline stages illustrate where the skill comes from on the development window: without
+NWP the median skill over persistence is 0.265 (NE solar) and 0.144 (NE wind); with GFS only, 0.419 and
+0.317; with all three centres, 0.433 and 0.384. If IFS or ICON is missing on a given day, the issue
+falls back to a GFS-only twin (\code{model\_b\_gfs}) and logs a warning; its development skill is the
+GFS-only figure above.
+
+\subsection{The wind-plant blend}
+For Cacimbas and Malhadinha the published quantiles are a fixed blend,
+\begin{equation}
+  \hat q_\tau = \operatorname{sort}_\tau\Bigl(0.2\,\hat q_\tau^{\,\mathrm{LGB}} +
+  0.8\cdot\tfrac{1}{3}\bigl(\hat q_\tau^{\,\mathrm{AE}} + \hat q_\tau^{\,\mathrm{NHITS}} +
+  \hat q_\tau^{\,\mathrm{TFT}}\bigr)\Bigr),
+  \label{eq:blend}
+\end{equation}
+quantile by quantile, where every member carries the production bias correction below. AE is an
+analog ensemble \citep{delle2013probabilistic} with per-NWP weights $[0.849, 1.686, 0.465]$,
+$k=150$ analogs and an hour window of 2, chosen by a random search over 300 configurations; N-HiTS
+\citep{challu2023nhits} and TFT \citep{lim2021temporal} are our own PyTorch implementations trained on
+pinball loss for the three quantiles, with 15 NWP columns, clear-sky GHI and calendar as known future
+covariates, averaged over three seeds. The weights 0.2/0.8 were selected once (\Hy{25}) and never
+re-tuned. On the development window the blend lowers q50 RMSE relative to production LightGBM with bias
+correction by \hzCiFifty{} (2.2\,\%) at Cacimbas and \hzCiFiftyOne{}
+(3.1\,\%) at Malhadinha. The same recipe was tested on the NE wind aggregate (\Hy{56}) and did not pass
+Holm (\cref{sec:ledger}), so the aggregates use LightGBM alone.
+
+\subsection{Recent-bias correction}
+Issue day D has observed the targets of the forecasts issued up to D$-$2. The plant recipe shifts all
+three quantiles at target hour $h$ by
+\begin{equation}
+  \delta_{D,h} = \beta\,\frac{1}{|J|}\sum_{j\in J}\bigl(y_{D-j,h}-\hat q_{0.5,D-j,h}\bigr),\qquad
+  J=\{2,\dots,k+1\},\quad k=14,\ \beta=0.5,
+  \label{eq:bias}
+\end{equation}
+skipping missing days, then clips to $[0,\text{capacity}]$ and re-sorts. The hour-of-day mode with
+$k=14$ and $\beta=0.5$ was selected on the 2024 validation year (\Hy{36}, gain \hzCiOne{}).
+In the NE aggregates the same correction runs only as a prospective shadow (\code{ne\_bias}).
+
+\subsection{Mondrian adaptive conformal calibration}\label{sec:conformal}
+The 80\,\% band is set by a split-conformal step on signed residuals of the median, with one residual
+window per target hour (a Mondrian partition) and adaptive conformal inference
+\citep{gibbs2021adaptive} running inside each hour. For hour $h$, let $r_{(1)}\le\dots\le r_{(n)}$ be the
+last $n\le 60$ residuals $y-\hat q_{0.5}$ whose targets were already observed at issue, and $a_{t,h}$ the
+working miscoverage. The band is
+\begin{equation}
+  \bigl[\hat q_{0.5}+r_{(k_\ell)},\ \hat q_{0.5}+r_{(k_u)}\bigr],\qquad
+  k_\ell=\Bigl\lfloor (n+1)\tfrac{a_{t,h}}{2}\Bigr\rfloor,\quad
+  k_u=\Bigl\lceil (n+1)\bigl(1-\tfrac{a_{t,h}}{2}\bigr)\Bigr\rceil,
+\end{equation}
+widened if necessary to contain $\hat q_{0.5}$ and clipped at zero, and after each realised target
+\begin{equation}
+  a_{t+1,h} = a_{t,h} + \gamma\,\bigl(\alpha-\mathrm{err}_{t,h}\bigr),\qquad \alpha=0.2,\ \gamma=0.005,
+\end{equation}
+where $\mathrm{err}_{t,h}$ is 1 if the target fell outside its band. Only the band edges move; the
+served median is the raw $\hat q_{0.5}$. For solar, the residuals of the sunrise hours (05--06\,h) are
+divided by the model's own q10--q90 spread before ranking (\code{mondrian\_median\_aci\_sunrise},
+\Hy{45}): coverage at 05\,h rose from 0.61 to 0.83 in 2025 and from 0.57 to 0.86 in 2026, at +0.4\,\%
+width. Changing $\gamma$ between 0.005 and 0.01 moves coverage by less than 0.01.
+
+The alternatives were worse on the development window: the original per-hour calibrator under-covered
+(0.756 solar, 0.767 wind), a global window much more so (0.501, 0.681), and CQR
+\citep{romano2019conformalized} covered but was 13\,\% wider in solar. Online variants (ACI, AgACI, PID;
+\Hy{31}) were a practical tie with confidence intervals containing zero.
+
+\paragraph{The delivered distribution.} The full CRPS needs a distribution, not three quantiles. The
+delivered distribution has 99 levels $\tau=i/100$: the empirical quantiles of the same 60 residuals used
+by the conformal step, warped piecewise-linearly so that $\tau=0.1,0.5,0.9$ fall exactly on the lower
+band edge, the median and the upper band edge, and clipped at \SI{0}{MW}. Tails beyond 0.01/0.99 repeat
+the last quantile. The full CRPS integrates the pinball loss over $\tau\in(0,1)$,
+\begin{equation}
+  \CRPS(F,y) = 2\int_0^1 \rho_\tau\bigl(y-F^{-1}(\tau)\bigr)\,d\tau ,
+\end{equation}
+approximated on the 99-level grid; on a standard-normal check case the grid gives 0.5641 against the
+closed form $1/\sqrt{\pi}=0.5642$.
+
+\subsection{Products}\label{sec:night}
+\Cref{fig:products} summarises what the service publishes. Besides the D+1 forecast, each plant gets a
+six-day outlook (D+1 to D+6) with daily energy and a ``best day for maintenance'', and a 06:30 morning
+update that is published only where its gain over the previous issue has a lower confidence bound above
+zero, which holds in one cell (Malhadinha, tomorrow: \hzMorningGain{}). The week-ahead daily
+energy beats climatology from D+1 to D+4 (Cacimbas D+1 skill \hzCiFiftyTwo{}) but not at D+5 and
+D+6, and its p10--p90 band covers only \hzWeekBandLo--\hzWeekBandHi\,\% of days. A night re-issue at 20:30 (\Hy{68}, stopped on \hzNightStopDate{} by its abandonment rule,
+\code{night\_blend}) blends the 13:00 forecast with the operator's \vprev{} and \vprog{}, published in the
+meantime, using convex weights fixed on 2025; it has been issued since 2026-10-20 to its own write-once
+log, is kept off the site, and has its own Holm family ($m=2$, \cref{sec:results-night}).
+
+\begin{figure}[t]
+  \centering
+  \hztikz{products}
+  \caption{What the service delivers: the D+1 hourly forecast with its 80\,\% band (the core product
+  and the only one judged in this report), the six-day plant outlook with a best day for maintenance, the
+  D+1 curtailment-risk warning, the plant performance alert, a monthly report, and the delivery channels.
+  The morning update and the night re-issue described in the text are not drawn.}
+  \label{fig:products}
+\end{figure}

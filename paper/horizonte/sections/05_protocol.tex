@@ -1,0 +1,145 @@
+\section{Evaluation protocol and pre-registration}\label{sec:protocol}
+
+The protocol lives in a single configuration file, \code{config/eval\_protocol.toml} (version~3,
+frozen on 2026-10-17, sha256 \code{9431a542\ldots 5b75ef896c}). It defines the scored series, the two
+windows of \cref{sec:data}, the metrics, the test families and the promotion rule. A separate ledger
+policy, in force since 2026-10-18 and not retroactive, governs how new studies are run.
+
+\subsection{Metrics}
+The primary metric is the full CRPS of the delivered 99-level distribution (\cref{sec:conformal}),
+normalised by capacity where series are compared. Secondary metrics are the RMSE of the median, the
+coverage of the 80\,\% band, the interval (Winkler) score at $\alpha=0.2$, a 10-bin PIT, and the CRPS by
+lead in blocks of 6 target hours. Two skill scores appear in the text and must not be mixed:
+\begin{align}
+  \text{RMSE skill} &= 1-\frac{\RMSE(\hat q_{0.5})}{\RMSE(\text{48-h persistence})}, &
+  \text{CRPS gain} &= 1-\frac{\overline{\CRPS}_{\text{model}}}{\overline{\CRPS}_{\text{ref}}}.
+\end{align}
+The RMSE skill uses persistence of the same hour two days earlier, the latest same-hour value known at
+issue for every target hour. For point references (persistence, hour$\times$month climatology, raw NWP
+mapped by isotonic regression) the CRPS reduces to the mean absolute error. A third, older ``3-point''
+CRPS on $\tau\in[0.1,0.9]$ appears in early project reports and is not used here.
+
+\paragraph{Tests.} Comparisons use the daily loss differential, a Diebold--Mariano statistic with
+Newey--West variance (lag 6) and the Harvey--Leybourne--Newbold correction for $h=1$, two-sided
+\citep{diebold1995comparing,harvey1997testing,newey1987simple}, and Holm's step-down procedure
+\citep{holm1979simple} within a declared family. Confidence intervals for gains are moving-block
+bootstrap intervals with 7-day blocks \citep{kunsch1989jackknife}.
+
+\subsection{Three families, one promotion rule}
+\begin{description}[leftmargin=1.2em, labelindent=0pt, font=\sffamily\bfseries\color{brandC}]
+  \item[Promotion family.] Candidate against incumbent, per series, on the prospective holdout only,
+  with $m$ declared at every round. From 2026-10-19 to 2026-10-24, $m=11$ cells: \code{ne\_bias}~2,
+  \code{ne\_level}~2, \code{ne\_aifs}~1, \code{plants\_cqr}~2, \code{ne\_points}~1, \code{sol\_points}~1,
+  \code{ne\_bias\_hl}~1, and the comparison \code{ne\_bias\_hl} vs.\ \code{ne\_bias}~1. Since the
+  declaration of \code{sol\_per\_nwp} (\Hy{91}, NE solar, first issue 2026-10-26), $m=\hzHolmM$; with \code{ne\_c9\_a\_blend} (\Hy{134}, two cells, 2026-11-06), $m=\hzHolmMNow$. Descriptive
+  shadows (\code{family = false}) are issued and scored but stay outside it: \code{ne\_scale\_hl},
+  \code{plants\_cutband}, \code{ne\_ens} (\Hy{76}, since 2026-10-23), \code{ne\_ens\_mos} (\Hy{90}, from
+  2026-10-25) and \code{ne\_points\_reg\_bag} (\Hy{103}, from 2026-10-26, also scored against
+  \code{ne\_points}), thirteen declared shadows at version 1.3 and \hzShadowsDeclaredWords{} on the pinned tree.
+  \item[Descriptive family.] The delivered model against the three weak references, $m=4\times3=12$; it
+  never promotes. (One ledger row records $m=8$ for this study; the protocol file and the study document
+  both declare $m=\hzHolmM$, which we follow.)
+  \item[Own families.] The night re-issue (\Hy{68}) had its own family, $m=2$ (NE wind and NE solar), until
+  its abandonment rule stopped it on \hzNightStopDate{} without a verdict;
+  the daily-energy band (\Hy{79}) has $m=0$, as its gate did not hold.
+\end{description}
+
+\begin{gatebox}{for promotion (protocol v3)}
+A candidate replaces the incumbent in a series only if, on the prospective holdout: \textbf{(1)} at
+least \hzMinDays{} days are scored; \textbf{(2)} its mean full CRPS is lower; \textbf{(3)} the DM-HLN test is
+significant at $\alpha=0.05$ two-sided \emph{after} Holm over all declared comparisons of the round.
+A day counts only if its forecast was written before the first target hour with all 24 hours
+published. Cells with fewer than 7 days are not read at all.
+\end{gatebox}
+
+\subsection{From hypothesis to verdict}
+\Cref{fig:protocol} draws the path a hypothesis takes. It is \emph{pre-registered} by a commit that
+contains only the registration (criterion, arms, window, metrics, reading rule, Holm $m$, and a ledger
+row with the sha256 of the text and the UTC time). A second commit may record a \emph{declared deviation}:
+readings that the text leaves to the code, fixed before any number. Then the \emph{code and leakage tests}
+are written, and the tests must be seen failing under injected defects before they pass. Only then is
+the \emph{development gate} computed. The gate can only decide whether a prospective shadow may be
+declared; it never promotes. A \emph{shadow} is emitted alongside production every day, locked in its own
+write-once directory and never served. The \emph{promotion test} of the box above is the only exit to
+production.
+
+\begin{figure}[t]
+  \centering
+  \hztikz{protocol}
+  \caption{The protocol from hypothesis to verdict. Each step leaves a commit or a locked file. The
+  development gate (here the generic form used by recent studies: CRPS gain of at least 2\,\% with a
+  confidence interval above zero, positive in both years, better than a placebo, coverage held) only opens
+  a shadow; promotion needs the prospective DM-HLN test with Holm over the declared family. Hypotheses
+  that stop earlier stay in the ledger as descriptive.}
+  \label{fig:protocol}
+\end{figure}
+
+\begin{gatebox}{G81 (example, registered 2026-10-22 before any number)}
+The variant V adds four plan-derived columns to the production recipe P (\cref{sec:h81}). In a given
+series G81 holds only if \emph{all} of the following hold on the development window:
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em, itemsep=0pt]
+  \item full-CRPS gain of V over P $\ge 2\,\%$ (point estimate) and its 95\,\% CI lower bound $>0$;
+  \item q50 RMSE gain with CI lower bound $>0$;
+  \item positive full-CRPS gain in 2025 and in 2026 separately;
+  \item gain of V over a placebo Vp (the same columns permuted between issue days within each calendar
+  month) with CI lower bound $>0$;
+  \item coverage of V's 80\,\% band in $0.80\pm0.03$;
+  \item P reproduces the production cache bit for bit ($\max|\Delta q_{0.5}|=0$).
+\end{enumerate}
+Malhadinha is a control: a significantly worse CRPS rejects that series. A gate that holds only allows
+a shadow, and a shadow enters the promotion family only if it also beats the equivalent incumbent on the
+2026 slice with CI $>0$ in both full CRPS and q50 RMSE (ledger item~6).
+\end{gatebox}
+
+\subsection{Leakage tests}
+The base pipeline has a point-in-time guard and a ``future poisoning'' test: features must be invariant
+to any data after the cut-off, and a leak injected on purpose was caught by four tests. Every
+pre-registered study adds its own registered tests: point-in-time, poisoning with zero tolerance, a
+permanent red control (a model that reads the future on purpose must be caught), and bit-for-bit
+reproduction of production (\cref{fig:leakage}).
+
+\begin{figure}[t]
+  \centering
+  \hztikz{leakage}
+  \caption{The two leakage checks. Top: changing anything after the cut-off must change nothing in the
+  production forecast. Bottom: a deliberately leaky control that reads the future must be caught by the
+  same tests, so that a silent test cannot pass for a clean pipeline.}
+  \label{fig:leakage}
+\end{figure}
+
+\subsection{The ledger policy}
+The policy has seven items. (1)~No new promotion verdict comes from the development window; the most a
+study there can earn is ``candidate for a prospective shadow''. (2)~Every new study is pre-registered by
+commit before any fitting, and \code{tests/docs/test\_results\_hashes.py} checks the hash cited in the
+document. Before commits were required (\Hy{53}--\Hy{62}), the minimum was the sha256 of the registration
+text with its UTC time; that commit arrived together with the result, so it proves the content and an
+upper bound on the date, not the order. (3)~Every comparison enters the ledger before it is run, and
+every shadow admitted enlarges the prospective Holm family. (4)~Any skill against a weak reference is
+quoted next to the skill against the strong reference (\Hy{57}). (5)~The whole-ledger multiplicity
+correction is recomputed whenever verdicts with p-values are added. (6)~No new shadow enters Holm without
+beating the equivalent incumbent shadow out of selection, with CI $>0$ in full CRPS and q50 RMSE.
+(7)~Two commits: the registration alone, then the code that computes the result. A deviation becomes
+a ``Deviation from the pre-registration'' section, and the test suite fails if a results document is
+not cited in the ledger.
+
+\subsection{Write-once logs, replay and monitoring}
+Each forecast is written once to \pth{data/forecasts/D+1_<D>.parquet} (and per plant), and its sha256
+is appended to \pth{data/forecasts/MANIFEST.sha256}, which had 78 lines on 2026-10-22. Each monthly refit
+archives the model under its hash, and every forecast file carries \code{model\_sha256}. The exact inputs
+of every issue are stored, so anyone can recompute a number. A watchdog checks the day's D+1 file, the
+month's refit, the age of the price data, the manifest against the locked logs (it alerts if a file
+changed, vanished or is unlisted) and the daily prospective archives. A weekly digest applies the
+pre-registered abandonment rules mechanically (\Hy{72}); in its first round, on 2026-10-19, no rule fired
+and $n$ was insufficient, and \hzNoRuleFirstWords{} shadows had no pre-registered abandonment rule; in the
+round of \hzDigestDate{}, \hzNoRuleNowWords{} of the \hzShadowsDeclaredWords{} declared shadows still had none.
+
+\paragraph{The train/serve skew guard.} Training reads NWP through Open-Meteo's Previous Runs API and the
+issue through its Single Runs API (\cref{sec:data}); before each product is issued, a guard re-runs test
+cases that compare the live runs with the training ones. Until 2026-10-22 any failure of the guard
+blocked the issue, and that day the NE D+1 was not issued on time because the free Open-Meteo quota was
+exhausted (HTTP 429), not because the inputs diverged. Since commit \code{4c47785} the guard blocks a
+product only on a real divergence, i.e.\ a case that failed on an assertion, which
+\pth{scripts/skew_verdict.py} reads from the pytest JUnit report; network errors, a 429 or the quota let
+the product be issued with an alert, and the run still ends red so that the failure is seen. A request
+that hangs is now cut at 30\,s instead of 180\,s (\code{55f0cc2}), which brought the live guard from
+236\,s to 48--78\,s for the NE and from 278\,s to 55--112\,s for the plants.

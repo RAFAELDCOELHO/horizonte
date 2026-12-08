@@ -1,0 +1,153 @@
+{
+ "dry": false,
+ "selected": {
+  "declared_at": "2026-10-14T19:22:06.281411+00:00",
+  "features": "production set (GFS+IFS+ICON, no extra group: none eligible on 2024 validation)",
+  "lgb": {
+   "params": {
+    "num_leaves": 4,
+    "learning_rate": 0.05,
+    "min_child_samples": 150,
+    "reg_lambda": 0.0,
+    "colsample_bytree": 1.0,
+    "subsample": 0.7,
+    "subsample_freq": 1
+   },
+   "es": {
+    "days": 28,
+    "rounds": 50,
+    "max": 1000
+   }
+  },
+  "bias": {
+   "mode": "hour",
+   "k": 14,
+   "beta": 0.5
+  },
+  "ensemble": null,
+  "linear_blend": null,
+  "extra_quantiles": "not adopted (published q10/q50/q90 unchanged)",
+  "cut_candidate": "not selected (worse on validation)"
+ },
+ "criterion": "RMSE gain CI95 > 0, pinball gain CI upper >= 0, coverage in (0.75, 0.85), in both plants",
+ "results": {
+  "cacimbas": {
+   "n_hours": 15438,
+   "n_days": 647,
+   "variants": {
+    "prod": {
+     "rmse": 18.462922225396404,
+     "skill": 0.2890185285759126,
+     "skill_ci": [
+      0.264361376969226,
+      0.3106044699032818
+     ],
+     "pinball": 4.45126468706835,
+     "crps_mw": 8.221556797176415,
+     "cover": 0.8002331908278274,
+     "cover_raw": 0.6822774970851146,
+     "width_mw": 45.440634983203914
+    },
+    "cand": {
+     "rmse": 18.006665509204606,
+     "skill": 0.3065883405192764,
+     "skill_ci": [
+      0.28429160446407986,
+      0.326891654189365
+     ],
+     "pinball": 4.326522500515301,
+     "crps_mw": 8.019098655432563,
+     "cover": 0.8044435807747118,
+     "cover_raw": 0.7752947272962819,
+     "width_mw": 44.668786773661466,
+     "gain_rmse": [
+      0.45625671619179897,
+      0.23353333279793526,
+      0.6649742304132344
+     ],
+     "gain_rmse_rel": [
+      2.471205319622707,
+      1.264877411857923,
+      3.6016737886624406
+     ],
+     "gain_pinball": [
+      0.12474218655304892,
+      0.07048770643816663,
+      0.17967230626240138
+     ],
+     "gain_rmse_by_year": {
+      "2025": 0.725821533848368,
+      "2026": 0.05045089002224756
+     }
+    }
+   }
+  },
+  "malhadinha": {
+   "n_hours": 15438,
+   "n_days": 647,
+   "variants": {
+    "prod": {
+     "rmse": 5.2337224274134,
+     "skill": 0.2522655236228808,
+     "skill_ci": [
+      0.22371470126094528,
+      0.27683527374378647
+     ],
+     "pinball": 1.2682930446399603,
+     "crps_mw": 2.340274463692558,
+     "cover": 0.8012695945070605,
+     "cover_raw": 0.6195750744915145,
+     "width_mw": 12.1793547770964
+    },
+    "cand": {
+     "rmse": 5.013914862590953,
+     "skill": 0.2836691176548002,
+     "skill_ci": [
+      0.26096784991566385,
+      0.3044775578140189
+     ],
+     "pinball": 1.1923997068925665,
+     "crps_mw": 2.210873341950433,
+     "cover": 0.8039253789350952,
+     "cover_raw": 0.7695945070605,
+     "width_mw": 12.083721082788843,
+     "gain_rmse": [
+      0.2198075648224469,
+      0.1442972521941907,
+      0.29605416493435205
+     ],
+     "gain_rmse_rel": [
+      4.199832296629452,
+      2.757067349204169,
+      5.656665385685487
+     ],
+     "gain_pinball": [
+      0.0758933377473936,
+      0.05390484109914779,
+      0.09845702178912276
+     ],
+     "gain_rmse_by_year": {
+      "2025": 0.3668006339299019,
+      "2026": -0.0020243068488907667
+     }
+    }
+   }
+  }
+ },
+ "verdict": {
+  "pass": true,
+  "plants": {
+   "cacimbas": {
+    "rmse_gain_ci_gt0": true,
+    "pinball_not_worse": true,
+    "cover_in_range": true
+   },
+   "malhadinha": {
+    "rmse_gain_ci_gt0": true,
+    "pinball_not_worse": true,
+    "cover_in_range": true
+   }
+  }
+ },
+ "run_at": "2026-10-14T19:34:04.103115+00:00"
+}

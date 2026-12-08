@@ -1,0 +1,42 @@
+% Abstract
+\begin{tcolorbox}[enhanced, colback=soft, colframe=soft, arc=3pt, boxrule=0pt, left=10pt, right=10pt,
+  top=8pt, bottom=8pt, borderline west={3pt}{0pt}{brandC}]
+\small
+\noindent{\sffamily\bfseries\color{brandC}Abstract.}\enspace
+We describe Horizonte, a day-ahead (D+1) probabilistic forecast of hourly wind and solar power
+in Northeast Brazil, for the subsystem aggregate and for two wind plants in Ceará (Cacimbas, \hzCapCacimbas\,MW;
+Malhadinha~1, \hzCapMalhadinha\,MW). It uses only public data (ONS, ANEEL, CCEE, NOAA and three numerical weather
+prediction centres via Open-Meteo), runs unattended at zero cost on GitHub Actions, and issues at
+13:00 BRT a quantile LightGBM forecast calibrated by a Mondrian adaptive conformal step. The report is
+written as a registered-report preprint: its main contribution is the evaluation protocol rather than
+the model. Forecasts are written once and indexed by sha256; a development window (issues from
+\hzDevStart{} to \hzDevEnd) may \emph{describe} but never \emph{promote}; promotion requires at least \hzMinDays{}
+prospective days, the full continuous ranked probability score (CRPS), a Diebold--Mariano test with the
+Harvey--Leybourne--Newbold correction, and Holm control over a declared family (now $m=\hzHolmMNow$). On the
+development window, which the recipe was tuned on, the median forecast has RMSE skill over 48-hour
+persistence of \hzSkillNeSol{} (NE solar), \hzSkillNeEol{} (NE wind), \hzSkillCacimbas{} (Cacimbas) and \hzSkillMalhadinha{} (Malhadinha); the
+delivered 80\,\% interval covers \hzCovDevLo--\hzCovDevHi{} of hours; and the full-CRPS gain over persistence is
+\hzCrpsPersLo--\hzCrpsPersHi\,\%. Against a regularised linear quantile regression the gain is \hzStrongLo--\hzStrongHi\,\%, but the
+best-tuned version ties our model in the two aggregates. The plant forecasts beat the operator's own
+forecast (\vprev), with RMSE \hzPrevCacimbas\,\% and \hzPrevMalhadinha\,\% lower, while in the aggregate the operator's
+schedule (\vprog), published hours later and aware of planned curtailment, wins outright: our RMSE is
+\hzProgEol\,\% (wind) and \hzProgSol\,\% (solar) higher. Beside verified external references, our NE wind error
+(\hzNmaeNeEol\,\% of capacity in NMAE) is in the range ERCOT, CAISO and the ONS of 2017--18 reported, but behind
+today's ONS schedule in all \hzProgMonths{} months; at the same information time, the 20:30 re-issue that blends our
+forecast with the operator's beats that schedule in 2026, the whole advantage coming from curtailed
+hours. Curtailment is the dominant residual: an oracle that knew the realised solar retention
+would cut full CRPS by \hzOracleRetention\,\%, yet the pre-registered two-stage model that tried to predict it lost
+\hzTwoStageLoss\,\%, and conditioning on the operator's published curtailment plan passed its gate only in the NE
+wind (+\hzPlanGainEol\,\%); adding the ECMWF ensemble to that plan passed its gate there (+\hzEnsPlanGain\,\%), but it is a
+candidate shadow, not production. We report all \hzHypAllTotal{} hypotheses in the ledger (\hzHypAllPass{} passed, \hzHypAllFail{} failed or were
+inconclusive, \hzHypAllDesc{} descriptive, \hzHypAllShadow{} shadows, \hzHypAllPending{} pending) and all \hzVerdictComparisons{} development-period verdict comparisons, of which \hzPreregDeclared{}
+are declared pre-registered and only \hzPreregGit{} have the pre-registration-before-result order proved by git. Since the issue of \hzServedSince{} the NE wind is served by the \code{\hzServedEol} shadow (\Hy{50}), a promotion the author decided
+on retroactive development evidence and recorded as a deviation from the protocol, not a statistical
+verdict: every NE wind number below describes the previous recipe P, and the development gains of the
+newest hypotheses have no verdict power.
+Prospective verdicts are due from January 2027, when this preprint will be updated.
+
+\smallskip\noindent{\sffamily\footnotesize\bfseries\color{brandC}Keywords:}\enspace{\footnotesize
+probabilistic forecasting; wind and solar power; conformal prediction; CRPS; pre-registration;
+multiple testing; curtailment; Brazil}
+\end{tcolorbox}

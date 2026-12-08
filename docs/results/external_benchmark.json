@@ -1,0 +1,131 @@
+{
+ "doc": "docs/results/external_benchmark.md",
+ "written": "2026-10-24",
+ "descriptive": true,
+ "note": "Cada número abaixo está escrito em docs/results/external_benchmark.md (tests/docs/test_external_benchmark_json.py confere). Fora daqui, de propósito: a seção 3b (atualização da noite, H68, fora do site pelo pré-registro) e o rMAE contra a persistência de 24 h (script fora do repositório).",
+ "worst": [
+  "NE solar: WAPE 16,65 % contra DE 7,0 % e ES 8,4 % (R1), cerca do dobro.",
+  "NE eólica: o val_programado do ONS de hoje erra menos que nós, +1,47 p.p. de NMAE [+1,22; +1,75], e foi melhor em todos os 22 meses.",
+  "NE eólica sem corte: 5,64 % contra 4,43 % do val_previsao do ONS e 4,34 % da média de 2024-25 da NESO."
+ ],
+ "references": [
+  {
+   "id": "R3",
+   "name": "ONS, NT 151/2018",
+   "citation": "ONS (2018). NT 151/2018 – Desenvolvimento Metodológico para Previsão de Geração de Fonte Eólica",
+   "link": "https://www.gov.br/mme/pt-br/arquivos/nota-t-cnica-ons-151-2018-desenvolvimento-metodol-gico-para-previs-o-de-gera-o-de-fonte-e-lica.pdf/@@download/file",
+   "where": "Eq. 7.6 (p. 90); Fig. 129 (p. 113), curva Combinado",
+   "period": "jan/2017–nov/2018",
+   "metric": "NMAPE_Pinst: erro absoluto médio em % da capacidade da época, o mesmo que o nosso NMAE % cap; previsão eólica D+1 do subsistema NE",
+   "published": "Mensal de ≈ 3,9 % (set/2017) a ≈ 6,5 % (jan/2018); a maioria dos meses fica entre 4,5 % e 5,5 %",
+   "ours": "NE eólica por mês, 2025-01 a 2026-10: 3,90–6,53 % (mediana 4,88); período inteiro 5,08 [4,85; 5,35]",
+   "caveats": [
+    "Valores lidos do gráfico (cerca de ±0,2 p.p.).",
+    "Passo de meia hora; a média horária tende a reduzir um pouco o erro.",
+    "A capacidade do NE era cerca de 2,5 vezes menor naquela época.",
+    "Na NT 151 o realizado praticamente não tinha corte."
+   ],
+   "reading": "Definição no texto; valores do gráfico"
+  },
+  {
+   "id": "R4",
+   "name": "CAISO",
+   "citation": "CAISO (2020). Market Performance and Planning Forum, março de 2020",
+   "link": "https://www.caiso.com/documents/presentation-marketperformance-planningforum-march2020.pdf",
+   "where": "Slides 40 e 41",
+   "period": "2018, 2019, jan–fev/2020",
+   "metric": "MAPE = abs(Forecast – Actual)/Capacity, um NMAE % cap; média mensal do day-ahead",
+   "published": "Eólica por mês: 2018 de 3,7 % a 6,2 %, 2019 de 3,45 % a 6,55 %; ≈ 5,0 % na média das 12 barras dos dois anos (média calculada no documento, não publicada)",
+   "ours": "NE eólica, todas as horas: 5,08 [4,85; 5,35]",
+   "caveats": [
+    "Valores lidos do gráfico; o slide não traz a capacidade.",
+    "O dado de geração do CAISO contém os MW despachados economicamente.",
+    "Solar sem conclusão: o CAISO tem ≈ 4,2 % e o slide não diz se a noite entra; nós temos 3,40 % com a noite e 6,71 % só nas horas de sol."
+   ],
+   "reading": "Definição no texto; valores do gráfico"
+  },
+  {
+   "id": "R9",
+   "name": "NESO (Grã-Bretanha), métrica 1C",
+   "citation": "NESO / National Grid ESO. RIIO-2 Business Plan Incentives Reports, métrica 1C (Wind forecasting accuracy); End-Scheme Incentives Report, Annex A: Role 1",
+   "link": "https://www.neso.energy/document/360386/download",
+   "where": "p. 65 (definição), p. 66 (tabelas); relatório de fev/2023-24, p. 17",
+   "period": "2023-24 e 2024-25",
+   "metric": "APE médio da previsão day-ahead (emitida entre 09:00 e 10:00 de D−1) em % da capacidade das unidades eólicas do Balancing Mechanism, por meia hora; um NMAE % cap",
+   "published": "2024-25: de 3,60 a 5,19 % por mês, média dos meses 4,34 %; 2023-24, 11 meses: de 4,08 a 7,23 %, média 5,63 % (médias calculadas no documento; o relatório não publica o valor anual)",
+   "ours": "NE eólica, horas sem corte: 5,64 [5,33; 5,99]; o val_previsao do ONS tem 4,43 nas mesmas horas",
+   "caveats": [
+    "A NESO tira da conta as meias horas com BOA (corte ou redespacho) de cada usina; o nosso recorte sem corte tira as horas com corte do NE (> 1 % da capacidade), o que é mais grosso.",
+    "Meia hora lá, uma hora aqui.",
+    "Só as unidades eólicas do Balancing Mechanism (transmissão)."
+   ],
+   "reading": "Texto/tabela"
+  },
+  {
+   "id": "R10",
+   "name": "ERCOT (Texas)",
+   "citation": "ERCOT, Operations Planning Staff. Wind Generation Operations: Challenges and Expectations (2016)",
+   "link": "https://www.texasre.org/Documents/Reliability%20Services/Weatherization%20Presenations/Texas%20RE%20and%20ERCOT%20Wind%20Operations%20Issues%20-%202016.pdf",
+   "where": "Slides 11 e 12",
+   "period": "jan–out/2016",
+   "metric": "MAPE da capacidade instalada (NMAE % cap) da previsão das 14:30 do dia anterior, sistema inteiro",
+   "published": "Por mês, de 4,0 a 6,9 % em jan–out/2016",
+   "ours": "NE eólica por mês: 3,90 a 6,53 %; período inteiro 5,08 [4,85; 5,35]",
+   "caveats": [
+    "O normalizador do slide 12 é inferido pela coincidência com o slide 11: tratar como leitura de gráfico.",
+    "Não está claro se o alvo do ERCOT é a geração real ou a não cortada estimada."
+   ],
+   "reading": "Rótulos do gráfico"
+  },
+  {
+   "id": "R8",
+   "name": "GEFCom2014 (competição)",
+   "citation": "Hong, T.; Pinson, P.; Fan, S.; Zareipour, H.; Troccoli, A.; Hyndman, R.J. (2016). Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond. IJF 32(3), 896–913",
+   "link": "https://robjhyndman.com/papers/gefcom2014.pdf",
+   "where": "§3.2 (p. 900), Tab. 3 (p. 901), §6.1; placar do suplemento",
+   "period": "12 semanas (14/09 a 06/12/2014); dados eólicos de 2013",
+   "metric": "Pinball médio sobre os quantis 1 a 99, em fração da capacidade do parque eólico",
+   "published": "Eólica, médias semanais: vencedor kPower 0,0371 (3,7 %); benchmark 0,0867 (8,7 %). Médias calculadas no documento; o placar oficial é o rating",
+   "ours": "Pinball de 99 níveis / cap: Cacimbas 5,68 % (5,73 % sem corte), Malhadinha 5,82 % (6,01 % sem corte)",
+   "caveats": [
+    "O horizonte da GEFCom é de 1 a 24 h a partir da meia-noite; o nosso D+1 sai às 13:00 e vai de 11 a 34 h.",
+    "A GEFCom usa um NWP do ECMWF dado pelos organizadores e não tem corte no alvo.",
+    "São parques australianos de 2013, com capacidade não divulgada."
+   ],
+   "reading": "Texto/tabela"
+  },
+  {
+   "id": "R1",
+   "name": "TSOs europeus (Kazmi e Tao, 2022)",
+   "citation": "Kazmi, H.; Tao, Z. (2022). How good are TSO load and renewable generation forecasts. Applied Energy 323, 119565",
+   "link": "https://lirias.kuleuven.be/retrieve/672627",
+   "where": "Tab. 2 (eólica), Tab. 3 (solar)",
+   "period": "2017–2021",
+   "metric": "WAPE: erro absoluto somado dividido pela geração somada (normalizado pela geração média, não pela capacidade)",
+   "published": "Eólica: DE 10,1 %; ES 7,3 %; FR 11,5 %; DK 12,2 %; PL 12,3 %; PT 14,1 %. Solar: DE 7,0 %; ES 8,4 %; IT 9,6 %; GR 9,3 %",
+   "ours": "WAPE da NE eólica 13,57 %; da NE solar (todas as horas) 16,65 %",
+   "caveats": [
+    "A solar do NE fica em cerca do dobro da europeia; a Espanha, também centralizada, é o melhor análogo.",
+    "O fator de capacidade de 37 % do NE deixa o WAPE menor do que seria num FC europeu (~20 %): pelo WAPE, a distância da eólica para DE é maior do que parece.",
+    "A hora de emissão dos TSOs varia e não é declarada."
+   ],
+   "reading": "Texto/tabela",
+   "worst": true
+  },
+  {
+   "id": "R11",
+   "name": "Elia, eólica offshore da Bélgica",
+   "citation": "Koivisto, M.; Kanellas, P.; Murcia, J.P. (DTU Wind, dez/2022). MOG II System Integration – 2022 update",
+   "link": "https://www.elia.be/-/media/project/elia/elia-site/public-consultations/2023/20231120_public-consultation-task-force-princess-elisabeth-zone/20231120_annex---elia---mog-ii-system-integration---2022-update_final.pdf",
+   "where": "§5.3, Tab. 17 (p. 37)",
+   "period": "2018–2019",
+   "metric": "MAE e RMSE em fração da capacidade instalada, frota offshore de 0,9 GW, passo de 15 min",
+   "published": "MAE 0,080 (8,0 % da capacidade); RMSE 0,118",
+   "ours": "Cacimbas 15,98 % e Malhadinha 16,35 % (usinas isoladas); NE eólica 5,08 %",
+   "caveats": [
+    "Não há caso nosso equivalente: serve para situar a escala."
+   ],
+   "reading": "Texto/tabela"
+  }
+ ]
+}

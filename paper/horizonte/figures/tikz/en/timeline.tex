@@ -1,0 +1,56 @@
+% GERADO por src/build.py a partir de src/timeline.tex.in (en). Edite o modelo e as strings, não este arquivo.
+\begin{tikzpicture}[hz]
+  \def\X#1{((#1)+5)*0.3148}% t em horas desde D-1 23:00; 17 cm = 54 h
+  % coluna do alvo (D+1)
+  \fill[brandA!10] ({\X{25}},0.5) rectangle (16.96,-8.15);
+  % cortes
+  \draw[graphite, dashed, line width=0.7pt] ({\X{0}},0.5) -- ({\X{0}},-2.7);
+  \draw[brandC, dashed, line width=0.9pt] ({\X{14}},0.5) -- ({\X{14}},-6.85);
+  % ---- janela de informação ---------------------------------------------------
+  \node[hzsmall, anchor=south west, font=\sffamily\bfseries\scriptsize, text=brandC, fill=white, inner sep=1pt] at (0,0.02) {Observed generation (ONS), by measurement time};
+  \draw[ok, fill=ok!22] (0,-0.72) rectangle ({\X{0}},-0.12);
+  \draw[alert, fill=alert!13] ({\X{0}},-0.72) rectangle (16.96,-0.12);
+  \node[hzsmall, align=center, inner sep=0pt] at ({\X{0}/2},-0.42) {$\le$ D$-$1\\23:00};
+  \node[hzsmall, text=alert] at (9.3,-0.42) {blocked: nothing after the cut enters};
+  \node[hzsmall, anchor=south west, font=\sffamily\bfseries\scriptsize, text=brandC, fill=white, inner sep=1pt] at (0,-1.42) {Weather models (GFS, IFS, ICON), by publication time};
+  \draw[ok, fill=ok!22] (0,-2.07) rectangle ({\X{14}},-1.57);
+  \draw[alert, fill=alert!13] ({\X{14}},-2.07) rectangle (16.96,-1.57);
+  \node[hzsmall] at ({\X{14}/2},-1.82) {runs published by 13:00};
+  \node[hzsmall, text=alert] at (11.5,-1.82) {blocked: later runs do not enter};
+  % grade de horas (só até o eixo)
+  \foreach \t in {7,13,19,31,37,43}{\draw[brandB!30, dotted] ({\X{\t}},-0.12) -- ({\X{\t}},-2.7);}
+  \node[hzsmall, anchor=south west, inner sep=2pt, font=\sffamily\bfseries\scriptsize, text=graphite] at ({\X{0}},0.45) {last observation D$-$1 23:00};
+  \node[hzsmall, anchor=south west, inner sep=2pt, font=\sffamily\bfseries\scriptsize, text=brandC] at ({\X{14}},0.45) {issue 13:00};
+  % ---- eixo -------------------------------------------------------------------
+  \draw[graphite!50, fill=graphite!10] (0,-3.05) rectangle ({\X{1}},-2.7);
+  \draw[graphite!50, fill=graphite!10] ({\X{1}},-3.05) rectangle ({\X{25}},-2.7);
+  \draw[brandA!70, fill=brandA!35] ({\X{25}},-3.05) rectangle (16.96,-2.7);
+  \node[hzsmall] at ({\X{1}/2},-2.875) {D$-$1};
+  \node[hzsmall] at ({\X{13}},-2.875) {D};
+  \node[hzsmall, font=\sffamily\bfseries\scriptsize] at ({\X{37}},-2.875) {D+1 $\cdot$ target};
+  \foreach \t/\h in {1/00,7/06,13/12,19/18,25/00,31/06,37/12,43/18}{
+    \node[hzsmall, text=graphite] at ({\X{\t}},-3.25) {\h h};}
+  % faixa das 24 horas-alvo
+  \foreach \i in {0,...,23}{\fill[brandA!50] ({\X{25+\i}+0.02},-3.55) rectangle ({\X{26+\i}-0.02},-3.85);}
+  \node[hzsmall, anchor=east, fill=white, inner sep=1.5pt] at (9.3,-3.7) {the 24 hours that are forecast (00 to 23 h)};
+  % ---- faixas de eventos -------------------------------------------------------
+  \fill[graphite, fill opacity=0.06] (0,-4.62) rectangle (16.96,-5.58);
+  \fill[graphite, fill opacity=0.06] (0,-6.52) rectangle (16.96,-7.98);
+  \node[hzlab, text=graphite] at (0.05,-4.35) {ONS PUBLISHES};
+  \node[hzlab, text=brandC] at (0.05,-6.25) {HORIZONTE ISSUES};
+  % ONS
+  \fill[graphite] ({\X{13.12}},-5.1) circle (0.11);
+  \fill[graphite] ({\X{20}},-5.1) circle (0.11);
+  \node[hzsmall, anchor=east, align=right, text width=2.5cm] at ({\X{13.12}-0.2},-5.1) {\textbf{$\sim$12:07} D$-$1 actuals and curtailment};
+  \node[hzsmall, anchor=west, align=left, text width=3.6cm] at ({\X{20}+0.22},-5.1) {\textbf{$\sim$19:00} forecast and plan for D+1};
+  % Horizonte
+  \fill[brandB] ({\X{7.5}},-7.0) circle (0.11);
+  \fill[brandC] ({\X{14}},-7.0) circle (0.2);
+  \fill[white] ({\X{14}},-7.0) circle (0.08);
+  \draw[brandC, fill=white, dashed, line width=0.8pt] ({\X{21.5}},-7.0) circle (0.12);
+  \node[hzsmall, anchor=east, align=right, text width=2.5cm] at ({\X{7.5}-0.2},-7.0) {\textbf{06:30} morning update (plants)};
+  \node[hzsmall, anchor=north, align=center, text width=3.3cm] at ({\X{14}},-7.3) {\textbf{13:00 main issue}, locked write-once};
+  \node[hzsmall, anchor=west, align=left, text width=4.2cm] at ({\X{21.5}+0.22},-7.0) {\textbf{20:30} night re-issue (H68): our 13:00 forecast blended with the ONS plan};
+  % H68: o plano das 19 h entra na reemissão
+  \draw[hzdash] ({\X{20}},-5.25) -- ({\X{21.5}},-6.85);
+\end{tikzpicture}

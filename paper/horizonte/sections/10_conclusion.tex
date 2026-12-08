@@ -1,0 +1,39 @@
+\section{Conclusion and prospective update plan}\label{sec:conclusion}
+
+A day-ahead probabilistic forecast of wind and solar power for Northeast Brazil can be built from public
+data and run unattended at no cost, with an 80\,\% band that is calibrated on the development window in
+all four series and a median that beats persistence by \hzSkillPctLo--\hzSkillPctHi\,\% in RMSE. It beats the operator's own
+plant forecasts, and in the aggregates it beats the operator's forecast only because that forecast ignores
+curtailment, while the operator's schedule beats it. Curtailment is now the residual that matters, and it
+is driven by system decisions that local weather cannot see; the operator's own published plan is the
+first ex-ante signal to pass a pre-registered gate, in one series, with a placebo caveat. Combined with
+the ECMWF ensemble it passed a stricter gate that also required beating each source alone (\Hy{82},
++\hzEnsPlanGain\,\% in full CRPS), but on the same seen window, so it is a candidate shadow, not a result.
+
+The main contribution, however, is the protocol, and its main result is negative: on the data that
+produced the model, nothing can be promoted by the protocol, and most of what was tried failed. The one
+recipe that changed in service, \code{\hzServedEol} for the NE wind from \hzServedSince, was the author's
+decision on retroactive evidence, stated as such. We have reported every
+hypothesis and every comparison so that the reader can discount the successes accordingly.
+
+\begin{keybox}[Prospective update plan]
+\begin{itemize}[leftmargin=1.2em]
+  \item \textbf{What will be read.} The promotion family ($m=\hzHolmMNow$ on the pinned tree, with \code{sol\_per\_nwp} from
+  2026-10-26 and \code{ne\_c9\_a\_blend} from 2026-11-06, plus any cell admitted under ledger item~6, such as \code{plan\_cut\_state} for the NE wind),
+  the descriptive shadows (\code{ne\_ens} since 2026-10-23,
+  \code{ne\_ens\_mos} from 2026-10-25, \code{ne\_points\_reg\_bag} from 2026-10-26, and
+  \code{ne\_wind\_combo} of \Hy{82} if it is declared now that the plan parity holds), the
+  candidates \code{ne\_points\_cut} of \Hy{108} and \code{ne\_wind\_full\_v2} of \Hy{111} are not declared
+  (their gates read a consolidated curtailment file with a measured vintage leak), and the
+  descriptive comparison of the delivered model against its references and against \vprev{} and \vprog{}
+  on locked logs.
+  \item \textbf{When.} The first cells reach $n=90$ around 2027-01-18 to 2027-01-20; this preprint will be
+  replaced by a version with those verdicts, whatever they are.
+  \item \textbf{How.} With the frozen protocol v3: full CRPS, DM-HLN with Holm, only days written before
+  the first target hour with 24 hours published, and the parity measure between consolidated and live ONS
+  data reported next to any verdict that uses ONS inputs.
+  \item \textbf{What would change our conclusions.} A prospective failure of the delivered band to cover
+  near 80\,\%, or a prospective loss to the strong reference at the plants, would undercut the claims of
+  \cref{sec:results}; a failure of every shadow would confirm that the development gains were selection.
+\end{itemize}
+\end{keybox}

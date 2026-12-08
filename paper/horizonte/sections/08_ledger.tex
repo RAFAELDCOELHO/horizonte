@@ -1,0 +1,218 @@
+\section{The ledger: what failed and why it matters}\label{sec:ledger}
+
+Every hypothesis the project tested has a row in \code{docs/results/hypothesis\_ledger.md}: H01 to H79
+and H81 to H112, \hzHypTotal{} rows (there is no H80 in the ledger or in any document of the repository). \Cref{app:hypotheses} lists them all. Classified by their verdict or fate, \hzHypPass{} passed (not all
+went to production), \hzHypFail{} failed or were inconclusive, \hzHypDesc{} are descriptive (diagnostics, reports or selections
+without a verdict test), \hzHypShadow{} became prospective shadows and \hzHypPending{} are pending (a gate held and nothing is
+declared yet; the \hzNewHypTotal{} rows added after this version are classified by rule in \cref{sec:newhyp}). \Hy{66} counts as failed since 2026-11-23 (its gate did not hold, as for \Hy{83}--\Hy{86}); version 1.3
+had counted it descriptive. \hzHypPrereg{} of the \hzHypTotal{} hypotheses are pre-registered; this counts hypotheses, not the comparisons
+inside them. (The first version of this report, dated 2026-10-22, had 80 rows; version 1.1 of 2026-10-23
+had 81, with \Hy{76} declared as the shadow \code{ne\_ens} and \Hy{82} added; version 1.2 of 2026-10-24
+added \Hy{83}--\Hy{108}, 23 of them recorded on 2026-10-24; this version adds \Hy{109}--\Hy{112}.)
+
+\begin{figure}[t]
+  \centering
+  \hzfig{hypotheses_forest}
+  \caption{The 69 hypotheses whose gain has an interval in the source (of the 76 with a numerical
+  gain; 95\,\% unless the row's metric in \cref{app:hypotheses} names another level), coloured by outcome.
+  The axis runs three points past the lowest interval bound (\Hy{88}, whose gain of $-\hzForestHEightEightGain$\,\% has an interval down to $-\hzForestHEightEightLo$\,\%). The metrics differ between rows (RMSE, full CRPS, interval or Winkler score,
+  Brier skill, coverage-based scores), so the horizontal axis is symmetric-logarithmic and rows are
+  comparable only in sign and rough size, not in value. Most rows are development-window numbers.}
+  \label{fig:forest}
+\end{figure}
+
+\subsection{Counting comparisons, not hypotheses}
+A hypothesis may contain many comparisons. \Cref{tab:ledgercounts} gives the totals as the ledger counts
+them. On the development window the project ran \hzVerdictComparisons{} verdict comparisons and \hzSelectionScores{} selection scores, \hzAllComparisons{}
+candidate-versus-reference comparisons in all. Under the policy of 2026-10-18 a development gate cannot
+give a promotion verdict, so the \hzHypDatedOctTwentyFour{} hypotheses dated 2026-10-24 (\Hy{86}--\Hy{111}) add no verdict comparison (their rows describe
+the gate's contrasts in words), nor does \Hy{112}; only the 36 validation scores of \Hy{98}, chosen on 2024, enter the
+selection total. (The \Hy{108} row's count is 0, like the other gates of that day: it names one declarable cell with
+$n=0$ days, so the column sums to \hzVerdictComparisons, as the header says.) \hzPreregDeclared{} of the \hzVerdictComparisons{} belong to studies declared
+pre-registered, but only \hzPreregGit{} have the order pre-registration $\to$ code $\to$ result proved by git (the cited
+criterion commit is a strict ancestor of the code and result commits, \code{tests/docs/test\_ledger\_totals.py});
+the other \hzPreregWeak{} cite only a sha256 and a UTC time, a commit that came with the result, or none. With the \hzPreregNone{}
+that have no pre-registration, \hzPreregUnverifiable{} of the \hzVerdictComparisons{} have no pre-registration verifiable in git. A Bonferroni threshold over the
+249 would be $0.05/249\approx2.0\times10^{-4}$, and without correction about 12 of the 249 would pass even
+if all were null. The Holm families declared inside pre-registered studies cover only 18 of the 249; each
+document corrected within itself, none across the whole.
+
+\begin{table}[tbp]
+\centering
+\caption{The ledger in numbers (development window). ``Survives'' means the comparison stays significant;
+it does not mean promoted, and \hzWorsenings{} of the \hzBhSurvivors{} Benjamini--Hochberg survivors, in four hypotheses (\Hy{40},
+\Hy{51}, \Hy{61} and \Hy{65} solar), are significant \emph{worsenings}.}\label{tab:ledgercounts}
+\small
+\begin{tabular}{@{}l r@{}}
+\toprule
+Verdict comparisons & \hzVerdictComparisons \\
+\quad declared pre-registered & \hzPreregDeclared \\
+\qquad order pre-registration $\to$ result proved by git & \hzPreregGit \\
+\qquad order not verifiable in git & \hzPreregWeak \\
+\quad without pre-registration & \hzPreregNone \\
+Selection scores (\hzSelectionValidation{} + \hzSelectionHNinetyEight{} of \Hy{98} on the 2024 validation year, \hzSelectionOthers{} others) & \hzSelectionScores \\
+All candidate-versus-reference comparisons & \hzAllComparisons \\
+\midrule
+Verdict comparisons with a recorded $p$-value & \hzPCount \\
+\quad survive Benjamini--Hochberg, $q=0.05$, $N=\hzPCount$ & \hzBhSurvivors \\
+\quad survive Benjamini--Hochberg, $q=0.05$, $m=249$ (others as $p=1$) & \hzBhSurvivorsM \\
+\quad survive Bonferroni over \hzPCount{} ($9.4\times10^{-4}$) & \hzBonfSurvivors \\
+\quad survive Bonferroni over 249 ($2.0\times10^{-4}$) & \hzBonfSurvivorsM \\
+\midrule
+Promoted verdicts with a recorded $p$-value & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The last line of \cref{tab:ledgercounts} is the uncomfortable one. Every change that reached production
+(\Hy{11}--\Hy{15}, \Hy{25}, \Hy{37}) was decided by a bootstrap interval or a threshold, not by a test with
+a $p$-value, so none of them can be checked against a whole-ledger correction. That is why the protocol now
+refuses to promote anything from this window. The one later change, \code{\hzServedEol} (\Hy{50}) for the
+NE wind from \hzServedSince, was decided by the author on the same retroactive evidence and is recorded
+in the ledger as a deviation from that policy, not as a verdict.
+
+\subsection{Selected failures}
+\Cref{tab:failures} lists failures that taught us something. Two patterns recur. First, ideas that
+should help by physics or by the literature often did not survive a fair comparison: the analog ensemble,
+N-HiTS and TFT each lost alone, and only their fixed blend with LightGBM helped at the plants; ENSO did not
+improve the seasonal outlook; regional NWP indices for solar were inconclusive. Second, several apparent
+gains were artefacts of conditioning on the realised value: masking hours by realised ramps produced both
+the ``ramp phase'' gain of \Hy{52} and the low ramp coverage that \Hy{59} then failed to fix.
+
+\begin{table}[tbp]
+\centering
+\caption{Selected failed or inconclusive hypotheses (development window unless stated; gains in \%,
+positive = better). The full list is in \cref{app:hypotheses}.}\label{tab:failures}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+ID & Expected & What happened \\
+\midrule
+\Hy{21}--\Hy{23} & AE, N-HiTS or TFT alone beat production (2024 validation) & each loses or ties; only the fixed blend helps \\
+\Hy{27}, \Hy{31} & EMOS; online ACI/AgACI/PID calibrators & EMOS loses; online calibrators tie (CI contains 0) \\
+\Hy{40} & a ramp group in the Mondrian partition & rejected: Winkler gain \hzGainHForty{} (NE solar) \\
+\Hy{42} & ENSO improves the seasonal outlook & no $\Delta$CRPS interval below 0; climatology is published \\
+\Hy{51} & scale the band by the power curve & rejected: Winkler worsens by 17--23\,\% \\
+\Hy{52} & the ramp error is a phase error & ramp RMSE falls 14--28\,\%, non-ramp RMSE worsens 15--40\,\%: a mask artefact \\
+\Hy{53}, \Hy{54} & regional GHI/cloud; precipitation and dew point (NE solar) & \hzGainHFiftyThree{}, inconclusive; \hzGainHFiftyFour{}, placebo fails \\
+\Hy{56} & the plant blend transfers to the NE wind & \hzGainHFiftySix{} over bias-only; Holm $p=0.0253>0.025$, missed by 0.0003 \\
+\Hy{59} & a Mondrian group for forecast ramps (Cacimbas) & rejected: realised-ramp coverage +0.000; also corrected a published number \\
+\Hy{75} & the operator's measured plant wind as a feature & G75 fails: CRPS \hzGainHSeventyFive{} (Cacimbas) \\
+\Hy{77} & Bernstein online aggregation of the members & fails: CRPS \hzGainHSeventySeven{} (Cacimbas) \\
+\Hy{78} & two-stage solar: potential $\times$ retention & G78 fails: CRPS \hzGainHSeventyEight{}; oracle +40.4 \\
+\Hy{79} & daily-energy band from a copula & G79 fails in all series (NE solar \hzGainHSeventyNine{}) \\
+\Hy{81} & the operator's plan of day D as features & holds only in NE wind (\hzGainHEightyOne{}) \\
+\Hy{82} & IFS ensemble and the plan together beat each alone & G82 holds (\hzGainHEightyTwo{}); item~6 fails in 2026 vs.\ V \\
+\Hy{86} & the IFS ensemble at the plant grid point & G86 fails item~1: \hzGainHEightySix{} (Cacimbas), threshold 1 \\
+\Hy{88} & a leaf-weight conditional CDF (QRF shape) & G88 fails: \hzGainHEightyEight{} (NE wind) \\
+\Hy{95} & clear-sky-index target for NE solar & G95 fails: \hzGainHNinetyFive{} \\
+\Hy{97} & regional points and the IFS ensemble add up & G97 fails: \hzGainHNinetySeven{} over the points; 2026 $-1.37$ \\
+\Hy{102} & the ONS scheduled load and our net load & G102 fails on the placebo: \hzCiTwentyNine{} \\
+\Hy{107} & a GEFS long-history potential over the points & G107 fails; loses to the cut-only control, \hzCiThirty{} \\
+\Hy{109} & the realised curtailment regime helps NE solar too & G109 fails: \hzGainHOneHundredAndNine{} (daylight hours) \\
+\Hy{110} & the plant and NE cut regime in a step after the plant blend & G110 fails: \hzGainHOneHundredAndTen{} (Cacimbas); control Malhadinha $-3.75$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Between 2026-10-19 and 2026-10-22 seven pre-registered development gates did not hold (\Hy{66}, \Hy{67},
+\Hy{74}, \Hy{75}, \Hy{77}, \Hy{78}, \Hy{79}), and \Hy{81} held in one of four series. \Hy{76} (ECMWF IFS
+ensemble for NE wind, full-CRPS gain \hzCiTwentyFive{}) held its gate narrowly, but its item-6
+interval crosses zero; once the punctuality of the free data source was measured from the server's
+history, it was declared on 2026-10-22 as the descriptive shadow \code{ne\_ens} (\code{family = false},
+first issue 2026-10-23), outside the promotion family. On the same day \Hy{82}, the IFS ensemble and the
+operator's plan together, held all seven items of its gate (full CRPS \hzCiThirtyOne{} over
+production, beating each source alone; \cref{sec:h82}) but failed item~6, and is not yet a shadow. We report these as
+results, not as noise to be filtered out: in a process where successes are promoted and failures are
+forgotten, the visible record overstates what works.
+
+\paragraph{The batch of 2026-10-24.} Twenty-three hypotheses (\Hy{86}--\Hy{108}) were recorded in one day,
+each pre-registered by a commit before any code except the two descriptive tables (\Hy{89}, the standard
+metrics; \Hy{92}, the external references of \cref{sec:external}). Twelve gates did not hold. Of those
+that held, the attribution readings matter more than the headline gains. \Hy{93} (NE wind as the sum of
+one model per state) gains \hzCiThirtyTwo{} over production in full CRPS, but against the
+aggregate model with the same regional points the gain is \hzCiThirtyThree{}: it belongs to the
+points, not to the disaggregation. \Hy{94} showed that the NE solar gain of \Hy{91} (one model per NWP,
+\hzCiThirtyFour{} at 97.5\,\%) does not separate from a generic ensemble of the same size
+(\hzCiThirtyFive{}), and \Hy{97} that the regional points and the IFS ensemble do not add up.
+Three shadows were declared: \code{ne\_ens\_mos} (\Hy{90}, the member-by-member power curve,
+\hzCiThirtySix{} over production), kept descriptive by the author's decision after \Hy{97} and
+before any prospective day, so that it does not dilute the test of \code{ne\_points};
+\code{ne\_points\_reg\_bag} (\Hy{103}, \hzCiThirtySeven{} over \code{ne\_points}), descriptive
+because its 2026 family check missed by a hair (\hzCiThirtyEight{}); and \code{sol\_per\_nwp}
+(\Hy{91}), which enters the promotion family under its registered rule, so that $m$ goes from 11 to 12 (and to \hzHolmMNow{} with \code{ne\_c9\_a\_blend} of \Hy{134}).
+The strongest candidate, \Hy{108} (the realised curtailment regime on top of the regional points,
+\hzCiThirtyNine{} over \code{ne\_points}, and +2.13\,\% and +1.83\,\% over two strictly past
+placebos), is not declared: about 40\,\% of its gain is the level of the regime, its 2025 intervals against
+the placebos contain zero, and the measured vintage of the ONS monthly curtailment file (+\hzVintageLo{} to +\hzVintageHi\,pp on the
+first revised days) keeps it undeclared. None of these gains is a gain of the service: apart from
+\code{\hzServedEol} for the NE wind, production did not change, and each is a development-window number that only the prospective scoreboard can confirm.
+
+\paragraph{After the batch.} Four more rows followed, each with a ledger count of zero. \Hy{109} asked
+whether the realised curtailment regime that helped NE wind in \Hy{108} also helps NE solar, with the same
+strictly past placebos: it does not (\hzCiForty{} in full CRPS over production, daylight
+hours; gate G109 fails items 1 to 5), and nothing is declared. \Hy{110} gave the plants the same regime (the plant's own and the NE's, from D$-$1 and the last 30 days) in a location step after the production blend: it worsens full CRPS at Cacimbas by \hzCiFortyOne{} and at the Malhadinha control by \hzCiFortyTwo{}, and the four columns inside the LightGBM are neutral (\hzCiFortyThree{}); G110 fails and nothing is declared. \Hy{111} made the best descriptive arm of
+\Hy{108} its primary: the regional points, the realised regime and the operator's plan of day D together
+(ACV). The registration was born from data already seen, and says so. Its gate G111 holds in all nine
+items: \hzCiFortyFour{} over the same model without the plan (AC), +2.44\,\% and +2.25\,\% over
+two placebos that swap in the plan of one and three months before, and \hzCiFortyFive{} over
+\code{ne\_points}; the plan of another day adds nothing to AC (\hzCiFortySix{}), so the gain is
+the plan of the day itself, and it grows with the planned cut (+0.91\,\% in the lowest tercile, +3.82\,\%
+in the highest). The caveat is 2026: against AC the gain is \hzCiFortySeven{}, an interval that
+contains zero, and the whole-window result rests on 2025 (+3.16\,\%). \Hy{111} is a candidate shadow
+(\code{ne\_wind\_full\_v2}), not declared: it overlaps the candidates \code{ne\_points\_cut} (\Hy{108}) and
+\code{plan\_cut\_state} (\Hy{81}), each declared cell would add one to the Holm family, and the plan parity is not
+yet measured, while the curtailment vintage was measured with a leak (\cref{sec:limitations}). Which of the three to declare, when, and what a shadow does on a day without its input
+are open decisions for the author. An independent read-only review, recorded in both result documents,
+rated \Hy{108} sound with caveats and \Hy{111} sound with stronger caveats: no temporal leakage in the code
+and placebos that do what they claim, but the curtailment vintage was not observable then (it is recorded daily since 2026-10-25)
+and the plan vintage biases ACV against AC, so it recommends declaring AC when punctuality and vintage are
+measured, ACV at most outside the family until the plan parity, and not all three. \Hy{112} is the post-hoc diagnosis of the live coverage
+(\cref{sec:prospective}).
+
+\subsection{Hypotheses added after version 1.3}\label{sec:newhyp}
+Between \hzNewFirst{} and \hzNewLast{} the ledger gained \hzNewHypTotal{} rows, \Hy{113} to
+\Hy{\hzHypLastId}; the ledger has no row for \hzHypMissing. Their class is not assigned by hand.
+\code{scripts/paper\_numbers.py} derives it from each row's own verdict and destination cells with one
+rule, the same for every id and applied in this order: a declared shadow is a shadow; a row with no result
+yet is pending; a negative headline is failed; a formal gate statement that held is pending when the
+destination proposes a shadow, serving or a new registration, descriptive when the row is a control of
+another row, and unclassified otherwise; a gate
+statement that did not hold, or a negative verdict, is failed; anything else is descriptive. As in the
+gate-era rows of version 1.3 there is no ``passed'' class: on the development window a gate that holds
+can only open a shadow (\cref{sec:protocol}). Applied to those gate-era rows (\Hy{66}--\Hy{112}), the rule
+gives the hand class of version 1.3 for \hzRuleAgree{} of \hzRuleChecked; it differs for
+\hzRuleDisagreeIds, where we keep the hand class. On the new rows it gives \hzNewFail{} failed,
+\hzNewPending{} pending, \hzNewDesc{} descriptive and \hzNewShadow{} shadows, and \hzNewUnclassified{}
+unclassified. The first version of the rule left two rows unclassified (a gate held and the destination
+proposed nothing); the author decided them on 2026-11-23, and the rule now reads them as such: a control
+of another row is descriptive (\Hy{137}) and a destination that asks for a new registration is pending
+(\Hy{146}). \Cref{tab:newhyp} lists every new row with the reason the rule gave. Their
+effects are in the ledger and in each row's document; the appendix table and the forest still cover
+\Hy{01}--\Hy{112}.
+
+\begin{table}[tbp]
+\centering
+\caption{The \hzNewHypTotal{} hypotheses added after version~1.3, classified by one rule from their own
+ledger cells (\code{classify} in \code{scripts/paper\_numbers.py}).}\label{tab:newhyp}
+\scriptsize
+\begin{tabular}{@{}l l l l l@{}}
+\toprule
+Id & Date & Document & Class & Reason the rule gave \\
+\midrule
+\hzNewHypRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The lesson of the reused window}
+The development window was meant as a test set. By the time the protocol was frozen it had been used by
+every promotion study, the production recipe had been chosen while looking at it, and each tuned winner
+was the best of $N$. None of this is unusual; it is the normal life of an operational model. What it
+implies is that no number computed on that window can distinguish a real improvement from selection, and
+the rise of skill in 2026 cannot be separated from 2026 being the most-examined year. The remedy is
+not a cleverer statistic on the same data but new data that nobody has seen: hence write-once logs, a
+declared promotion family whose size grows with every shadow, a minimum of \hzMinDays{} days and Holm before any
+change reaches users. The cost is speed: by the protocol no model change reaches production before early 2027; the one
+exception, \code{\hzServedEol} from \hzServedSince, was the author's decision and is labelled as such. We think
+that is the right trade for a forecast that someone will use to plan maintenance and trading.

@@ -1,0 +1,62 @@
+# Agenda de paradas das usinas. A equipe edita este arquivo; a previsao
+# (D+1, semana e atualizacao da manha) desconta a capacidade parada.
+#
+# Uma parada = um bloco [[parada]]. Campos:
+#   usina           id da usina em config/plants.toml (hoje: cacimbas, malhadinha)
+#   inicio, fim     horario de BRASILIA (UTC-3), sem fuso: 2026-10-20 07:00:00
+#                   (sem aspas; "2026-10-20 07:00" entre aspas tambem vale).
+#                   'fim' e depois de 'inicio'. Hora parcial desconta so a parte.
+#   mw              MW indisponiveis na usina, OU
+#   maquinas +      numero de maquinas paradas e MW de cada uma
+#   mw_por_maquina  (indisponivel = maquinas x mw_por_maquina). Nunca os dois.
+#   tipo            "programada" ou "forcada"
+#   nota            texto livre (ordem de servico, motivo...), opcional
+#   disponibilidade_pct   opcional, 0 a 100: ajuste INFORMADO (so o site; ver abaixo)
+#   teto_mw               opcional, MW: teto INFORMADO (so o site; ver abaixo)
+#
+# Regras (erro com mensagem clara se violadas): MW indisponiveis nao passam da
+# capacidade da usina; paradas da mesma usina podem coincidir no tempo se a soma
+# couber na capacidade; nenhuma parada duplicada; nenhum campo desconhecido.
+# Paradas passadas podem ficar no arquivo; so contam as de hoje em diante.
+#
+# Efeito: nas horas da parada, q10/q50/q90 x (capacidade - MW parados)/capacidade
+# e nunca acima da capacidade disponivel. Sem nenhum [[parada]] a previsao e
+# identica a de antes. A previsao travada ja sai descontada, e e ela que o placar
+# compara com o realizado.
+#
+# Ajuste informado (opcional, padrao dos dois cronogramas do Solcast: disponibilidade
+# em % e teto em MW). Com 'disponibilidade_pct' e/ou 'teto_mw' o site desenha, ao lado
+# da previsao oficial, uma linha TRACEJADA = min(q x disponibilidade/100, teto_mw) para
+# q10/q50/q90, nas horas da parada. E so uma leitura: parte da previsao oficial (que ja
+# saiu descontada dos 'mw' acima), fica fora do placar e nunca a substitui nem muda a
+# previsao gravada. Uma parada pode ter so o ajuste informado (sem 'mw' nem
+# 'maquinas'): ela entao nao desconta nada da previsao oficial. As entradas sem esses
+# campos continuam validas e iguais.
+#
+# Exemplo (apague o '#' para valer):
+#
+# [[parada]]
+# usina = "cacimbas"
+# inicio = 2026-10-20 07:00:00
+# fim = 2026-10-20 17:00:00
+# maquinas = 3
+# mw_por_maquina = 4.2
+# tipo = "programada"
+# nota = "Troca de pas, OS 1234"
+#
+# [[parada]]
+# usina = "malhadinha"
+# inicio = 2026-10-22 13:30:00
+# fim = 2026-10-23 08:00:00
+# mw = 23.1
+# tipo = "forcada"
+# nota = "Falha na subestacao"
+#
+# [[parada]]
+# usina = "cacimbas"
+# inicio = 2026-10-24 06:00:00
+# fim = 2026-10-24 18:00:00
+# tipo = "programada"
+# disponibilidade_pct = 70   # linha tracejada: 70 % da previsao oficial
+# teto_mw = 60               # e nunca acima de 60 MW
+# nota = "Restricao informada pela equipe (so a linha tracejada)"

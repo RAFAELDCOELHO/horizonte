@@ -1,0 +1,670 @@
+% Applied Energy submission build (Elsevier elsarticle class).
+% Ported from main.tex (neurips_2026 style). Body content is identical;
+% only the class, front matter, acknowledgments heading, and bibliography
+% style differ. The [review] option gives line numbers + 1.5 spacing as
+% expected for Elsevier peer review.
+\documentclass[review]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{xcolor}
+
+% elsarticle loads natbib itself; do not load it again.
+\journal{Applied Energy}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Autoregressive and Climate-Indexed Forecasting of Solar and
+Wind Generation in the Brazilian Northeast: An Empirical Evaluation}
+
+\author{Rafael D.\ Coelho}
+\address{Independent Researcher, Brazil}
+
+\begin{abstract}
+Short-horizon forecasting of aggregated solar and wind generation in the
+Brazilian Northeast (NE) is complicated by a semi-arid, ENSO-teleconnected
+climate and by a generation fleet that has roughly tripled over five years.
+We report a controlled feature-ablation study over a 2019--2024 hourly record
+built from open Operador Nacional do Sistema El\'etrico (ONS) generation data
+and NASA POWER weather, evaluated with an expanding-window walk-forward
+backtest and scored as skill relative to persistence. Four findings emerge,
+and one of them is negative. First, a weather-only gradient-boosted regressor
+does \emph{not} beat persistence at most horizons (solar h24 skill $-1.40$,
+wind h1 $-4.64$): with no memory of recent output it cannot recover the
+information persistence exploits for free. Second, adding strictly-past
+autoregressive (AR) target lags recovers substantial skill (solar reaches
+$+0.71$/$+0.82$ at h6/h12, wind $+0.49$/$+0.57$). Third, widening the spatial
+feature set from three technology-matched sites to all five NE sites adds no
+value (at most $0.03$ change in skill at any horizon), so we find no
+evidence that extra sites help this aggregate. Fourth, raw skill \emph{is}
+higher under El Ni\~no than La Ni\~na for long-horizon solar ($+0.18$/$+0.19$
+at h48/h72 vs.\ $\approx 0$). We argue that this fourth result is not
+evidence that the ENSO features help: once regime difficulty is normalized by
+scoring each ENSO regime against its own climatology, we see no extra
+advantage in the El Ni\~no regime (El Ni\~no solar CRPS skill $0.495$ at h48
+vs.\ La Ni\~na $0.511$). The El Ni\~no regime in the NE appears easier to
+predict --- for the climatology too --- rather than a regime the ENSO features
+specifically unlock. This rests on one El Ni\~no event (2023--2024) and no
+significance test. Finally, the raw quantile intervals are badly overconfident
+(on the 2024 test year, empirical coverage $0.20$--$0.45$ for solar and
+$0.24$--$0.29$ for wind at a $0.80$ target); EnbPI conformal calibration with
+an online residual window restores coverage to $0.78$ (solar) and
+$0.73$--$0.75$ (wind). Scope: this is a legacy study of 2019--2024 with NASA
+POWER reanalysis-quality weather at the forecast origin, not a forecast-in-the-loop
+evaluation; the current operational service uses numerical weather prediction
+(NWP) inputs and is evaluated separately (\texttt{docs/results/operational\_d1.md}
+in the repository). We release the full pipeline and note the residual
+under-coverage as a limitation.
+\end{abstract}
+
+% Keywords are required for Applied Energy; added during the elsarticle port
+% (not present in the neurips draft). Remove or edit as desired.
+\begin{keyword}
+Solar power forecasting \sep Wind power forecasting \sep Brazilian Northeast
+\sep El Ni\~no--Southern Oscillation \sep Conformal prediction \sep Skill score
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+
+The Brazilian Northeast has become the country's renewable frontier: by 2024
+its subsystem carried on the order of tens of gigawatts of installed wind and
+several gigawatts of centralized utility-scale solar, feeding a national grid
+operated by the Operador Nacional do Sistema El\'etrico (ONS). Forecasting
+that aggregate generation is the input to unit-commitment and economic-dispatch
+decisions, and errors are asymmetric: under-forecasting wind spills cheap
+energy, over-forecasting it commits expensive thermal reserve. The NE is also
+a hard forecasting environment. Its semi-arid interior sits under one of the
+strongest known El Ni\~no--Southern Oscillation (ENSO) teleconnections outside
+the Pacific basin: sea-surface temperature anomalies in the tropical Pacific
+and Atlantic reorganize the regional circulation and rainfall with a lag of
+several months \citep{uvo1998relationships,kousky1984brazil}. That coupling is
+the standing motivation for treating ENSO as a predictive signal for NE
+renewables.
+
+Two facts make the NE literature thinner than it should be. Most operational
+forecasting work targets Europe, North America, or the well-instrumented
+Brazilian South and Southeast \citep{sweeney2020future,yang2018history}; and
+much of the published solar/wind machine-learning literature reports gains
+against weak baselines or on single test splits, without isolating which
+feature family is actually responsible for skill \citep{hong2016probabilistic}.
+The result is a folk expectation --- that a sufficiently expressive
+weather-to-power model, plus a climate index for the NE, plus more spatial
+inputs, should each help --- that has not been tested cleanly on open NE data.
+
+This paper runs that test. We hold the learner fixed (LightGBM,
+\citealp{ke2017lightgbm}) and vary only the feature set, so each row of our
+main table isolates the marginal value of one feature family. We evaluate
+against persistence, the honest operational baseline for short horizons
+\citep{murphy1993what,lauret2015benchmarking}, using an expanding-window
+walk-forward backtest that never trains on the future. Our contributions are:
+
+\begin{enumerate}
+  \item \textbf{A clean feature ablation on open NE data} showing that
+  weather-only ML underperforms persistence, that strictly-past autoregressive
+  lags are what recover skill, and that wider spatial features add nothing
+  (Section~\ref{sec:results-ablation}).
+  \item \textbf{A regime-resolved analysis of the ENSO signal} that separates
+  two things routinely conflated: raw skill \emph{is} higher in El Ni\~no, but
+  after normalizing for regime difficulty the ENSO features earn no extra keep
+  in anomalous years. The El Ni\~no NE looks easier to predict, not
+  a regime the ENSO features unlock (Sections~\ref{sec:results-enso}
+  and~\ref{sec:discussion}). This negative result is the paper's central
+  clarification of mechanism.
+  \item \textbf{A conformal calibration result} documenting severe
+  overconfidence in the raw quantile intervals and its correction by an online
+  EnbPI scheme \citep{xu2021conformal}, with the residual gap reported honestly
+  (Section~\ref{sec:results-conformal}).
+\end{enumerate}
+
+We deliberately do not claim a new architecture or a state-of-the-art number.
+The value here is decompositional and negative-inclusive: knowing what does
+\emph{not} help on this data, and why, is what lets the next model be built on
+firm ground.
+
+\paragraph{Scope.} This paper reports a legacy study: results for 2019--2024
+with NASA POWER weather. The weather inputs are reanalysis-quality values at
+the forecast origin, not forecasts (Section~\ref{sec:data}). The operational
+service built later uses NWP inputs and has its own results, reported in
+\texttt{docs/results/operational\_d1.md} in the repository. Nothing here
+should be read as a performance claim for that service.
+
+\section{Data and Features}
+\label{sec:data}
+
+\subsection{Sources}
+
+The study joins three open sources into a single hourly, timezone-aware
+(UTC$-$3, America/Fortaleza, no DST) record spanning 2019-01-01 00:00 to
+2024-12-31 20:00 (the last hour in the data), 52{,}605 hourly steps with no
+rows dropped by the inner join.
+
+\paragraph{Generation (target), ONS.} Plant-level generation is taken from the
+ONS Dados Abertos CKAN portal (\texttt{geracao-usina-2}, 30-minute
+resolution) \citep{ons2024operation}. We filter to the NE subsystem and to photovoltaic (\texttt{SOL})
+and wind (\texttt{EOL}) plant types, canonicalizing the live Portuguese type
+names (\emph{FOTOVOLTAICA}, \emph{EOLIEL\'ETRICA}) onto short codes before
+filtering. Distributed micro/mini generation (MMGD) is excluded so the target
+is centralized utility-scale output; including it roughly doubles the solar
+peak. Thirty-minute values are resampled to hourly totals by summation (energy,
+not average) and clipped non-negative. Aggregated series are validated against
+an approximate 2024 ANEEL installed-capacity snapshot
+\citep{aneel2024siga} ($\le$ capacity $\times\,1.05$); skill scores are invariant to the exact capacity, which only
+sets the sanity gate and the scale of the target.
+
+\paragraph{Weather (features), NASA POWER.} Site weather --- all-sky and
+clear-sky GHI, 2\,m temperature, 10\,m and 50\,m wind speed --- comes from the
+NASA POWER hourly point API (\texttt{community=RE}) \citep{nasapower}, fill
+value $-999$ mapped to missing and never stored as a negative measurement.
+NASA POWER is derived from satellite and reanalysis products and is published
+with a multi-day latency. The pipeline does \emph{not} model that latency:
+the weather columns are joined to the target by timestamp only, and the model
+reads the weather of the forecast origin hour itself. Only the ONI features
+are lagged (Section~\ref{sec:leakage}). The experiments are therefore a
+hindcast with reanalysis-quality weather at the origin, which an operator
+would not have in real time. We list this as a limitation in
+Section~\ref{sec:discussion}.
+
+\paragraph{Climate index (features), NOAA CPC ONI.} The Oceanic Ni\~no Index
+(ONI) \citep{noaaoni} is an exogenous monthly climate index, merged in as a lagged feature
+rather than a per-site observation. We parse the seasonal
+\texttt{oni.ascii.txt} file, mapping each overlapping three-month season to its
+center month.
+
+\subsection{Leakage discipline}
+\label{sec:leakage}
+
+Two boundaries are enforced throughout and matter for reading the results.
+They do not cover the NASA POWER weather at the origin hour (Section~\ref{sec:data}).
+First, \textbf{ERA5 reanalysis is excluded as a prediction-time feature.} ERA5
+assimilates future observations, so all its fields are tagged analysis-only and
+gated out of the model feature set \citep{hersbach2020era5}. The wind-shear
+exponent $\alpha = \ln(w_{100}/w_{10})/\ln(100/10)$, which needs the ERA5
+10\,m/100\,m wind pair, is therefore \emph{not} used as a live feature; it is
+calibrated empirically from reanalysis and applied as a fixed site-specific
+hub-height extrapolation constant at serving time. Second, \textbf{every ENSO
+feature is lagged 3--6 months.} The NE responds to ENSO with a multi-month lag
+\citep{uvo1998relationships}; because a reported ONI month is itself a
+three-month centered mean, the lag-3 feature's newest input is month $t-2$,
+strictly before the target. A leakage unit test enforces this.
+
+\subsection{Feature families}
+
+Because the ablation is the paper's spine, we name the exact feature families
+whose marginal value each model row isolates:
+
+\begin{itemize}
+  \item \textbf{Weather + calendar} (\texttt{lgbm\_weather}): site-matched NASA
+  POWER fields plus calendar encodings. A static weather-to-power regression
+  with no memory of recent output.
+  \item \textbf{+ Autoregressive lags} (\texttt{lgbm\_ar}): strictly-past target
+  lags at 1, 2, 3, 6, 12, 24, 48, and 168 hours, each leakage-gated.
+  \item \textbf{+ ENSO lags} (\texttt{lgbm\_ar\_enso}): the ONI teleconnection
+  lags (3--6 months) added on top.
+  \item \textbf{+ Wide spatial} (\texttt{lgbm\_ar\_enso\_wide}): the same
+  AR+ENSO features computed over \emph{all five} NE sites rather than the three
+  technology-matched sites, to test whether extra spatial structure helps or
+  merely adds noise.
+\end{itemize}
+
+The solar target aggregates the Juazeiro, Petrolina, and Caetit\'e sites; the
+wind target aggregates Fortaleza, Mossor\'o, and Caetit\'e.
+
+\section{Methods}
+\label{sec:methods}
+
+\paragraph{Learner and targets.} All learned rows share one LightGBM regressor
+\citep{ke2017lightgbm} and differ \emph{only} in features, so any difference
+between rows is attributable to the feature family, not the model class. We
+forecast two aggregate targets, NE solar (\texttt{ne\_sol}) and NE wind
+(\texttt{ne\_eol}), at horizons $h \in \{1, 6, 12, 24, 48, 72\}$ hours.
+
+\paragraph{Baselines.} \emph{Persistence} carries the last observed value
+forward and is the reference against which skill is defined; it is zero by
+construction. \emph{Climatology} predicts the seasonal/diurnal mean and is the
+reference for the probabilistic skill scores in
+Section~\ref{sec:results-enso}.
+
+\paragraph{Backtest.} We use an expanding-window walk-forward backtest: the
+training window grows forward in time and the model is scored on the next
+out-of-sample block, never on data preceding its training cut. The point
+ablation (Table~\ref{tab:ablation}) trains on 2019--2023 and tests on 2024. The
+regime and probabilistic analyses train on 2019 and test on 2020--2024 so that
+all three ENSO regimes are populated (the window spans the 2020--2022 La Ni\~na
+and the 2023--2024 El Ni\~no). Probabilistic models are refit quarterly.
+
+\paragraph{Skill score.} For a point error metric (RMSE), skill relative to a
+reference is $\mathrm{SS} = 1 - \mathrm{RMSE}_{\text{model}} /
+\mathrm{RMSE}_{\text{ref}}$: $1$ is perfect, $0$ ties the reference, negative
+is worse. Skill scores are invariant to the target normalization, which cancels
+in the ratio.
+
+\paragraph{Probabilistic scoring.} Distributional forecasts are scored with the
+Continuous Ranked Probability Score (CRPS), a strictly proper scoring rule that
+reduces to MAE for a point forecast \citep{gneiting2007strictly}. We report
+CRPS, the empirical coverage of the central 10/90 interval (calibrated
+$\approx 0.80$), and that interval's mean width (sharpness). A quantile
+LightGBM (\texttt{quantile\_lgbm}) fits one model per horizon and quantile.
+
+\paragraph{Conformal calibration.} To repair interval miscalibration we apply
+EnbPI conformal prediction \citep{xu2021conformal}, which re-widens the interval
+from residuals on a temporally held-out calibration block. Here the split is
+train $<$ 2023, calibrate on 2023, test 2024 --- a single temporal split, not a
+walk-forward, because a random split would leak future information and void the
+coverage guarantee \citep{vovk2005algorithmic}. The \emph{static} variant
+freezes the interval at the 2023 residual scale; the \emph{online} variant
+updates the residual window as 2024 unfolds, tracking year-over-year drift from
+capacity growth and the ENSO regime shift.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Weather-only ML fails; autoregression recovers skill}
+\label{sec:results-ablation}
+
+Table~\ref{tab:ablation} is the paper's central result. Reading it top to
+bottom traces the folk expectation and where it breaks.
+
+\begin{table}[t]
+  \caption{Feature ablation: walk-forward skill vs.\ persistence per horizon
+  (higher is better; persistence $=0$; negative $=$ worse than persistence).
+  Train 2019--2023, test 2024. All \texttt{lgbm} rows share one learner and
+  differ only in features. ERA5 analysis-only fields are excluded throughout.}
+  \label{tab:ablation}
+  \centering
+  \small
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Model & h1 & h6 & h12 & h24 & h48 & h72 \\
+    \midrule
+    \multicolumn{7}{l}{\emph{NE Solar} (\texttt{ne\_sol}; sites: juazeiro, petrolina, caetit\'e)} \\
+    persistence          & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+    climatology          & $-1.12$ & 0.43 & 0.56 & $-1.33$ & $-1.00$ & $-0.94$ \\
+    lgbm\_weather        & $-1.15$ & 0.43 & 0.55 & $-1.40$ & $-1.06$ & $-0.99$ \\
+    lgbm\_ar             & \textbf{0.44} & \textbf{0.71} & \textbf{0.82} & \textbf{0.09} & \textbf{0.12} & \textbf{0.13} \\
+    lgbm\_ar\_enso       & 0.41 & 0.63 & 0.82 & 0.07 & 0.03 & $-0.00$ \\
+    lgbm\_ar\_enso\_wide & 0.40 & 0.63 & 0.82 & 0.06 & 0.00 & $-0.01$ \\
+    \midrule
+    \multicolumn{7}{l}{\emph{NE Wind} (\texttt{ne\_eol}; sites: fortaleza, mossor\'o, caetit\'e)} \\
+    persistence          & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+    climatology          & $-4.93$ & $-0.34$ & $-0.01$ & $-1.06$ & $-0.55$ & $-0.37$ \\
+    lgbm\_weather        & $-4.64$ & $-0.29$ & 0.03 & $-1.07$ & $-0.62$ & $-0.45$ \\
+    lgbm\_ar             & $-0.13$ & \textbf{0.49} & \textbf{0.57} & \textbf{0.02} & \textbf{0.06} & \textbf{0.11} \\
+    lgbm\_ar\_enso       & $-0.18$ & 0.43 & 0.55 & $-0.04$ & $-0.02$ & $-0.00$ \\
+    lgbm\_ar\_enso\_wide & $-0.19$ & 0.42 & 0.55 & $-0.06$ & $-0.01$ & 0.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Weather-only ML does not beat persistence.} The
+\texttt{lgbm\_weather} row tracks climatology almost exactly and sits below
+persistence at every horizon except the solar h6/h12 diurnal sweet spot ---
+solar h24 skill is $-1.40$, wind h1 is $-4.64$. A static weather-to-power
+regressor has no memory of the plant's current output, which is precisely the
+information persistence uses for free; at short horizons that memory dominates
+any instantaneous weather mapping. This is why the naive first cut, the kind of
+model much of the applied literature reports, scores below the trivial
+baseline. It is not that gradient boosting is weak; it is that the feature set
+is missing the state variable.
+
+\paragraph{Autoregression recovers skill.} Adding strictly-past target lags
+(\texttt{lgbm\_ar}) flips the picture. Solar climbs to $+0.71$ at h6 and
+$+0.82$ at h12, and turns the deeply negative long horizons positive
+($+0.09$/$+0.12$/$+0.13$ at h24/h48/h72). Wind moves from $-4.64$ to $-0.13$ at
+h1 and to $+0.49$/$+0.57$ at h6/h12. The lag features are the single change
+between these two rows, so the entire recovery is attributable to giving the
+model memory of recent generation. This is the concrete answer to why
+weather-only NE forecasting has disappointed: the missing ingredient is
+autoregressive state, not a bigger weather model.
+
+\paragraph{Wider spatial features add no value.} Comparing
+\texttt{lgbm\_ar\_enso} to \texttt{lgbm\_ar\_enso\_wide} --- the same features
+over five sites instead of three --- the two rows are identical to within
+$0.03$ skill at every horizon for both targets (the largest gap is solar h48,
+$0.03$ vs.\ $0.00$; most gaps are $0.01$ or less), and the wide set is better
+by at most $0.01$ (wind h48) and worse elsewhere. The extra spatial structure adds no detectable signal for this
+aggregate target: three technology-matched sites appear to carry whatever
+spatial information the aggregate needs. On a single test year this is
+evidence against, not proof against, the ``add more sites'' idea for the NE
+aggregate, and it argues against spatial-graph elaboration as a near-term
+priority (Section~\ref{sec:discussion}).
+Note also that ENSO lags alone (\texttt{lgbm\_ar\_enso} vs.\ \texttt{lgbm\_ar})
+slightly \emph{reduce} average skill here; their value, if any, is regime- and
+horizon-specific, which motivates the next section.
+
+\subsection{The ENSO signal: raw skill vs.\ normalized skill}
+\label{sec:results-enso}
+
+\paragraph{Raw skill is higher in El Ni\~no for long-horizon solar.}
+Table~\ref{tab:enso-point} splits the \texttt{lgbm\_ar\_enso} walk-forward by
+the ENSO regime of each forecast target's month (La Ni\~na ONI $\le -0.5$,
+neutral, El Ni\~no ONI $\ge +0.5$; h1 dropped because AR lags dominate one-hour
+skill). For solar, long-horizon skill is markedly higher in El Ni\~no than La
+Ni\~na: $+0.18$ vs.\ $-0.01$ at h48, $+0.19$ vs.\ $-0.01$ at h72. Taken alone,
+this is the result one would report as ``the ENSO features help in El Ni\~no.''
+We argue below that this reading is not supported.
+
+\begin{table}[t]
+  \caption{ENSO regime split, point skill vs.\ persistence
+  (\texttt{lgbm\_ar\_enso}), h1 dropped. Regimes assigned by each target
+  month's ONI. Test target-hours per regime: la\_nina $=18{,}984$,
+  neutral $=13{,}893$, el\_nino $=10{,}968$.}
+  \label{tab:enso-point}
+  \centering
+  \small
+  \begin{tabular}{llrrrrr}
+    \toprule
+    Target & Regime & h6 & h12 & h24 & h48 & h72 \\
+    \midrule
+    \multirow{3}{*}{NE Wind}
+      & la\_nina & 0.31 & 0.35 & $-0.06$ & $-0.01$ & $-0.00$ \\
+      & neutral  & 0.46 & 0.55 & 0.01 & 0.03 & 0.05 \\
+      & el\_nino & 0.39 & 0.44 & $-0.08$ & 0.05 & 0.09 \\
+    \midrule
+    \multirow{3}{*}{NE Solar}
+      & la\_nina & 0.76 & 0.87 & $-0.02$ & $-0.01$ & $-0.01$ \\
+      & neutral  & 0.70 & 0.82 & 0.09 & 0.11 & 0.09 \\
+      & el\_nino & 0.75 & 0.84 & 0.10 & \textbf{0.18} & \textbf{0.19} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Probabilistic skill and the difficulty confound.}
+Table~\ref{tab:crps} mixes CRPS scales, and this limits what it can show. The
+\texttt{quantile\_lgbm} value comes from a CRPS estimated from the 0.1, 0.5 and
+0.9 quantiles only, which integrates the pinball loss over the central 80\,\%
+of the probability range (``CRPS central 80\,\%''). The climatology row is the
+full CRPS of its empirical distribution, and the \texttt{lgbm\_ar\_enso} row is
+the MAE, which is the full CRPS of a point forecast. A central-80\,\% value is
+smaller than the full CRPS of the same forecast: by about 20\,\% for a point
+forecast (it scores $0.8\times$MAE) and by about 18\,\% for a Gaussian predictive distribution scored at
+the three levels 0.1/0.5/0.9 used here (7\,\% on a dense grid of levels). The quantile-versus-climatology gap in the table (solar
+h12: $0.024$ vs.\ $0.056$) is therefore partly a scale effect, and so is the
+quantile-versus-point gap ($0.8\times0.026\approx0.021$ is already below
+$0.024$). We draw no distributional conclusion from these gaps. The interval
+width is on a common scale: the quantile model is sharper ($0.036$ vs.\
+$0.066$) but covers only $0.61$ of the targets at a $0.80$ nominal level. The
+like-for-like comparison in the table is climatology versus
+\texttt{lgbm\_ar\_enso}, both on the full-CRPS scale. Raw CRPS also
+\emph{conflates model skill with regime difficulty} --- a noisier regime has
+higher CRPS for every model. Table~\ref{tab:crps-regime} shows exactly this
+trap: solar CRPS is \emph{higher} (worse) in El Ni\~no ($0.0378$ at h48) than
+La Ni\~na ($0.0187$), which would naively read as the model struggling in El
+Ni\~no --- the opposite of Table~\ref{tab:enso-point}. The two raw views
+contradict each other because neither controls for how hard the regime is.
+
+\begin{table}[t]
+  \caption{Probabilistic scores over the 2020--2024 walk-forward (quarterly
+  refit), h1 dropped. Lower CRPS is better. The \texttt{quantile\_lgbm} rows
+  report the ``CRPS central 80\,\%'', which integrates the pinball loss over
+  quantile levels 0.1--0.9 only. The climatology rows report the full CRPS,
+  and the \texttt{lgbm\_ar\_enso} rows report the MAE (the full CRPS of a point
+  forecast). These scales are not directly comparable: for the same forecast the
+  central-80\,\% value is lower (about 20\,\% lower for a point forecast, about 18\,\% for a Gaussian scored at these three levels). Coverage is that of the central 10/90 interval
+  (calibrated $\approx 0.80$); width is that interval's mean (sharpness, lower
+  is better at equal coverage). The point model emits no interval.}
+  \label{tab:crps}
+  \centering
+  \small
+  \begin{tabular}{llrrrrr}
+    \toprule
+    Metric & Model & h6 & h12 & h24 & h48 & h72 \\
+    \midrule
+    \multicolumn{7}{l}{\emph{NE Solar}} \\
+    CRPS (full) & climatology   & 0.056 & 0.056 & 0.056 & 0.056 & 0.056 \\
+    MAE & lgbm\_ar\_enso & 0.043 & 0.026 & 0.026 & 0.031 & 0.033 \\
+    CRPS central 80\,\% & quantile\_lgbm & 0.048 & \textbf{0.024} & 0.025 & 0.028 & 0.029 \\
+    cover & climatology   & 0.374 & 0.374 & 0.373 & 0.371 & 0.369 \\
+    cover & quantile\_lgbm & 0.521 & 0.609 & 0.563 & 0.565 & 0.570 \\
+    width & climatology   & 0.066 & 0.066 & 0.065 & 0.065 & 0.065 \\
+    width & quantile\_lgbm & 0.046 & 0.036 & 0.036 & 0.036 & 0.038 \\
+    \midrule
+    \multicolumn{7}{l}{\emph{NE Wind}} \\
+    CRPS (full) & climatology   & 0.076 & 0.076 & 0.076 & 0.076 & 0.076 \\
+    MAE & lgbm\_ar\_enso & 0.044 & 0.050 & 0.059 & 0.076 & 0.082 \\
+    CRPS central 80\,\% & quantile\_lgbm & \textbf{0.033} & 0.034 & 0.037 & 0.048 & 0.052 \\
+    cover & climatology   & 0.479 & 0.479 & 0.478 & 0.477 & 0.477 \\
+    cover & quantile\_lgbm & 0.506 & 0.514 & 0.526 & 0.514 & 0.500 \\
+    width & climatology   & 0.174 & 0.174 & 0.174 & 0.174 & 0.173 \\
+    width & quantile\_lgbm & 0.087 & 0.098 & 0.117 & 0.155 & 0.165 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \caption{Raw per-regime CRPS central 80\,\% (\texttt{quantile\_lgbm}), lower
+  is better. CRPS is higher in El Ni\~no for solar --- but this appears to
+  reflect regime difficulty, not model failure, as Table~\ref{tab:crps-skill}
+  corrects.}
+  \label{tab:crps-regime}
+  \centering
+  \small
+  \begin{tabular}{llrrrrr}
+    \toprule
+    Target & Regime & h6 & h12 & h24 & h48 & h72 \\
+    \midrule
+    \multirow{3}{*}{NE Solar}
+      & la\_nina & 0.0264 & 0.0156 & 0.0162 & 0.0187 & 0.0194 \\
+      & neutral  & 0.0567 & 0.0287 & 0.0296 & 0.0320 & 0.0328 \\
+      & el\_nino & 0.0726 & 0.0325 & 0.0338 & 0.0378 & 0.0417 \\
+    \midrule
+    \multirow{3}{*}{NE Wind}
+      & la\_nina & 0.0256 & 0.0281 & 0.0316 & 0.0401 & 0.0427 \\
+      & neutral  & 0.0388 & 0.0388 & 0.0420 & 0.0542 & 0.0574 \\
+      & el\_nino & 0.0369 & 0.0382 & 0.0416 & 0.0551 & 0.0616 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{The honest negative: normalized skill shows no ENSO advantage.} To
+separate model skill from regime difficulty we normalize each regime's CRPS by
+its own climatology, scored on the \emph{same} per-regime targets:
+$\mathrm{SS}_{\text{CRPS}} = 1 - \mathrm{CRPS}_{\text{model}} /
+\mathrm{CRPS}_{\text{climatology}}$. If the ENSO features earned their keep in
+anomalous years, this normalized skill would be \emph{higher} in El Ni\~no.
+Table~\ref{tab:crps-skill} does not show that. For solar at h48, CRPS skill is
+$0.495$ in El Ni\~no versus $0.511$ in La Ni\~na and $0.514$ in neutral; the
+gap is $0.016$ and, if anything, slightly lower in the anomalous regime. At h72
+the gap is larger ($0.444$ El Ni\~no vs.\ $0.496$ La Ni\~na), and at h6 it is
+larger still, again in favour of La Ni\~na ($0.023$ in El Ni\~no vs.\ $0.307$
+in La Ni\~na). Wind is similar at h48 ($0.332$ vs.\ $0.341$, a gap of $0.009$).
+These differences are small, come from one test period, and carry no
+significance test or confidence interval. The regime is also populated by a
+single El Ni\~no event (2023--2024). Because the model uses the central-80\,\%
+CRPS and the climatology the full CRPS (see above), the absolute skill values
+in Table~\ref{tab:crps-skill} are inflated; the same scale mismatch applies in
+every regime, so we expect the comparison \emph{across} regimes to be less
+affected, but we have not checked this. Read this way, the raw El Ni\~no
+advantage in Table~\ref{tab:enso-point} is consistent with the El Ni\~no
+regime being easier to predict, for the climatology baseline too, rather than
+with the ENSO features unlocking a hard regime. We did not run an ablation of
+the ENSO features inside the quantile model, so this is an inference from the
+comparison against climatology, not a direct test. We regard stating it
+carefully as the paper's principal contribution, discussed next.
+
+\begin{table}[t]
+  \caption{Regime-normalized CRPS skill vs.\ each regime's own climatology
+  (\texttt{quantile\_lgbm}), higher is better. The model term is the central
+  80\,\% CRPS and the climatology term is the full CRPS, so absolute values are
+  inflated (see text). El Ni\~no is not higher than La Ni\~na at h48 and h72:
+  we see no extra advantage in the anomalous regime once regime difficulty is
+  controlled. Differences are small and untested for significance.}
+  \label{tab:crps-skill}
+  \centering
+  \small
+  \begin{tabular}{llrrrrr}
+    \toprule
+    Target & Regime & h6 & h12 & h24 & h48 & h72 \\
+    \midrule
+    \multirow{3}{*}{NE Solar}
+      & la\_nina & 0.307 & 0.592 & 0.577 & \textbf{0.511} & \textbf{0.496} \\
+      & neutral  & 0.136 & 0.563 & 0.549 & 0.514 & 0.502 \\
+      & el\_nino & 0.023 & 0.564 & 0.546 & \textbf{0.495} & \textbf{0.444} \\
+    \midrule
+    \multirow{3}{*}{NE Wind}
+      & la\_nina & 0.579 & 0.538 & 0.480 & 0.341 & 0.299 \\
+      & neutral  & 0.574 & 0.574 & 0.539 & 0.405 & 0.371 \\
+      & el\_nino & 0.551 & 0.536 & 0.495 & 0.332 & 0.253 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Conformal calibration fixes overconfidence}
+\label{sec:results-conformal}
+
+The quantile intervals are sharp but badly overconfident: the raw 10/90
+interval, nominally $0.80$, empirically covers only $0.20$--$0.45$ for solar and
+$0.24$--$0.29$ for wind on the 2024 test year (Table~\ref{tab:conformal}). This
+is a single test year, so the range describes 2024 only. Freezing the interval at
+the 2023 residual scale (\emph{conformal static}) lifts coverage to
+$0.62$--$0.69$ but still under-covers, because 2024 differs from 2023 in both
+installed capacity and ENSO regime. The \emph{online} variant, which updates
+the residual window as 2024 unfolds, tracks that drift and reaches $0.776$--$0.781$
+for solar and $0.729$--$0.752$ for wind, both below the $0.80$ target. Conformal calibration therefore
+converts a misleadingly narrow interval into a usable one; the remaining gap to
+$0.80$, especially for wind, is a limitation we return to in
+Section~\ref{sec:conclusion}.
+
+\begin{table}[t]
+  \caption{Empirical coverage of the central interval (target $0.80$); train
+  $<$ 2023, calibrate 2023, test 2024 (single temporal split). EnbPI conformal
+  \citep{xu2021conformal} re-widens from held-out residuals; online updates the
+  residual window through 2024.}
+  \label{tab:conformal}
+  \centering
+  \small
+  \begin{tabular}{llrrrrr}
+    \toprule
+    Target & Interval & h6 & h12 & h24 & h48 & h72 \\
+    \midrule
+    \multirow{3}{*}{NE Solar}
+      & raw 10/90        & 0.203 & 0.448 & 0.385 & 0.412 & 0.359 \\
+      & conformal static & 0.671 & 0.679 & 0.670 & 0.672 & 0.692 \\
+      & conformal online & \textbf{0.776} & \textbf{0.781} & \textbf{0.779} & \textbf{0.776} & \textbf{0.781} \\
+    \midrule
+    \multirow{3}{*}{NE Wind}
+      & raw 10/90        & 0.267 & 0.275 & 0.276 & 0.285 & 0.244 \\
+      & conformal static & 0.615 & 0.646 & 0.666 & 0.658 & 0.645 \\
+      & conformal online & \textbf{0.729} & \textbf{0.734} & \textbf{0.744} & \textbf{0.752} & \textbf{0.747} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{The mechanism, as far as the data support it.} The tempting story
+from Table~\ref{tab:enso-point} --- ``our ENSO features give the model an edge
+in El Ni\~no'' --- is not supported once regime difficulty is normalized. A
+reading consistent with the tables is: (i) raw skill against persistence
+\emph{is} higher in El Ni\~no for long-horizon solar; (ii) the climatology also
+scores better there, which points to El Ni\~no NE conditions being less
+variable, although we did not test this directly; (iii) once each regime is
+scored against its own climatology (Table~\ref{tab:crps-skill}), the
+quantile model shows no extra advantage in El Ni\~no for solar: its skill is
+lower than in La Ni\~na by $0.016$ at h48, $0.052$ at h72 and, at h6, by $0.284$
+($0.023$ vs.\ $0.307$). The h48 gaps are small (wind: $0.009$), and all of them
+come from one El Ni\~no event and have no significance test. The contribution of
+this paper is not a model that beats a benchmark but a careful account of
+\emph{why} an apparent ENSO benefit appears and dissolves: the evidence points
+to regime predictability, not a feature the model has learned to exploit. This
+distinction matters operationally --- a dispatcher who widens reserve margins in
+La Ni\~na expecting the model to be weaker there is reacting to intrinsic
+regime noise, which is real, rather than to a feature deficiency, which the
+data do not show.
+
+\paragraph{Why weather-only ML disappoints in the NE.} The gap between
+\texttt{lgbm\_weather} and \texttt{lgbm\_ar} localizes the failure mode of much
+applied renewable-forecasting work: without autoregressive state a
+weather-to-power model cannot recover the current-output information that
+persistence encodes trivially, and at the aggregate NE scale that information
+dominates the short and medium horizons. The practical implication is that the
+first investment for a new NE forecasting system is a disciplined,
+leakage-gated lag feature store, not a larger weather model or a deeper network.
+
+\paragraph{Spatial structure is already saturated.} The null result from the
+five-site widening (Table~\ref{tab:ablation}) says the aggregate NE target does
+not benefit from more spatial inputs beyond the technology-matched sites. Before
+building spatial-graph or attention models over the site network, one should
+expect them to fight for the same $\le 0.03$ of skill --- their promise, if any,
+is at the individual-plant level, not the subsystem aggregate studied here.
+
+\paragraph{Threats to validity.} The test period is a single year (2024) that
+opens in El Ni\~no and relaxes toward neutral, so the El Ni\~no regime in the
+walk-forward is populated but not replicated across multiple events; the
+normalized-skill conclusion should be re-checked as further El Ni\~no years
+accrue. The installed-capacity growth over 2019--2024 is a non-stationarity that
+the online conformal scheme addresses only for interval width, not for the point
+model. Finally, results are for subsystem aggregates; per-plant behavior may
+differ and is out of scope here.
+
+Further limits. (1) \emph{Single test year:} the point ablation and the
+conformal study score 2024 only, and the regime analysis relies on one El
+Ni\~no event. (2) \emph{Reanalysis instead of forecasts:} the weather features
+are NASA POWER values at the forecast origin hour, with no availability lag
+(Section~\ref{sec:data}), so they carry information an operator would not have
+in real time; skill with true forecast inputs can differ. (3) \emph{CRPS
+comparison:} the central-80\,\% CRPS of the quantile model is not on the same
+scale as the full CRPS of the climatology or the MAE of the point model
+(Table~\ref{tab:crps}), so Tables~\ref{tab:crps} and~\ref{tab:crps-skill}
+cannot be read as like-for-like. (4) \emph{Hyperparameters:} the LightGBM
+settings were fixed in the code without a separate validation holdout, so they
+are not tuned independently of the test period. (5) \emph{Scope:} these are
+results for 2019--2024 with NASA POWER; the operational service uses NWP and is
+evaluated in \texttt{docs/results/operational\_d1.md}.
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+On five years of open ONS and NASA POWER data for the Brazilian Northeast, a
+controlled feature ablation shows that weather-only machine learning does not
+beat persistence, that strictly-past autoregressive lags are what recover skill
+(solar $+0.71$/$+0.82$ at h6/h12, wind $+0.49$/$+0.57$), and that wider spatial
+features add nothing detectable. Splitting by ENSO regime, raw skill is higher in
+El Ni\~no for long-horizon solar --- but after normalizing each regime by its
+own climatology, we see no extra advantage in the anomalous regime: the El
+Ni\~no NE looks easier to predict, for climatology too, on one event and
+without a significance test. This mechanism clarification, a negative result,
+is our central contribution. EnbPI conformal calibration repairs badly
+overconfident intervals on the 2024 test year (coverage $0.20$--$0.45$ to
+$0.78$ for solar, $0.24$--$0.29$ to $0.73$--$0.75$ for wind), with a documented
+residual gap. The results are for a 2019--2024 study with NASA POWER weather;
+the operational service uses NWP.
+
+Four directions follow directly. \textbf{(1) Mondrian conformal} prediction,
+conditioning the calibration on ENSO regime and horizon, should close the
+residual wind under-coverage that the single global residual window leaves.
+\textbf{(2) ERA5 integration} as a properly-lagged, availability-gated feed ---
+distinct from the analysis-only fields excluded here --- may add value at the
+longer horizons. NWP forecast inputs, as used in the operational service, are
+the natural replacement for the reanalysis-quality weather used here. \textbf{(3) A graph neural
+network} over the site network is worth testing only at the per-plant level,
+given the aggregate spatial null. \textbf{(4) A physics-informed (PINN) model}
+constraining the clear-sky and hub-height relations could improve the
+long-horizon solar tail where the purely statistical model decays toward zero
+skill. We release the full leakage-gated pipeline to support replication and
+these extensions.
+
+\section*{Acknowledgments}
+
+This work used only public data sources: ONS Dados Abertos, NASA POWER, NOAA
+CPC ONI, ANEEL SIGA, and (for calibration constants only) Copernicus ERA5. We thank the
+maintainers of these open datasets.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

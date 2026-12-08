@@ -1,0 +1,114 @@
+{
+ "vintage": "2026-11-08",
+ "next_measure": "2027-01-20",
+ "plants": {
+  "cacimbas": {
+   "name": "Cacimbas",
+   "days": 17,
+   "period": [
+    "2026-10-20",
+    "2026-11-05"
+   ],
+   "cut_first_mwh": 1922.223,
+   "cut_consolidated_mwh": 2077.885,
+   "cut_revision": {
+    "point": 0.08097991726768505,
+    "ci95": [
+     0.01560316213061388,
+     0.17086678172814884
+    ],
+    "first_below": {
+     "point": 0.07491343361158098,
+     "ci95": [
+      0.015363443563346684,
+      0.14593186987633672
+     ]
+    }
+   },
+   "gen_revision": {
+    "point": 0.00014894748007843184,
+    "ci95": [
+     -0.0001461390186546646,
+     0.00039107143602353216
+    ],
+    "first_below": {
+     "point": 0.00014892529803045562,
+     "ci95": [
+      -0.00014616037839104145,
+      0.00039091855889839526
+     ]
+    }
+   },
+   "days_cut_changed": 12,
+   "youngest_age_with_cut_change": 6,
+   "flag_changed": false
+  },
+  "malhadinha": {
+   "name": "Malhadinha",
+   "days": 17,
+   "period": [
+    "2026-10-20",
+    "2026-11-05"
+   ],
+   "cut_first_mwh": 431.314,
+   "cut_consolidated_mwh": 587.58,
+   "cut_revision": {
+    "point": 0.3622994357945306,
+    "ci95": [
+     0.0557304752191951,
+     1.0901096541826725
+    ],
+    "first_below": {
+     "point": 0.26594699100291974,
+     "ci95": [
+      0.052788544509074824,
+      0.5215561712369288
+     ]
+    }
+   },
+   "gen_revision": {
+    "point": 0.07731159709942426,
+    "ci95": [
+     0.027577810938579566,
+     0.14979411270089812
+    ],
+    "first_below": {
+     "point": 0.07176345015460661,
+     "ci95": [
+      0.026837686297617982,
+      0.13027905677090823
+     ]
+    }
+   },
+   "days_cut_changed": 11,
+   "youngest_age_with_cut_change": 6,
+   "flag_changed": false
+  }
+ },
+ "method": "per-unit ONS detail, first copy (D+1 ~13:20 BRT) vs the 2026-11-08 files; cut = sum(max(ref_final - verified, 0)) over the plant's units; MWh = MW x 0.5; bootstrap over days, n=2000, seed=0",
+ "port_of": "acude-produto scripts/vintage_publication.py (vintage_revision, ratio_ci); its docs/medidas/revisao_1a_publicacao.json has the same numbers",
+ "vintage_copied_from": "acude-produto data/raw/ons_detail_vintage/2026-11-08/",
+ "script": "scripts/ons_revision.py",
+ "inputs_sha256": {
+  "data/ons_detail/eolica/2026-10-20.parquet": "934883620ed57f9717842ee838bce60ac977df95f0788336edd29d4966d83af8",
+  "data/ons_detail/eolica/2026-10-21.parquet": "49c79c49c17bc0fc18c2c439eeac15200663744a605d8fab055312044582f3cc",
+  "data/ons_detail/eolica/2026-10-22.parquet": "4f9e9525c27ff4620be8830ca451d3ef2af7375894c4aa2e2602ffbc433c617d",
+  "data/ons_detail/eolica/2026-10-23.parquet": "5d4530df279050d61caaa9f6a8264783919d925d506721b1a7811e4cea0a3747",
+  "data/ons_detail/eolica/2026-10-24.parquet": "dc01761242e4994edf45ff0137c31cf1e5215c7542eb9f8780a9eae724ec063e",
+  "data/ons_detail/eolica/2026-10-25.parquet": "fa47795099a8e57e227674bbe1c7ef30f2eea6a7f194a13f51a12b93be2204ce",
+  "data/ons_detail/eolica/2026-10-26.parquet": "febf98bc3653750dc42d8d1ce108cd403772f5769cc07a46fd5406c35bce4e91",
+  "data/ons_detail/eolica/2026-10-27.parquet": "a7263368f6a7f34e73243696f035b7039d8aecd91030cce7cf86f60d6874adea",
+  "data/ons_detail/eolica/2026-10-28.parquet": "a8675100c155f6fe06629a5de324087608f1b1373186fbd4693dfded69f28faa",
+  "data/ons_detail/eolica/2026-10-29.parquet": "196b1473c30cd725369b2d6f1fdd999dedb6cfec9500ef1a5eeaf2ec43a907dc",
+  "data/ons_detail/eolica/2026-10-30.parquet": "01c7c6f7adc4a40ef023e4490f82ff7551a0b8e7c25a279138af084df5d816ed",
+  "data/ons_detail/eolica/2026-10-31.parquet": "c89f5b93e78629c011f4ce7b01cd5dd702f31cba60a3063641ec5b6a5acb53d9",
+  "data/ons_detail/eolica/2026-11-01.parquet": "f2e0489f3e22b8e565b3b8627d00d09f22694262febbe33c949d5c7efac23b45",
+  "data/ons_detail/eolica/2026-11-02.parquet": "20a71d3b76031af0b078bd9fa71b4fd7ee3f61a201afc4b393330786734d9062",
+  "data/ons_detail/eolica/2026-11-03.parquet": "84c08e4b65409e6143fe2f13ced8af58cc37848d0fc947427a01471546e6c2bb",
+  "data/ons_detail/eolica/2026-11-04.parquet": "dbc05d022cf802f39d4627d5420a42e4336ec4c627b877c97838b648f16da4c1",
+  "data/ons_detail/eolica/2026-11-05.parquet": "6ecaafc335eb75813da325b0d039a0c084246a953e2f8c25d0d08cd4a95f109f",
+  "data/ons_detail/vintage_2026-11-08/MANIFEST.json": "277baf38521cd48e484cdea1deab096306172fe589da88114beda77b130c2ad6",
+  "data/ons_detail/vintage_2026-11-08/RESTRICAO_COFF_EOLICA_DETAIL_2026_10.parquet": "f04c4d43f584d0a44b7e10dc387fa3a68ade3a6ef8ceebef16eb51d6e26510aa",
+  "data/ons_detail/vintage_2026-11-08/RESTRICAO_COFF_EOLICA_DETAIL_2026_11.parquet": "8beb869455a2cf79f1691959f2717f856decb725175ab5373d2e51d641845607"
+ }
+}

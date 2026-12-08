@@ -1,0 +1,17 @@
+{
+ "data_day": "2026-10-31",
+ "issue_day": "2026-11-01",
+ "fetched_utc": "2026-11-01T16:21:56+00:00",
+ "files": {
+  "2026-10": {
+   "source": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_10.csv",
+   "status": 200,
+   "last_modified": "Sun, 01 Nov 2026 15:06:31 GMT",
+   "etag": "\"cbac2b84800a13130f120094ddccc8cc-9\"",
+   "content_length": 43926431,
+   "tail_last_instant": "2026-10-31 23:30:00",
+   "tail_etag": "\"cbac2b84800a13130f120094ddccc8cc-9\"",
+   "has_d1_2330": true
+  }
+ }
+}

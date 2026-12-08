@@ -1,0 +1,62 @@
+% GERADO por src/build.py a partir de src/products.tex.in (en). Edite o modelo e as strings, não este arquivo.
+\begin{tikzpicture}[hz]
+  % cartão: x, y (canto superior esquerdo), título, corpo, rótulo inferior
+  \def\card#1#2#3#4#5{%
+    \node[hzbox, draw=brandB!50, minimum width=5.4cm, minimum height=5.4cm, anchor=north west] at (#1,#2) {};
+    \draw[brandB!25] (#1+0.25,#2-2.62) -- (#1+5.15,#2-2.62);
+    \node[anchor=north west, text width=4.9cm, align=left, inner sep=0pt] at (#1+0.25,#2-2.78) {\textbf{#3}\\[2pt]{\scriptsize #4}};
+    \node[hzchip, anchor=south west] at (#1+0.25,#2-5.2) {#5};}
+  % ---- 1 D+1 com faixa -------------------------------------------------------------
+  \card{0}{0}{Tomorrow, hour by hour}{Median forecast for the Northeast and each plant, with the band where it should fall 8 hours out of 10.}{every day, about 13:00}
+  \begin{scope}[shift={(0.5,-2.1)}]
+    \fill[wind!20] plot[smooth] coordinates {(0,0.6) (0.7,0.8) (1.4,1.05) (2.1,1.25) (2.8,1.15) (3.5,0.9) (4.4,0.7)}
+      -- plot[smooth] coordinates {(4.4,0.2) (3.5,0.4) (2.8,0.6) (2.1,0.75) (1.4,0.5) (0.7,0.25) (0,0.1)} -- cycle;
+    \draw[wind, line width=1.3pt] plot[smooth] coordinates {(0,0.35) (0.7,0.52) (1.4,0.78) (2.1,1.0) (2.8,0.88) (3.5,0.65) (4.4,0.45)};
+    \draw[graphite!60] (0,0) -- (4.4,0);
+    \node[hzsmall, anchor=north west, inner sep=1pt] at (0,0) {0h}; \node[hzsmall, anchor=north east, inner sep=1pt] at (4.4,0) {23h};
+    \node[hzsmall, text=wind, anchor=south west, inner sep=1pt] at (0.0,1.0) {80 \% band};
+  \end{scope}
+  % ---- 2 seis dias e melhor dia ----------------------------------------------------
+  \card{5.75}{0}{6 days and the best maintenance day}{Energy per day for each plant, and the day with the lowest forecast output between 7:00 and 17:00.}{per plant}
+  \begin{scope}[shift={(6.25,-2.1)}]
+    \foreach \i/\h/\c in {0/0.95/wind, 1/0.75/wind, 2/1.0/wind, 3/0.4/ok, 4/0.8/wind, 5/0.9/wind}{
+      \fill[\c!70] (0.25+\i*0.7,0) rectangle (0.7+\i*0.7,\h);
+      \node[hzsmall, anchor=north, inner sep=1pt] at (0.475+\i*0.7,0) {D+\the\numexpr\i+1\relax};}
+    \draw[graphite!60] (0,0) -- (4.4,0);
+    \fill[ok] (2.575,0.55) -- (2.425,0.75) -- (2.725,0.75) -- cycle;
+    \node[hzsmall, text=ok, anchor=south, inner sep=1pt] at (2.575,1.05) {best day};
+    \draw[ok, line width=0.6pt] (2.575,0.77) -- (2.575,1.05);
+  \end{scope}
+  % ---- 3 risco de corte ------------------------------------------------------------
+  \card{11.5}{0}{Curtailment risk}{A plain-words warning of how likely the ONS is to cut output tomorrow.}{for D+1}
+  \begin{scope}[shift={(12.0,-1.5)}]
+    \fill[ok, rounded corners=3pt] (0,0) rectangle (1.4,0.4);
+    \fill[alert!45] (1.5,0) rectangle (2.9,0.4);
+    \fill[alert, rounded corners=3pt] (3.0,0) rectangle (4.4,0.4);
+    \foreach \x/\t in {0.7/low, 2.2/medium, 3.7/high}{\node[hzsmall, anchor=north, inner sep=2pt] at (\x,0) {\t};}
+    \fill[graphite] (2.2,0.5) -- (2.05,0.75) -- (2.35,0.75) -- cycle;
+    \node[hzsmall, anchor=south, inner sep=1pt] at (2.2,0.75) {tomorrow};
+  \end{scope}
+  % ---- 4 alerta de desempenho ------------------------------------------------------
+  \card{0}{-5.75}{Performance alert}{Fires when a plant spends 6 hours or more below the expected band, even after adding the ONS cut.}{daily, about yesterday}
+  \begin{scope}[shift={(0.5,-7.85)}]
+    \fill[wind!20] (0,0.5) rectangle (4.4,1.2);
+    \fill[alert!35] (1.75,0.5) -- (2.0,0.3) -- (2.6,0.15) -- (3.2,0.3) -- (3.35,0.5) -- cycle;
+    \draw[wind, line width=1.3pt] plot[smooth] coordinates {(0,0.85) (0.7,0.9) (1.4,0.78) (2.0,0.3) (2.6,0.15) (3.2,0.3) (3.8,0.85) (4.4,0.9)};
+    \node[hzsmall, text=alert, anchor=north, inner sep=1pt] at (2.55,0.1) {$\ge$ 6 h};
+  \end{scope}
+  \pic[scale=1.3] at (4.85,-6.45) {ico bell=alert};
+  % ---- 5 relatório mensal ----------------------------------------------------------
+  \card{5.75}{-5.75}{Monthly report}{Energy, forecast vs actual, curtailment and reference R\$ for each plant, by e-mail.}{3rd of each month}
+  \pic[scale=2.6] at (7.4,-7.1) {ico doc=brandB};
+  \begin{scope}[shift={(8.9,-7.85)}]
+    \foreach \i/\h in {0/0.5,1/0.8,2/0.65,3/1.05}{\fill[brandA] (\i*0.45,0) rectangle (\i*0.45+0.32,\h);}
+    \draw[graphite!60] (-0.05,0) -- (1.85,0);
+    \node[hzsmall, anchor=south west, inner sep=1pt, text=brandC, font=\sffamily\bfseries\footnotesize] at (0.0,1.15) {R\$};
+  \end{scope}
+  % ---- 6 como chega ----------------------------------------------------------------
+  \card{11.5}{-5.75}{How it arrives}{A web page, an e-mail and Slack summary, an Excel download and open JSON/CSV files.}{no extra work}
+  \foreach \i/\ic/\t in {0/page/web page, 1/mail/e-mail, 2/chat/Slack, 3/table/Excel, 4/json/JSON}{
+    \pic[scale=1.35] at (12.3+\i*0.98,-6.95) {ico \ic=brandB};
+    \node[hzsmall, anchor=north, inner sep=1pt] at (12.3+\i*0.98,-7.45) {\t};}
+\end{tikzpicture}

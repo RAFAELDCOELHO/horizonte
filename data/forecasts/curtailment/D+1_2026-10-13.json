@@ -1,0 +1,44 @@
+{
+ "issue_date": "2026-10-13",
+ "target_date": "2026-10-14",
+ "lag_days": 1,
+ "relevant_cut_threshold": 0.05,
+ "level_cuts": [
+  0.35,
+  0.65
+ ],
+ "plants": [
+  {
+   "plant_id": "cacimbas",
+   "probability": 0.688,
+   "level": "alto",
+   "source": "modelo",
+   "mwh_expected": 167.1,
+   "mwh_if_cut_range": [
+    70.7,
+    472.3
+   ],
+   "factors": [
+    "vento forte previsto"
+   ],
+   "climatology_probability": 0.526,
+   "issued_at": "2026-10-14T00:28:45.418559+00:00"
+  },
+  {
+   "plant_id": "malhadinha",
+   "probability": 0.759,
+   "level": "alto",
+   "source": "modelo",
+   "mwh_expected": 58.9,
+   "mwh_if_cut_range": [
+    23.3,
+    134.5
+   ],
+   "factors": [
+    "vento forte previsto"
+   ],
+   "climatology_probability": 0.517,
+   "issued_at": "2026-10-14T00:28:47.663643+00:00"
+  }
+ ]
+}

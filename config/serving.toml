@@ -1,0 +1,24 @@
+# Receita servida por série do NE (scripts/serving.py, lida por scripts/forecast_daily.py).
+#
+# Decisão do usuário em 2026-11-03 ("Sim, a melhor de cada série"): a prova é RETROATIVA
+# (emissões de 2025-01-01 a 2026-10-12, período já visto, sem poder de veredito pelo
+# protocolo). Regra e leitura semanal: docs/results/hypothesis_ledger.md, "Desvio da
+# política: promoção por prova retroativa (2026-11-03, decisão do usuário)".
+#
+#   variant  a variante de config/shadow.toml servida no lugar da produção (P), com o
+#            artefato, a semente e o histórico de calibração da própria sombra
+#   since    primeiro dia de emissão em que ela pode ser servida; o que foi servido de
+#            fato fica na coluna `recipe` do log travado
+#
+# Sem bloco = produção. REVERTER UMA SÉRIE = apagar o bloco dela (a emissão seguinte serve
+# P, que nunca deixou de ser emitida: data/forecasts/shadow/prod_legacy/). Dia sem o insumo
+# da receita (rodada, NWP, artefato velho): servida por P, com aviso.
+# Usinas (Cacimbas, Malhadinha): sempre a produção; não passam por aqui.
+# NE solar: NÃO servida (decisão do orquestrador em 2026-11-03, pela regra do usuário de
+# avisar quando acrescentar piora): ganho retroativo de +1,3 %, efeito de conjunto (H94), e
+# o prospectivo com n = 6 apontava para o outro lado. O código aceita um bloco [sol] de
+# volta (a variante tem de ser sombra ativa da solar em config/shadow.toml).
+
+[eol]
+variant = "ne_points"  # H50, docs/results/ne_nwp_points.md
+since = "2026-11-04"

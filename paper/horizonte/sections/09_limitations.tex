@@ -1,0 +1,82 @@
+\section{Limitations}\label{sec:limitations}
+
+\begin{description}[leftmargin=1.2em, labelindent=0pt, font=\sffamily\bfseries\color{brandC}]
+  \item[A seen window and a tiny holdout.] All results in \cref{sec:results,sec:curtailment} come from a
+  window the recipe was tuned on, through a walk-forward backtest rather than locked issues. On 2026-10-21
+  the prospective holdout had at most three scored days per cell; on the shadow scoreboard of the pinned
+  tree the cells have \hzShadowCellsMin{} to \hzShadowCellsMax{} days, past the seven needed for a
+  reading and short of the \hzMinDays{} needed for a verdict.
+  \item[Consolidated versus live data.] The backtest and the ONS caches use the current, consolidated
+  version of the files; live values can be preliminary, and ONS rewrites about 5\,\% of recent plan files.
+  The live archive started on 2026-10-18, so this leakage has not been measured for \Hy{68}; for \Hy{81} it
+  was measured on \hzParityDate{} and is nil (\hzParityDays{} days, largest difference \hzParityMaxAbs{}), which the
+  combined candidate \Hy{82} inherits; its
+  gate reused a window on which both of its sources had already passed.
+  \item[Weak references flatter.] The RMSE skill against persistence is the service's headline, but the
+  best-tuned linear quantile regression ties our model in the aggregates. The four series are not
+  independent (same dates, same weather), yet the $m=4$ Holm family treats them as separate tests.
+  \item[The operator knows more.] \vprog{} arrives 3--7\,h after our issue and embeds the planned cut;
+  in the aggregates it beats us. How \vprev{} is produced is not documented. Our NE mapping of ONS plant
+  codes is inferred, not official; an independent energy check differs from the official NE totals by
+  $-12.5\,\%$ to $+7.5\,\%$ per month, although the result does not depend on the weak points.
+  \item[An information limit in the curtailed hours.] The gap to \vprog{} is not uniform. In NE wind the
+  production median is behind the schedule both with curtailment (\hzCiFortyEight{} in NMAE) and
+  without it (\hzCiFortyNine{}). The best development variants of 2026-10-24 close the uncurtailed
+  part, tying or beating \vprog{} there (\Hy{93} \hzCiFiftyNine{}, \Hy{103} \hzCiSixtyOne{}, \Hy{108} \hzCiSixty{}), but they stay well behind it in the curtailed
+  hours (NMAE 4.57\,\% for \Hy{103} and 4.61\,\% for \Hy{101}, against 3.24\,\%). Adding the operator's
+  plan of day D to the realised regime (\Hy{111}, the best development candidate so far) ties \vprog{}
+  without curtailment (\hzCiFiftyFour{}) and is still about one point behind with it
+  (4.22\,\% against 3.24\,\%, \hzCiNine{}). At the same information
+  time the night re-issue beats \vprog{}, and its whole advantage lies in the curtailed hours
+(\cref{tab:samehour}). Our
+  reading is that what is missing at 13:00 in those hours is the operator's curtailment decision, published
+  later, not weather skill; no feature available at 13:00 that we tried (the plan of day D, the realised
+  regime, the scheduled load) has closed it on the development window, and the reading itself is a
+  development-window description.
+  \item[Live coverage below target, and what is scored.] After \hzLiveIssues{} locked issues the served
+  80\,\% band covers \hzLiveCovSol{} (NE solar) and \hzLiveCovEol{} (NE wind), and \hzLiveCovCacimbas{}
+  (Cacimbas) and \hzLiveCovMalhadinha{} (Malhadinha) over \hzLivePlantDays{} days; after the first 9--10 days it
+  had covered 0.632, 0.759, 0.725 and 0.838. The diagnosis
+  \Hy{112} found no defect and no relevant train/serve skew and attributes the solar episode to
+  day-to-day swings of ONS curtailment, which the band does not model (in the backtest, days with 40\,\%
+  or more of the solar potential cut are already covered only 0.738 of the time); it is post hoc, on
+  44--62 effective observations, and decides nothing. Until 2026-10-25 the evaluation report scored the
+  prospective holdout on a band replayed with today's seed and today's ONS data rather than on the served
+  file; it now scores the served interval (\cref{sec:prospective}). The shadow scoreboard
+  (\code{scripts/shadow.py}) also scores the served interval of each locked log since 2026-10-25, by the
+  author's decision; a replayed band only feeds the reproduction check. \Hy{108} and \Hy{111} were
+  waiting for the vintage and punctuality of the ONS monthly curtailment file; a daily
+  write-once record of both (the file's \code{Last-Modified}, whether D$-$1 is complete, and the NE rows of
+  D$-$1 as first published, with provenance) is in place from 2026-10-25 and holds \hzPunctualityDays{}
+  days on the pinned tree. The first revised days moved the NE wind cut by +\hzVintageLo{} to +\hzVintageHi{}\,pp
+  after the first publication, a vintage leak in the consolidated file the two gates read, so neither is
+  declared.
+  \item[No plant measurements.] There is no SCADA or on-site meteorology; the measured wind that ONS
+  publishes per plant did not pass its gate (\Hy{75}).
+  \item[Known calibration defects.] The NE wind median is biased high (the realised power falls below
+  it in \hzMedianPct\,\% of hours) and the bias grows; the six-day energy band covers
+  \hzWeekBandLo--\hzWeekBandHi\,\% instead of 80\,\%; the formal PIT uniformity test is descriptive.
+  \item[Inputs that cannot be made point-in-time.] The ONI vintage, a 2024 snapshot of ANEEL capacity used
+  to normalise the older CRPS, the exclusion of distributed generation, and a climatology fitted once.
+  \item[The ledger itself.] Counts were read from documents and logs, not by re-running every script;
+  the numbers of \Hy{45}--\Hy{47} live in reports outside git; \Hy{17} has only a partial pre-registration;
+  and the \hzVerdictComparisons{} comparisons were not all made on exactly the same window. Two documents disagree on
+  details that we resolved by reading the primary source (\cref{app:repro}).
+  \item[Operations and licence.] GitHub's scheduler can be hours late (on 14--17 October 2026 only 2 of 6
+  daily slots fired, between 15:27 and 20:11), hence the Cloudflare Worker and local backup triggers;
+  since the free Actions minutes ran out on 2026-10-19, production runs on self-hosted runners that need
+  the host machine to be on. The free Open-Meteo API is non-commercial only, and its quota is shared by
+  everything that runs from the same address: on 2026-10-22 it ran out (HTTP 429) and the NE D+1 was not
+  issued on time. The skew guard now lets a product be issued, with an alert, when it fails only on the
+  network or the quota (\cref{sec:protocol}), so a real input divergence is still blocked but a quota
+  failure no longer is. The monthly refit took 2\,h\,04\,min on GitHub-hosted runners on
+  2026-10-19 (run 39252186391); after the speed-ups, the first successful November refit took 42\,min on the
+  self-hosted runners on 2026-11-06 (run 42273955243; the scheduled runs of 2026-11-02 to 11-04 failed). The
+  hardware differs, so the gain of the code changes alone is not measured. On 2026-10-24
+  three operational defects were fixed without touching the production model: studies on the host now
+  read the NWP caches only (\code{NEML\_NWP\_OFFLINE=1}), after one study had fetched from the shared
+  quota; the daily copies of the ONS scheduled load had been ignored by \code{.gitignore} and lost on every
+  run; and the capacity in the \Hy{63} diagnostic summed a cumulative file twice (its conclusion stands).
+  A recorder of the punctuality of the ONS monthly curtailment file now runs daily, as input to the
+  declaration of \Hy{108}. This is a research forecast, provided as is.
+\end{description}

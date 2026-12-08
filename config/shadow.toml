@@ -1,0 +1,224 @@
+# Registry of shadow variants (scripts/shadow.py).
+#
+# A variant is issued in the same run as the production forecast, from the same input
+# snapshot, and locked write-once in data/forecasts/shadow/<name>/D+1_<D>.parquet. It is
+# NEVER served: the site, the digest and the public scoreboard do not read it. It is
+# judged only by scripts/shadow.py scoreboard, under config/eval_protocol.toml (prospective
+# holdout, n >= 90 days, DM-HLN with Holm). A variant is added with a start date at or
+# after the day it is merged; changing a recipe means a new name, not an edit.
+#
+#   status  "active" = issued from `start` on; "retired" = no longer issued (its logs stay).
+#   techs   optional, the series the variant is issued (and scored) for; default
+#           ["sol", "eol"]. scope "ne": the NE aggregates of that tech; scope "plants":
+#           the plants of config/plants.toml of that tech. The Holm family of the
+#           scoreboard is variants x series.
+#   primary optional, the metric whose DM-HLN p-value the variant puts in that family:
+#           "crps" (default, the protocol's) or "interval_score" (pre-registered per
+#           variant, e.g. docs/results/plants_cqr_shadow.md).
+#   versus  optional, the name of another "ne" variant: the scoreboard then adds a second
+#           cell, this variant against that variant's log instead of production
+#           (declared in the Holm family, e.g. docs/results/ne_bias_hl.md, H60).
+#   family  optional, default true. false = DESCRIPTIVE: the variant is emitted, scored and
+#           shown by the scoreboard ("descritiva, fora do Holm") but its cells are not in
+#           the Holm family of promotion and carry no promotion p-value (policy item 6 of
+#           docs/results/hypothesis_ledger.md, e.g. docs/results/ne_scale_hl.md, H67).
+#   scope   "ne" = emitted by scripts/forecast_daily.py; "plants" = emitted by
+#           scripts/forecast_plants.py. Both write shadow/<name>/D+1_<D>.parquet.
+
+[[variant]]
+name = "ne_bias"
+scope = "ne"  # the NE aggregates (ne_sol, ne_eol)
+description = "NE com correção de viés recente (14 dias, beta 0,5, por hora: a receita das usinas) antes do conformal; o conformal recalibra com os resíduos corrigidos"
+start = "2026-10-17"
+status = "active"
+
+[[variant]]
+name = "ne_level"
+scope = "ne"
+description = "NE com o conformal de escala por nível de geração (variante (a) de docs/results/conformal_level.md: resíduo dividido por raiz de l(1-l) mais 0,15, l = q50 / pico móvel de 365 dias; sem grupo de rampa, sem correção de viés)"
+start = "2026-10-17"
+status = "active"
+
+[[variant]]
+name = "ne_aifs"
+scope = "ne"
+techs = ["eol"]  # the pre-registered priority is the NE wind; the solar showed no AIFS effect
+description = "NE eólica com o ECMWF AIFS como 4º NWP (GFS + IFS + ICON + AIFS, 5 colunas do ecmwf_aifs025_single por sítio, como docs/results/aifs_d1.md): artefato próprio eol_aifs treinado com a receita de produção desde 2025-02-19, mesmo calibrador de produção sobre a semente walk-forward do experimento mais os logs próprios; sem AIFS na hora da emissão, não é emitida"
+start = "2026-10-17"
+status = "active"
+
+[[variant]]
+name = "plants_cqr"
+scope = "plants"  # the plants of config/plants.toml (the production wind plants: Cacimbas, Malhadinha)
+techs = ["eol"]
+primary = "interval_score"  # pre-registered: docs/results/plants_cqr_shadow.md (H49)
+description = "Usinas eólicas com o CQR por hora (variante (b) de docs/results/plant_conformal_width.md, MondrianCQR janela 60, miscoverage 0,2, sem ACI e sem ajuste) no lugar do calibrador de produção: mesmo modelo cru, viés, mistura e desconto de paradas; histórico de calibração = semente + logs de produção recalibrados, e o log da sombra nos dias em que existe. Pré-registro: docs/results/plants_cqr_shadow.md (H49)"
+start = "2026-10-18"
+status = "active"
+
+[[variant]]
+name = "ne_points"
+scope = "ne"
+techs = ["eol"]  # the pre-registered series is the NE wind; the wind index has no use in solar
+description = "NE eólica com 9 índices regionais de vento a 100 m (GFS, IFS, ICON × 3 regiões) ponderados pela capacidade de 18 complexos eólicos do ANEEL SIGA, somados às features de produção: artefato próprio eol_points treinado com a receita de produção desde 2024-03-01, mesmo calibrador de produção sobre a semente walk-forward do experimento mais os logs próprios; a busca ao vivo dos 18 pontos (uma requisição agrupada por rodada e modelo) é gravada no snapshot, e sem ela, ou com buraco, a variante não é emitida. Pré-registro: docs/results/ne_nwp_points.md (H50)"
+start = "2026-10-18"
+status = "active"
+
+[[variant]]
+name = "sol_points"
+scope = "ne"
+techs = ["sol"]  # the pre-registered series is the NE solar; the wind has its own (ne_points)
+description = "NE solar com 27 índices regionais (GHI, GHI do rótulo seguinte e nuvem de GFS, IFS, ICON × 3 regiões) ponderados pela capacidade de 12 pontos UFV do ANEEL SIGA, somados às features de produção (o braço A da H53): artefato próprio sol_points treinado com a receita de produção desde 2024-03-01, mesmo calibrador de produção sobre a semente walk-forward do experimento mais os logs próprios; a busca ao vivo dos 12 pontos (uma requisição agrupada por rodada e modelo) é gravada no snapshot, e sem ela, ou com buraco, a variante não é emitida. Critério primário: CRPS completo de dia contra a produção. Pré-registro: docs/results/ne_solar_points.md, seção H55 (prospectiva)"
+start = "2026-10-19"
+status = "active"
+
+[[variant]]
+name = "ne_bias_hl"
+scope = "ne"
+techs = ["eol"]  # the pre-registered series is the NE wind; the diagnosis of the 0,614 is the wind's
+versus = "ne_bias"  # H60 also compares it with the bias shadow that exists
+description = "NE eólica com a correção do viés da mediana por célula (bloco de 6 horas-alvo × classe do nível previsto pelo q0.5 cru, cortes e beta do treino de 2025), janela de 60 dias de emissão (D-2 a D-61), encolhida para o viés global da janela (pseudo-contagem de 48 horas), aplicada a q10/q50/q90 antes do conformal, que recalibra com os resíduos corrigidos; sem modelo próprio, mesma emissão e snapshot da produção. Pré-registro: docs/results/ne_bias_hl.md (H60)"
+start = "2026-10-19"
+status = "active"
+
+[[variant]]
+name = "ne_scale_hl"
+scope = "ne"
+techs = ["eol"]  # the pre-registered series is the NE wind
+versus = "ne_bias_hl"  # shown against the incumbent too (descriptive: outside the family)
+family = false  # H67: the entry gate (docs/results/ne_scale_hl.md) did not hold; descriptive
+description = "NE eólica com o modelo de escala constante por ajuste (a receita de produção com `scale` = o `scale` de produção da linha de treino de maior emissão do ajuste, igual no treino e em toda previsão do ajuste; H66) mais a correção por célula da H60 sobre o seu q0.5 cru (bloco de 6 horas-alvo × terço do nível, cortes 9867/14113 MW e beta 0,75 do treino de 2025, janela de 60 dias, pseudo-contagem de 48 horas), antes do conformal de produção, que recalibra com os resíduos corrigidos: artefato próprio eol_scale_hl e semente do walk-forward de S. DESCRITIVA, fora da família de Holm (portão de entrada da H67 não valeu). Pré-registro: docs/results/ne_scale_hl.md (H67)"
+start = "2026-10-20"
+status = "active"
+
+[[variant]]
+name = "plants_cutband"
+scope = "plants"  # the wind plants of config/plants.toml (Cacimbas priority, Malhadinha control)
+techs = ["eol"]
+primary = "interval_score"  # pre-registered: docs/results/plants_cutband.md (H74)
+family = false  # H74: the entry gate G74 (docs/results/plants_cutband.md, "Resultado") did not hold in either plant; descriptive
+description = "Usinas eólicas com o calibrador de produção (mondrian_median_aci: miscoverage 0,2, ACI gama 0,005, mesmas regras de postos e de guarda) com o grupo trocado de hora-alvo para bloco de 6 h-alvo × tercil do P(corte) D+1 da H18 conhecido na emissão (P diário; tercis móveis dos dias D-60..D-1 com pelo menos 30 valores; 12 grupos, janela de 120 resíduos, ACI por grupo; grupo com menos de 30 resíduos = sem emissão): mesmo modelo cru, viés, mistura, paradas e q50 da produção. P(corte): a semente walk-forward do backtest da H18 antes de 2026-10-13 e o JSON gravado de data/forecasts/curtailment a partir daí; emitida só depois do P(corte) de D (shadow.py emit-late), antes da primeira hora-alvo; sem JSON, sem emissão. DESCRITIVA, fora da família de Holm (portão G74 não valeu). Pré-registro: docs/results/plants_cutband.md (H74)"
+start = "2026-10-26"
+status = "active"
+
+[[variant]]
+name = "ne_ens"
+scope = "ne"
+techs = ["eol"]  # the pre-registered series is the NE wind; the solar and the plants are other registrations
+primary = "crps"
+family = false  # H76b: the item 6 check (docs/results/ne_ifs_ens.md, "Resultado") did not hold the CRPS interval > 0 in 2026; descriptive, m stays 11
+description = "NE eólica com a receita de produção (GFS + IFS + ICON) mais as 12 colunas do IFS ENS da dynamical.org (média, p10, p90 e desvio-padrão dos 51 membros do vento a 100 m em Fortaleza, Mossoró e Caetité, a corrida das 00 UTC de D lida na hora da emissão, o braço E da H76a): artefato próprio eol_ens treinado desde 2024-03-01 com o histórico da dynamical.org, mesmo calibrador de produção sobre a semente walk-forward do braço E mais os logs próprios; emitida por passo próprio depois da emissão de produção (shadow.py emit-ens), com a fonte, a corrida, o snapshot do servidor, os pontos de grade e as 12 colunas gravados no log; sem a corrida completa de D na hora da emissão não é emitida (nunca se preenche depois, nunca se usa outra corrida). DESCRITIVA, fora da família de Holm (m continua 11). Pré-registro: docs/results/ne_ifs_ens.md (H76b), condição da fonte pelo desvio de 2026-10-22 (723a154)"
+start = "2026-10-23"
+status = "active"
+
+[[variant]]
+name = "ne_ens_mos"
+scope = "ne"
+techs = ["eol"]  # the pre-registered series is the NE wind (docs/results/ne_ens_members.md)
+primary = "crps"  # the protocol's and G90's primary metric, the full CRPS
+# G90 and the item 6 check against ne_ens held, which by the H90 rule would make it the
+# 12th cell of the promotion family; the user set that rule aside on 2026-10-24, before
+# any prospective day, after H97 (docs/results/ne_wind_union.md): the ensemble adds
+# nothing with CI > 0 on top of ne_points (EGA vs A full CRPS +0.80 % [-1.45; +3.02],
+# 2026 -1.37 %), so it stays out of the family and does not dilute ne_points' test.
+family = false  # descriptive by the user's decision (H90, "Desvio da declaração"); m stays 11
+# no versus: the registration names ne_ens only as the incumbent of the item 6 check
+description = "NE eólica com a receita de produção (GFS + IFS + ICON) mais as 12 colunas do IFS ENS da ne_ens e as 5 colunas mos_* da curva de potência membro a membro (média, p10, p50, p90 e desvio-padrão da geração prevista pelos 51 membros da corrida das 00 UTC de D, os três sítios de cada membro juntos, por uma curva LightGBM monótona f(w_fortaleza, w_mossoro, w_caetite, hora) -> y/scale ajustada por mês nas linhas de treino de produção, com ajuste cruzado em 5 blocos contíguos para as linhas de treino e a curva de todas as linhas para o mês emitido; o braço EG da H90): artefato próprio eol_ens_mos com a curva do mês dentro, treinado desde 2024-03-01 com o histórico da dynamical.org, mesmo calibrador de produção sobre a semente walk-forward do braço EG mais os logs próprios; emitida pelo mesmo passo e pela mesma leitura da corrida que a ne_ens (shadow.py emit-ens), com a fonte, a corrida, o snapshot do servidor, os pontos de grade, as 12 + 5 colunas e os 153 ventos dos membros gravados no log; sem a corrida completa de D na hora da emissão não é emitida (nunca se preenche depois, nunca se usa outra corrida). DESCRITIVA, fora da família de Holm (m continua 11), por decisão do usuário em 2026-10-24 depois da H97 (docs/results/ne_wind_union.md: o ensemble não soma aos pontos da ne_points com IC > 0), antes de qualquer dia prospectivo. Pré-registro: docs/results/ne_ens_members.md (H90), seções Declaração da sombra (2026-10-24) e Desvio da declaração (2026-10-24, decisão do usuário)"
+start = "2026-10-25"
+status = "active"
+
+[[variant]]
+name = "ne_points_reg_bag"
+scope = "ne"
+techs = ["eol"]  # the pre-registered series is the NE wind (docs/results/ne_points_reg_bag.md)
+primary = "crps"  # the protocol's and G103's primary metric, the full CRPS
+# G103 held, but its item 6 check against ne_points did not (2026: +1.131 % [-0.001;
+# +2.254]), and in 2026 the gain is mostly the seed average, not R: descriptive.
+family = false  # H103: item 6 did not hold; m stays 11
+versus = "ne_points"  # the prospective question: does the bag beat the shadow it derives from
+description = "NE eólica com a receita da ne_points (produção + os 9 índices regionais de vento dos 18 pontos SIGA, a mesma busca ao vivo dos pontos) com a regularização R da H98 (colsample_bytree 0,7, min_child_samples 40) em 8 sementes fixas (random_state 0..7), servida como a média dos quantis dos 8 membros, cada linha ordenada (o braço AB8 da H103): artefato próprio eol_points_reg_bag (o membro de semente 0, com os boosters das sementes 1..7 no meta), treinado desde 2024-03-01, mesmo calibrador de produção sobre a semente walk-forward da própria média mais os logs próprios; lê o mesmo snapshot da ne_points (os 18 pontos são buscados uma vez para as duas) e, sem uma rodada ou com buraco, não é emitida, como a ne_points. DESCRITIVA, fora da família de Holm (m continua 11): a checagem do item 6 contra a ne_points não valeu; uma segunda célula, também descritiva, contra a ne_points. Pré-registro: docs/results/ne_points_reg_bag.md (H103), seção Declaração da sombra (2026-10-24)"
+start = "2026-10-26"
+status = "active"
+
+[[variant]]
+name = "sol_per_nwp"
+scope = "ne"
+techs = ["sol"]  # G91 held only in the NE solar (docs/results/ne_per_nwp.md)
+primary = "crps"  # the protocol's and G91's primary metric, the full CRPS (daytime)
+# G91 held and the item 6 check of H91 against production held in 2026 (full CRPS
+# +2.24 % [+1.11; +3.02], RMSE +1.91 % [+0.75; +2.80]): by the H91 rule the cell enters
+# the promotion family, m goes from 11 to 12. H94 (docs/results/ne_ensemble_control.md)
+# found the gain indistinguishable from a generic ensemble (C vs S +0.37 % [-0.08;
+# +0.82]): the recipe stands, only its explanation changes. The user chose family = true on 2026-10-24.
+family = true  # H91 rule: in the Holm family, m = 12
+# no versus: the incumbent is production (the item 6 check was against production)
+description = "NE solar com a média igual (1/4) dos quantis crus q0.1/q0.5/q0.9 da receita de produção P (GFS + IFS + ICON concatenados) e de três LightGBMs de um NWP só (GFS, IFS, ICON: as features não-NWP de produção mais só as colunas daquele modelo, ne_per_nwp.split_features), cada linha ordenada (ne_per_nwp.combine), o braço C da H91: artefato próprio sol_per_nwp (P, com os três modelos de um NWP, features e boosters, no meta), treinado desde 2024-03-01 com a receita de produção, mesmo calibrador de produção sobre a semente walk-forward do braço C (o walk-forward da média sobre o quadro do refit, cortado antes do start) mais os logs próprios; lê só os NWPs de produção do snapshot (nenhuma busca nova) e, com um NWP ausente ou com buraco, não é emitida. O ganho da H91 não se distingue de um conjunto genérico (H94: C contra S +0,37 % [-0,08; +0,82]): a receita vale, a explicação é diversidade, não informação por NWP. Na família de Holm (m = 12) pela regra da H91 (item 6 em 2026: CRPS +2,24 % [+1,11; +3,02], RMSE +1,91 % [+0,75; +2,80]). Pré-registro: docs/results/ne_per_nwp.md (H91), seção Declaração da sombra (2026-10-24)"
+start = "2026-10-26"
+status = "active"
+
+[[variant]]
+name = "ne_chronos_c9"
+scope = "ne"
+techs = ["eol"]  # the pre-registered series is the NE wind (docs/results/ne_chronos_shadow.md)
+primary = "crps"  # the protocol's primary metric, the full CRPS
+# H126: the item 6 check against ne_points, on the out-of-selection slice (2026), did not
+# hold the CRPS interval > 0 (+2.79 % [-3.20; +8.11]): descriptive, m stays 12.
+family = false
+versus = "ne_points"  # the served recipe's shadow: the prospective question
+description = "NE eólica com o Chronos-2 zero-shot (amazon/chronos-2, revisão 29ec3766d36d6f73f0696f85560a422f50e8498c, pesos conferidos por sha256, sem ajuste a dados do NE) sobre as últimas 8192 h da geração até D-1 23:00, com os 9 índices regionais de vento a 100 m da ne_points como covariáveis conhecidas no futuro (as horas de D+1 da busca ao vivo dos 18 pontos do snapshot; as passadas da tabela de histórico das covariáveis e dos logs próprios), horizonte de 48 h com a D+1 nos passos 25 a 48, quantis 0,1/0,5/0,9 (o braço C9 da H123): inferência num processo filho com tempo-limite, mesmo calibrador de produção sobre a semente walk-forward do C9 mais os logs próprios; sem os pesos conferidos, sem os pontos de D ou com buraco, não é emitida. Sem refit (zero-shot). DESCRITIVA, fora da família de Holm (m continua 12): a checagem do item 6 contra a ne_points em 2026 não valeu. Pré-registro: docs/results/ne_chronos_shadow.md (H126)"
+start = "2026-11-05"
+status = "active"
+
+[[variant]]
+name = "ne_c9_a_blend"  # after ne_chronos_c9: emit writes in this order, and it reads that log
+scope = "ne"
+techs = ["eol"]  # docs/results/ne_c9_a_blend_shadow.md (H134)
+primary = "crps"
+# H134: policy item 6 holds on H129's 2026 rows against both incumbents (ne_chronos_c9:
+# CRPS +7.83 % [+4.99; +10.98], RMSE +4.96 % [+1.28; +8.87]; ne_points: CRPS +10.57 %
+# [+7.82; +13.32], RMSE +14.08 % [+10.39; +17.30]; 0bf5217): in the Holm family.
+family = true
+versus = "ne_points"  # the served recipe's shadow: the prospective question
+description = "NE eólica com a média, meio a meio, dos quantis crus de dois logs travados do mesmo dia: a ne_chronos_c9 (Chronos-2 com os 9 índices de vento) e a ne_points (a receita servida), reordenados se cruzarem (a regra da H129, w = 0,5 fixo); mesmo calibrador de produção sobre a semente combinada das duas entradas mais os logs próprios. Sem um dos dois logs de D, com horas diferentes, quantil NaN ou entrada emitida depois do relógio, não é emitida; nada é preenchido. Sem modelo próprio e sem CPU nova. Na família de Holm: o item 6 contra a ne_chronos_c9 e a ne_points em 2026 valeu. Pré-registro: docs/results/ne_c9_a_blend_shadow.md (H134)"
+start = "2026-11-06"  # the day after the merge (push on 2026-11-05 at the earliest)
+status = "active"
+
+[[variant]]
+name = "plan_cut_state"
+scope = "ne"
+techs = ["eol"]  # G81 held only in the NE wind (docs/results/plan_cut_state.md)
+primary = "crps"  # the protocol's and G81's primary metric, the full CRPS
+# G81 held in the NE wind and the H81 family rule held on the 2026 slice of H81a against
+# production, both intervals > 0 (full CRPS +1.95 % [+0.55; +3.25], RMSE +3.70 %
+# [+2.20; +5.36]): by the H81 rule the cell enters the promotion family, m goes from
+# 14 to 15. The author confirmed it on 2026-11-23: "Confirmo m = 15 (Recommended)".
+family = true  # H81 rule: in the Holm family, m = 15
+# no versus: the incumbent is production (the H81 family rule was against production)
+description = "NE eólica com a receita de produção (GFS + IFS + ICON) mais as 4 colunas do plano de corte do ONS para o dia D (plan_ret_h, plan_sin_h, plan_sin_dia e plan_ser_dia do programacao_x_previsao de D, pontos NE de eólica do mapeamento congelado, scale de D como capacidade do limiar de 1 %; o braço V da H81a): artefato próprio eol_plan treinado desde 2024-03-01 com as 4 colunas do consolidado congelado (data/operational/plan_cut_state/ne_eol_cols.parquet) e, depois dele, das cópias ao vivo de data/ons_forecast/, mesmo calibrador de produção sobre a semente walk-forward do braço V mais os logs próprios; emitida junto com a produção às 13:00, lendo só a cópia ao vivo data/ons_forecast/<D>.csv.xz do dia D como ela está na emissão, com as 4 colunas e a identificação do arquivo (dia da programação, Last-Modified, sha256) gravadas no log; sem a cópia, ou com o cabeçalho source de outro dia, as 4 colunas ficam NaN, a variante é emitida e o dia é contado (nunca se preenche depois, nunca se usa outro dia nem o plano de D+1). Na família de Holm (m = 15) pela regra da H81 (recorte de 2026: CRPS +1,95 % [+0,55; +3,25], RMSE +3,70 % [+2,20; +5,36]), confirmada pelo autor em 2026-11-23. Pré-registro: docs/results/plan_cut_state.md (H81b), seção Declaração da sombra (2026-11-23)"
+start = "2026-11-25"  # the day after the push (2026-11-24)
+status = "active"
+
+[[variant]]
+name = "ne_wind_combo"
+scope = "ne"
+techs = ["eol"]  # the pre-registered series is the NE wind (docs/results/ne_wind_combo.md)
+primary = "crps"  # the protocol's and G82's primary metric, the full CRPS
+# G82 held 7/7, but the H82 family rule (EV against P, E and V on the 2026 slice, six
+# intervals > 0) did not: EV vs V full CRPS +1.32 % [-1.33; +4.12]. Descriptive, m stays
+# 15; the author confirmed it on 2026-11-23: "Confirmo m = 15 (Recommended)".
+family = false  # H82 family rule (item 6): not met; descriptive, m stays 15
+# no versus: H82's acceptance item 4 (EV against ne_ens and plan_cut_state, point
+# estimate on the days in common) is read from the logs at the reading date
+description = "NE eólica com a receita de produção (GFS + IFS + ICON) mais as 12 colunas do IFS ENS da ne_ens (a mesma leitura da corrida das 00 UTC de D) e depois as 4 colunas do plano de corte do ONS para o dia D da plan_cut_state (o braço EV da H82a): artefato próprio eol_combo treinado desde 2024-03-01 com o histórico do IFS ENS da ne_ens (data/operational/ifs_ens/features.parquet mais os logs da ne_ens e desta sombra) e o do plano da plan_cut_state (o consolidado congelado data/operational/plan_cut_state/ne_eol_cols.parquet e, depois dele, as cópias ao vivo de data/ons_forecast/), mesmo calibrador de produção sobre a semente walk-forward do braço EV mais os logs próprios; emitida pelo mesmo passo e pela mesma leitura da corrida que a ne_ens (shadow.py emit-ens), com a fonte, a corrida, o snapshot do servidor, os pontos de grade, as 12 colunas, as 4 colunas do plano e a identificação do arquivo ao vivo (dia da programação, Last-Modified, sha256) gravados no log; sem a corrida completa de D na hora da emissão não é emitida (nunca se preenche depois, nunca se usa outra corrida); com a corrida e sem a cópia ao vivo do plano de D (ou com o cabeçalho source de outro dia), é emitida com as 4 colunas NaN e o dia é contado (nunca outro dia, nunca o plano de D+1). DESCRITIVA, fora da família de Holm (m continua 15): a regra de entrada da H82 (seis IC > 0 em 2026 contra P, E e V) não valeu (EV contra V, CRPS +1,32 % [-1,33; +4,12]). Pré-registro: docs/results/ne_wind_combo.md (H82b), seção Declaração da sombra (2026-11-23)"
+start = "2026-11-25"  # the day after the push (2026-11-24)
+status = "active"
+
+# sol_week (H142, docs/results/ne_week_shadow.md): NOT a [[variant]] of this registry.
+# The NE solar week D+2..D+6 (daily energy, q50), W (H125 LightGBM) against R (H132
+# per-hour linear QR, alpha 1e-2), both frozen on targets to 2026-10-31 23:00
+# (data/operational/shadow_week, sha256 in the doc). Issued by scripts/shadow_week.py
+# --stage issue in forecast-daily after the plants week, write-once in
+# data/forecasts/shadow/sol_week/week_<D>.parquet; read by --stage score only (own Holm
+# family m = 5, n >= 90 per k), never by shadow.py scoreboard, the site or the digest.
+# Start: the first forecast-daily after the push. Declared by the author on 2026-11-06
+# ("Sim, declarar e subir").

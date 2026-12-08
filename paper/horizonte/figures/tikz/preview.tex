@@ -1,0 +1,24 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}   % largura de texto = 17 cm
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{tikz}
+\input{../../palette.tex}
+\input{tikzlib.tex}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\newcommand{\showfig}[2]{\clearpage\textbf{\large #1}\par\medskip\noindent\input{#2}\par}
+\begin{document}
+\showfig{en/pipeline}{en/pipeline.tex}
+\showfig{en/timeline}{en/timeline.tex}
+\showfig{en/protocol}{en/protocol.tex}
+\showfig{en/leakage}{en/leakage.tex}
+\showfig{en/curtailment}{en/curtailment.tex}
+\showfig{en/products}{en/products.tex}
+\showfig{pt/pipeline}{pt/pipeline.tex}
+\showfig{pt/timeline}{pt/timeline.tex}
+\showfig{pt/protocol}{pt/protocol.tex}
+\showfig{pt/leakage}{pt/leakage.tex}
+\showfig{pt/curtailment}{pt/curtailment.tex}
+\showfig{pt/products}{pt/products.tex}
+\end{document}

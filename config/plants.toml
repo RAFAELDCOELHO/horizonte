@@ -1,0 +1,100 @@
+# Per-plant D+1 forecast configuration (read by scripts/plants_d1.py and
+# scripts/forecast_plants.py; validated by src/data/plants.py).
+#
+# ADD A PLANT = append one [[plant]] block below. Nothing else changes:
+#   PYTHONPATH=src:scripts python scripts/plants_d1.py --stage all --plant <id>
+# backfills its ONS history (from 2024-01), fetches its NWP, runs the walk-forward
+# backtest and writes its artifact; forecast_plants.py then picks it up.
+#
+# Fields
+#   id           slug [a-z0-9_]; names the cache, NWP folder and model artifact.
+#                Must not be one of the fixed NE sites (fortaleza, mossoro, ...).
+#   name         free text.        group  optional free text (the group the plant
+#                                  belongs to in the history; shown by the site).
+#   portfolio    "atual" (the group's current book) | "historico" (assets the
+#                group held before and no longer, or only part of).
+#   owner_now    who owns the plant TODAY, free text (never empty). For a
+#                "historico" plant this is the new owner, not the group.
+#   submarket    "NE" | "SE" | "S" | "N": the CCEE submarket whose hourly PLD
+#                prices this plant's curtailment (R$). Explicit on purpose -- a
+#                plant defaulted to NE would be silently priced at the wrong PLD.
+#                (It follows the state: the MG / SP plants are SE.)
+#   tech         "sol" | "eol".    uf     two-letter state.
+#   lat, lon     decimal degrees (negative S / W), inside the Brazil box
+#                (lat -34..6, lon -74..-32; src/data/locations.py BRAZIL_BBOX --
+#                loose, it only catches sign slips and swapped lat/lon). Used for
+#                the plant's own NWP and clear-sky GHI. For a multi-unit park use
+#                the capacity-weighted centroid of its units.
+#   capacity_mw  installed MW (ANEEL SIGA "MdaPotenciaFiscalizadaKw", summed over
+#                the units ONS reports together). Normalises CRPS and bounds the
+#                issued quantiles; ONS hours above capacity x 1.05 abort ingestion.
+#   ons_names    ONS `nom_usina` value(s)    \  a row of geracao-usina-2 belongs to
+#   ons_ids      ONS `id_ons` value(s)       >  the plant if ANY of these match;
+#   cegs         ONS `ceg` value(s)          /  at least one list is required.
+#
+#   ons_pdp_code    optional: the plant's `cod_usinapdp` in the ONS "Previsao versus
+#                   Programado" daily files (programacao_x_previsao; the file pads it
+#                   with blanks, write it stripped). Only plants with a code are
+#                   compared with the ONS forecast (scripts/ons_compare.py); one
+#                   without it is skipped with a warning naming the plant.
+#
+#   ons_drop_hours  optional: ONS hour starts (UTC-3) known to be bad data; they
+#                   become gaps instead of tripping the capacity gate. Document the
+#                   evidence next to each one; every other excess still aborts.
+#
+# How to find the ONS match (geracao-usina-2 monthly CSV, hourly, one row per
+# dispatch unit): large parks are published as "CONJUNTO ..." with id_ons
+# "CJU_xxxxx" and ceg "-" (so match by name/id); stand-alone plants carry their
+# CEG in ONS format (suffix ".01", e.g. EOL.CV.CE.030841-2.01, whereas SIGA writes
+# ".1"). ONS renames conjuntos now and then: list every spelling in ons_names, the
+# rows are summed. Coordinates and capacity come from the ANEEL SIGA CSV
+# (NumCoordNEmpreendimento / NumCoordEEmpreendimento, decimal comma; CodCEG).
+#
+# Plants outside the Nordeste (SE submarket) are fully supported: ONS publishes
+# their generation (geracao-usina-2) and curtailment (restricao_coff_*, all
+# subsystems) in the same files as the NE ones, and the per-plant readers do not
+# filter by subsystem. Only the NE aggregate model (forecast_daily.py) is NE-only.
+#
+# Changing lat/lon of an existing plant: delete data/raw/open_meteo/gfs_global/<id>/
+# so its NWP cache is refetched, then re-run the stages above.
+#
+# The two wind plants of this public copy, linked by site name and checked against
+# ANEEL SIGA and the ONS monthly files (2026-09). Each ONS mapping is documented per
+# block; ids (id_ons) are stable, names are renamed by ONS now and then.
+
+# Bons Ventos Cacimbas 2, 3, 4, 5 e 7 (Ibiapina/Ubajara-CE), 2018. SIGA CEGs
+# EOL.CV.CE.031644-0.1, 031627-0.1, 031621-0.1, 031579-6.1, 031611-3.1 =
+# 23.1 + 14.7 + 10.5 + 21.0 + 16.8 = 86.1 MW (ONS conjunto peak 86.10 MW, exact).
+# Coordinates: capacity-weighted centroid of the five units.
+[[plant]]
+id = "cacimbas"
+name = "Complexo Bons Ventos da Serra - Cacimbas 2,3,4,5,7"
+portfolio = "atual"
+owner_now = "not declared in the public copy"
+submarket = "NE"
+tech = "eol"
+uf = "CE"
+lat = -3.89446
+lon = -41.03179
+capacity_mw = 86.1
+ons_names = ["CONJUNTO EOLICO CACIMBAS"]
+ons_ids = ["CJU_CECBS"]
+ons_pdp_code = "IYCBS"
+
+# Malhadinha 1 (Ibiapina-CE), 2016, 23.1 MW, SIGA EOL.CV.CE.030841-2.1. Stand-alone
+# in ONS (Tipo II-B, id_ons CEEMAU), so it keeps ONS granularity: forecast apart from
+# Cacimbas although both sit in the same Bons Ventos da Serra complex.
+[[plant]]
+id = "malhadinha"
+name = "Complexo Bons Ventos da Serra - Malhadinha 1"
+portfolio = "atual"
+owner_now = "not declared in the public copy"
+submarket = "NE"
+tech = "eol"
+uf = "CE"
+lat = -3.94661
+lon = -41.12304
+capacity_mw = 23.1
+ons_names = ["EOL MALHADINHA"]
+cegs = ["EOL.CV.CE.030841-2.01"]
+ons_pdp_code = "MLEMAU"

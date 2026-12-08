@@ -1,0 +1,50 @@
+{
+ "issue_date": "2026-11-09",
+ "target_date": "2026-11-10",
+ "lag_days": 1,
+ "relevant_cut_threshold": 0.05,
+ "level_cuts": [
+  0.35,
+  0.65
+ ],
+ "relative_band": 0.1,
+ "recent_days": 30,
+ "plants": [
+  {
+   "plant_id": "cacimbas",
+   "probability": 0.475,
+   "level": "medio",
+   "source": "modelo",
+   "mwh_expected": 123.7,
+   "mwh_if_cut_range": [
+    75.5,
+    493.0
+   ],
+   "factors": [],
+   "climatology_probability": 0.45,
+   "recent_rate": 0.733,
+   "relative_level": "abaixo do normal",
+   "evidence": "melhor que a média do mês; ainda não comprovadamente melhor que o padrão das últimas semanas",
+   "plant_name": "Complexo Bons Ventos da Serra - Cacimbas 2,3,4,5,7",
+   "issued_at": "2026-11-09T16:33:23.168961+00:00"
+  },
+  {
+   "plant_id": "malhadinha",
+   "probability": 0.354,
+   "level": "medio",
+   "source": "modelo",
+   "mwh_expected": 28.7,
+   "mwh_if_cut_range": [
+    24.8,
+    139.8
+   ],
+   "factors": [],
+   "climatology_probability": 0.526,
+   "recent_rate": 0.6,
+   "relative_level": "abaixo do normal",
+   "evidence": "melhor que a média do mês; ainda não comprovadamente melhor que o padrão das últimas semanas",
+   "plant_name": "Complexo Bons Ventos da Serra - Malhadinha 1",
+   "issued_at": "2026-11-09T16:33:26.270264+00:00"
+  }
+ ]
+}

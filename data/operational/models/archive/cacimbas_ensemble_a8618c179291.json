@@ -1,0 +1,179 @@
+{
+ "bias": {
+  "beta": 0.5,
+  "k": 14,
+  "mode": "hour"
+ },
+ "created_at": "2026-11-06T16:47:40.329602+00:00",
+ "features_sha256": "a1288ba318e221b6715c0b7a797bba758ef628b3adbcabeb63ce9ad7ba231fed",
+ "git_sha": "ce079bc9185eee665faaa5e15a2862d70c1ab828",
+ "hyperparameters": {
+  "blend_w": 0.8,
+  "cfg_ae": {
+   "center": "median",
+   "hw": 2,
+   "k": 150,
+   "w": [
+    0.849,
+    1.686,
+    0.465
+   ],
+   "w_win": 1.0
+  },
+  "cfg_nhits": {
+   "batch": 64,
+   "dropout": 0.1,
+   "freqs": [
+    8,
+    4,
+    1
+   ],
+   "hidden": 64,
+   "layers": 2,
+   "length": 168,
+   "lr": 0.003,
+   "max_epochs": 60,
+   "patience": 10,
+   "pools": [
+    12,
+    4,
+    1
+   ],
+   "seeds": 3,
+   "stride": 3,
+   "wd": 0.01
+  },
+  "cfg_tft": {
+   "batch": 64,
+   "d": 32,
+   "dropout": 0.3,
+   "heads": 2,
+   "length": 96,
+   "lr": 0.001,
+   "max_epochs": 60,
+   "patience": 10,
+   "seeds": 3,
+   "stride": 24,
+   "wd": 0.0001
+  }
+ },
+ "issue_month": "2026-11-01",
+ "libs": {
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "python": "3.12.15",
+  "torch": "2.14.1+cpu"
+ },
+ "members": {
+  "ae": {
+   "file": "cacimbas_ens_ae.npz",
+   "sha256": "7aafd612836afa3f4d3cd6c5456df4325802ff449d888c220044849c6a2ac7fb"
+  },
+  "nhits": {
+   "file": "cacimbas_ens_nhits.npz",
+   "sha256": "25be3819af998cfc7ccf3bb1c6b90697a72e2bf3faa4155fce2437a8c8216f2d"
+  },
+  "tft": {
+   "file": "cacimbas_ens_tft.npz",
+   "sha256": "e40acfc81cd6176f4d5d9d046528e948a1db421ee2bf739b719735dd10c576be"
+  }
+ },
+ "n_rows": 23087,
+ "plant_id": "cacimbas",
+ "prod_sha256": "94d10cb79f857d9057548ee15241e0f675de988c119b43a64bf8c2bc85847a63",
+ "promotion": {
+  "active_sha256": "2d08772b89f5fc192b910c01f463188d4726ec563b0f5f330fd659a543c83c32",
+  "active_trained_through": "2026-09-30 23:00:00-03:00",
+  "cover_range": [
+   0.7,
+   0.9
+  ],
+  "coverage": {
+   "ci95": [
+    0.7392137096774194,
+    0.8360551075268817
+   ],
+   "n_hours": 744,
+   "rate": 0.7970430107526881
+  },
+  "crps": {
+   "active": 6.316436591974026,
+   "candidate": 6.346961660009912,
+   "ci95": [
+    0.0015863619946188123,
+    0.008255140095042135
+   ],
+   "rel_change": 0.004832640618077644
+  },
+  "decision": "rejected",
+  "evaluated": true,
+  "forced": false,
+  "margin": 0.0,
+  "median": {
+   "band": [
+    0.45,
+    0.55
+   ],
+   "blocking": false,
+   "in_band": true,
+   "not_worse": true,
+   "ok": true,
+   "p_active": 0.4637096774193548,
+   "p_candidate": 0.4771505376344086
+  },
+  "n_days": 31,
+  "n_hours": 744,
+  "reason": "crps (piora significativa, limite inferior +0.16%)",
+  "rmse": {
+   "active": 14.071318094050511,
+   "candidate": 14.043823667741908,
+   "ci95": [
+    -0.005827810711463766,
+    0.004056158162140333
+   ],
+   "rel_change": -0.001953933961611365
+  },
+  "shadow": {
+   "ae": "retreinado: o artefato ativo n\u00e3o registra train_data_sha256",
+   "nhits": "retreinado: o artefato ativo n\u00e3o registra train_data_sha256",
+   "tft": "retreinado: o artefato ativo n\u00e3o registra train_data_sha256"
+  },
+  "skill_vs_persistence": {
+   "active": [
+    0.39888912745381977,
+    0.3371093828144888,
+    0.4433331622843103
+   ],
+   "candidate": [
+    0.40006365840238167,
+    0.33737839286831356,
+    0.4443453810322114
+   ]
+  },
+  "warnings": [],
+  "window": {
+   "end": "2026-10-31 23:00:00-03:00",
+   "segments": [
+    {
+     "n_days": 31,
+     "sha256": "2d08772b89f5fc192b910c01f463188d4726ec563b0f5f330fd659a543c83c32",
+     "start": "2026-09-30 23:00:00-03:00",
+     "trained_through": "2026-09-30 23:00:00-03:00"
+    }
+   ],
+   "start": "2026-09-30 23:00:00-03:00",
+   "window_days": 90
+  }
+ },
+ "schema": 1,
+ "skew_guard": {
+  "run_id": "42253093875",
+  "status": "network_error"
+ },
+ "train_data_sha256": "cac41a4228859a49eb6f6b8597a2dab5b15c38e6e1942264afe7495c044c5902",
+ "train_start": "2024-03-01",
+ "train_target_end": "2026-10-31 23:00:00-03:00",
+ "train_target_start": "2024-03-07 00:00:00-03:00",
+ "trained_through": "2026-10-31 23:00:00-03:00",
+ "w": 0.8
+}

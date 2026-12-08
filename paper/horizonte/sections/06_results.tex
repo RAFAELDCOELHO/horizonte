@@ -1,0 +1,334 @@
+\section{Results on the development window}\label{sec:results}
+
+\begin{cautionbox}[How to read this section]
+Every number in this section comes from the development window (issues 2025-01-01 to 2026-10-12), which
+the production recipe was chosen on and dozens of studies reused. They describe the service; they
+cannot promote it. The history is a walk-forward backtest with monthly refits, not locked issues, and
+the 2026 numbers are a best guess rather than an independent measurement. The numbers below describe the
+recipe P, which served every series before the issue of \hzServedSince{} and still serves NE solar and the
+plants; from that issue the NE wind is served by the \code{\hzServedEol} shadow (\Hy{50}), a retroactive promotion decided by the author. The gains of
+the \hzHypDatedOctTwentyFour{} hypotheses dated that day (\Hy{86}--\Hy{111}) (\cref{sec:ledger}) are development gains with no verdict power.
+\end{cautionbox}
+
+\subsection{Skill, sharpness and calibration}
+\Cref{tab:main} collects the headline numbers and \cref{fig:skill} shows the RMSE skill by year. The
+median beats 48-hour persistence by 31--43\,\% in RMSE in all four series, and the skill is higher in
+2026 than in 2025 everywhere. The delivered 80\,\% band covers \hzCovDevLo--\hzCovDevHi{} of the hours, and the full-CRPS
+gain over each of the three weak references is between 42.8\,\% and 64.8\,\% with tight intervals; all 12
+DM-HLN tests of the descriptive family have $p<10^{-4}$ (exploratory, Holm $m=12$). The aggregates are
+sharper relative to capacity than the plants (band width 0.168--0.281 of capacity against 0.507--0.511),
+as expected from spatial smoothing.
+
+\begin{table}[tbp]
+\centering
+\caption{Development-window evaluation of the delivered forecast. \textbf{Panel A}: RMSE skill of the
+median against 48-hour persistence (95\,\% block-bootstrap CI), by year, and calibration of the
+delivered 80\,\% band. \textbf{Panel B}: full CRPS of the 99-level distribution as a fraction of capacity,
+and its gain against three weak references and against the strong reference R of \Hy{57} (linear
+quantile regression per hour with the same features and the same conformal step). Solar is scored in
+daylight only. NE: 646 days; plants: 647 days.}\label{tab:main}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l c c c c c c@{}}
+\toprule
+\multicolumn{7}{@{}l}{\sffamily\bfseries\color{brandC}A. Median skill and band calibration}\\
+\midrule
+Series & RMSE skill [CI] & 2025 & 2026 & Coverage & Width/cap & P$(y\le\hat q_{0.5})$ \\
+\midrule
+{\color{solar}\textbf{NE solar}} & \hzMainANeSol & \hzPQNeSol \\
+{\color{wind}\textbf{NE wind}}   & \hzMainANeEol & \textbf{\hzPQNeEol} \\
+\textbf{Cacimbas}                & \hzMainACacimbas & \hzPQCacimbas \\
+\textbf{Malhadinha}              & \hzMainAMalhadinha & \hzPQMalhadinha \\
+\midrule
+\multicolumn{7}{@{}l}{\sffamily\bfseries\color{brandC}B. Full CRPS (fraction of capacity) and CRPS gain, \%}\\
+\midrule
+Series & CRPS & vs.\ persistence & vs.\ climatology & vs.\ raw NWP & vs.\ strong R & \\
+\midrule
+{\color{solar}\textbf{NE solar}} & \hzMainBNeSol & \\
+{\color{wind}\textbf{NE wind}}   & \hzMainBNeEol & \\
+\textbf{Cacimbas}                & \hzMainBCacimbas & \\
+\textbf{Malhadinha}              & \hzMainBMalhadinha & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \hzfig{skill_by_series}
+  \caption{RMSE skill of the median forecast against 48-hour persistence, by series and year, with
+  95\,\% block-bootstrap intervals (development window). Skill rose from 2025 to 2026 in every series;
+  the full-period values are those of \cref{tab:main}.}
+  \label{fig:skill}
+\end{figure}
+
+\paragraph{The strong reference.} Weak references flatter any model. The pre-registered strong reference
+of \Hy{57}, an L1-regularised linear quantile regression per hour ($\alpha=10^{-3}$) with the same features
+and the same conformal step, loses to production in all four series (Panel~B; Holm $p\le0.0016$, $m=4$);
+the study's production arm reproduces the production numbers to the fourth decimal. A post-hoc extension of its regularisation grid, chosen after
+seeing the result and therefore optimistic for R, changes the picture in the aggregates: against the
+best R our model ties in NE solar (\hzCiTwo{}) and NE wind (\hzCiThree{})
+and still wins at the plants (Cacimbas \hzCiFour{}, Malhadinha \hzCiFive{}).
+Both arms cover 0.800--0.809, and R is wider. Our reading is that, for the aggregates, most of the skill
+lives in the inputs and the calibration rather than in the learner.
+
+\begin{figure}[t]
+  \centering
+  \hzfig{fan_week}
+  \caption{One development week, 27~August to 2~September 2025, for Cacimbas (top) and the NE wind
+  aggregate (bottom): the 80\,\% band, the median, the realised generation, and the ONS curtailment stacked
+  on top of the realised value. The week was selected by a rule fixed in code (curtailment visible in both
+  series, weekly coverage closest to nominal); curtailment was 26\,\% of potential at Cacimbas and 23\,\%
+  in the NE that week. Where the hatched area is large, the forecast of realised output is chasing a
+  decision, not the wind.}
+  \label{fig:fan}
+\end{figure}
+
+\subsection{PIT and reliability}
+\Cref{fig:pit} shows the PIT histograms and the reliability of the nine quantile levels. NE solar is
+close to uniform (maximum bin deviation 0.008). The NE wind median is biased low: the realised value falls
+below the median in 61.4\,\% of the hours, and the fraction has grown, from 0.49 in 2024 to 0.59 in 2025
+and 0.65 in 2026, with a worst quarter of 0.698 (2026-Q3, $n=2208$). The documented main cause is the
+target normalisation by the 365-day rolling maximum, not the training window, curtailment or the NWP; a
+counterfactual constant scale lowers RMSE by 2.8\,\% (\Hy{63}, no CI). Malhadinha has the largest bin
+deviation (0.060), and its worst quarterly cell (2025-Q3) reaches a bin deviation of 0.153. The band itself remains calibrated
+because the conformal step corrects the edges, not the median. Since 2026-11-03 \code{probabilistic\_eval.md} also runs a
+formal PIT uniformity test (Kolmogorov--Smirnov and $\chi^2$, with iid and block $p$-values); like the
+readings above, it is descriptive.
+
+\begin{figure}[t]
+  \centering
+  \hzfig{pit_reliability}
+  \caption{(a)~PIT histograms of the delivered distribution, 10 bins (dashed line: uniform).
+  (b)~Observed minus nominal frequency for each quantile level. The NE wind median is too high (the
+  observed frequency at $\tau=0.5$ is \hzMedianP: the realised power falls below the median in \hzMedianPct\,\% of hours); the other series deviate less, the largest departure being
+  the lower tail of Malhadinha.}
+  \label{fig:pit}
+\end{figure}
+
+\paragraph{Coverage by hour and by ramp.} Coverage is flat across the day (\cref{fig:coverage}), the
+sunrise calibrator removing the solar under-coverage at 05\,h. In hours where the forecast itself
+predicts a ramp (top decile of $|\hat q_{0.5}(h)-\hat q_{0.5}(h-3)|$), coverage is 0.784--0.821 against
+0.800--0.808 elsewhere. Conditioning on \emph{realised} ramps gives much lower numbers (0.679 at Cacimbas),
+but a placebo with shuffled residuals gives 0.632 under the same mask: the drop is an artefact of
+selecting hours by the realised value, not a failure of the band.
+
+\begin{figure}[t]
+  \centering
+  \hzfig{coverage_by_hour}
+  \caption{Coverage of the delivered 80\,\% band by target hour (UTC$-3$), development window. The
+  shaded band marks 0.77--0.83. Solar is shown only for daylight hours.}
+  \label{fig:coverage}
+\end{figure}
+
+\subsection{Against the operator}\label{sec:ons}
+ONS publishes, for each plant, a forecast (\vprev) and a dispatch schedule (\vprog) for D+1 at about
+19:47 BRT on D for the PDP (about 16:18 for DESSEM), 3 to 7 hours after our issue. For the NE we
+aggregate them over a frozen mapping of plant codes to the subsystem, inferred by fingerprint (370
+points) and code suffix (98), covering 100\,\% of wind and 98.2\,\% of solar MW. \Cref{tab:ons} and
+\cref{fig:ons} compare RMSE.
+
+\begin{table}[tbp]
+\centering
+\caption{Hourly RMSE (MW) of our production median and of the two ONS products, and RMSE skill of ours
+($1-\RMSE_{\text{ours}}/\RMSE_{\text{ONS}}$, 95\,\% block CI). Plants: 638 days, 2025-01-01 to 2026-10-13;
+NE: 637 days, 2025-01-01 to 2026-10-12. Positive = we are better; prev = \vprev, prog = \vprog.}\label{tab:ons}
+\small\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}l l r r r c c@{}}
+\toprule
+Series & Hours & Ours & prev & prog & Skill vs.\ prev & Skill vs.\ prog \\
+\midrule
+Cacimbas   & all          & \hzOnsCacimbasAll \\
+           & no cut & \hzOnsCacimbasNoCut \\
+Malhadinha & all          & \hzOnsMalhadinhaAll \\
+           & no cut & \hzOnsMalhadinhaNoCut \\
+\midrule
+{\color{wind}\textbf{NE wind}}  & all & \hzOnsNeEol \\
+                               & no cut & & & & \hzOnsNoCutEol & \\
+{\color{solar}\textbf{NE solar}} & all & \hzOnsNeSol \\
+                               & no cut & & & & \hzOnsNoCutSol & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \hzfig[0.78\linewidth]{ons_vs_ours}
+  \caption{RMSE reduction of our production median relative to the ONS forecast (\vprev) and schedule
+  (\vprog), in \%, with 95\,\% block-bootstrap intervals, all hours including curtailment (plants: 638
+  days; NE: 637 days). Positive bars mean we are better. In the aggregates the gain over \vprev{} comes
+  from curtailment, and the schedule wins.}
+  \label{fig:ons}
+\end{figure}
+
+At the plants we beat both products, with and without curtailment; against \vprev{} the skill is
+positive in 19 of 22 months at Cacimbas and 22 of 22 at Malhadinha. (An earlier figure of $-2.3\,\%$ for
+Cacimbas without curtailment came from a superseded model that the comparison script was scoring, not
+from production; \Hy{59} part~2 corrected it to \hzCiSix{}.) In the aggregates the picture
+reverses, and we state it plainly. Our gain over \vprev{} is not a weather gain: \vprev{} does not embed
+the planned cut (nor is it the potential: in the NE it sits \SI{1961}{MW} below realised plus curtailed
+generation), and 71.6\,\% of NE wind hours and 38.2\,\% of solar hours are curtailed by more than
+1\,\% of potential. In the hours without curtailment ONS's forecast is better than ours. The schedule
+\vprog{}, which already embeds the planned cut and is published hours later, beats us outright. Against
+potential generation (realised plus curtailment) our median plus the ex-post cut wins in wind ($+0.387$)
+and loses in solar ($-0.244$) (\Hy{65}). The DESSEM version (457 days, descriptive) gives $-0.207$ for
+wind and $+0.139$ for solar.
+
+\subsection{Against external references}\label{sec:external}
+Beside the operator, we placed our numbers next to what other operators and the literature publish for
+the day-ahead error, always in the same definition (\code{docs/results/external\_benchmark.md}, \Hy{92},
+descriptive, no verdict). A reference enters only if its primary source was opened and the number read
+in it; values read from a rendered chart carry about $\pm0.2$ percentage points. Our side is the
+standard-metric table of \Hy{89}: NMAE and NRMSE in \% of the capacity in operation at the time (ANEEL
+SIGA as a step function; \code{config/plants.toml} for the plants), on the same rows as the two ONS
+products, development window, with curtailment in the target unless stated. \Cref{tab:external} lists the
+verified references.
+
+\begin{table}[tbp]
+\centering
+\caption{Verified external references for the day-ahead error beside our development-window numbers in
+the same definition. NMAE = mean absolute error over capacity; WAPE = absolute error over mean
+generation; rMAE = MAE over the MAE of persistence; pinball = mean over quantile levels. ``Chart'':
+read from a rendered chart ($\pm0.2$\,pp). Ranges are monthly values. Means of monthly values marked
+$^{c}$ were computed in \code{external\_benchmark.md}, not published by the source. Our values: \Hy{89},
+95\,\% block-bootstrap CI; 2017--18, 2010 and 2013 references predate the present NE fleet and
+curtailment.}\label{tab:external}
+\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{2.2cm}
+  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+Ref. & Source & Metric & Scope and published value & Ours, same definition \\
+\midrule
+R3 & ONS NT 151/2018 \citep{ons2018nt151} & NMAE, capacity of the time & NE wind, ONS D+1, half-hourly,
+  2017-01 to 2018-11: $\approx$3.9--6.5 (chart) & NE wind, monthly \hzExtMonthlyLo--\hzExtMonthlyHi{} (median \hzExtMonthlyMedian) \\
+R4 & CAISO \citep{caiso2020mppf} & NMAE & CAISO fleet, day-ahead; wind 2018 3.7--6.2, 2019 3.45--6.55,
+  mean $\approx$5.0$^{c}$ (chart); solar 2019 3.0--5.95, mean $\approx$4.2$^{c}$ & NE wind \hzExtNmaeEol;
+  NE solar \hzExtNmaeSolAll{} (all hours) or \hzExtNmaeSolDay{} (daylight) \\
+R10 & ERCOT \citep{ercot2016wind} & MAPE of installed capacity (normaliser inferred) & ERCOT, day-ahead
+  14:30, Jan--Oct 2016: 4.0--6.9 & NE wind \hzExtNmaeEol \\
+R9 & NESO metric 1C \citep{neso2025riio2} & NMAE, half-hours with a BOA excluded & GB BM wind,
+  $\sim$14--38\,h, half-hourly; 2023-24 4.08--7.23 (mean 5.63$^{c}$), 2024-25 3.60--5.19 (mean
+  4.34$^{c}$) & NE wind, hours without curtailment, \hzExtNmaeEolNoCut \\
+R2 & \citet{hodge2012wind} & $\sigma$ of the error / capacity & 2010--11: DE (26\,GW) 4.50, ES 5.14,
+  DK 5.34, SE 6.03, ERCOT 11.87 & NE wind $\approx$6.36 \\
+R5 & \citet{miettinen2017nordic} & MAE / capacity & Nordic regions 5.7, Nordic aggregate 2.5 (abstract
+  only) & NE wind \hzNmaeNeEol \\
+R1 & \citet{kazmi2022tso} & WAPE; rMAE vs.\ daily persistence & 16 ENTSO-E TSOs, 2017--21; wind DE 10.1,
+  ES 7.3, FR 11.5, DK 12.2, rMAE 0.14--0.36; solar DE 7.0, ES 8.4, IT 9.6 & WAPE wind 13.57, solar 16.65;
+  rMAE vs.\ 48\,h persistence 0.645 \\
+R8 & GEFCom2014 \citep{hong2016probabilistic} & pinball, 99 levels / capacity & 10 Australian wind farms,
+  1--24\,h, 2013: winner 0.0371$^{c}$ (3.7\,\%), benchmark 0.0867$^{c}$ (8.7\,\%) & Cacimbas 5.68\,\%,
+  Malhadinha 5.82\,\% \\
+R11 & \citet{koivisto2022mog} & MAE, RMSE / capacity & Belgian offshore fleet, 0.9\,GW, 15\,min,
+  2018--19: MAE 8.0, RMSE 11.8 & Cacimbas 15.98, Malhadinha 16.35 \\
+R6 & HEFTcom24 \citep{browell2025heftcom} & pinball, 9 levels, MWh per half hour & 3.6\,GW hybrid
+  portfolio, 2024: winner 22.18, strong reference 25.38 & not comparable in level \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Reading.} In NE wind our NMAE of \hzNmaeNeEol\,\% sits in the range the ONS itself reported in 2017--18,
+CAISO in 2018--19 and ERCOT in 2016, and at the level of a mean Nordic region. It is behind, and by how
+much is stated: behind today's \vprog{} in all \hzProgMonths{} months (\hzCiSeven{} in NMAE, +1.86\,pp
+in NRMSE; smallest monthly gap 0.15\,pp), behind the large European systems of 2010 on $\sigma$/capacity
+(about 6.4 against 4.5 in Germany), far behind the Nordic aggregate (2.5\,\%), and at the WAPE level of
+Denmark, Poland and Portugal rather than Spain or Germany. In the hours without curtailment, the closest
+match to the NESO definition, our 5.64\,\% equals the GB mean of 2023-24 (5.63\,\%) and is above that of
+2024-25 (4.34\,\%). In NE solar there is no conclusion against CAISO, whose slide does not say whether
+night hours count, and the WAPE is about double the European values. For the plants there is no verified
+external single-farm day-ahead reference; ONS itself errs by 16--19\,\% of capacity on the same two plants.
+
+\paragraph{The best development candidate against the schedule.} The strongest NE wind variant of version
+1.3, ACV of \Hy{111} (the regional points, the realised curtailment regime and the operator's plan of
+day D; \cref{sec:ledger}), narrows the gap without closing it. On the same rows its NMAE is 4.20\,\%
+against 4.35\,\% without the plan (\hzCiFiftyThree{}) and 3.61\,\% for \vprog{}
+(\hzCiEight{}). Split by curtailment, it ties \vprog{} in the hours without it (4.16\,\%
+against 4.40\,\%, \hzCiFiftyFour{}) and stays about one point behind in the curtailed hours
+(4.22\,\% against 3.24\,\%, \hzCiNine{}). The schedule is published about 7\,h after our
+issue; this is a development-window description of a candidate, not of the service. Two later rows go
+further on the same comparison: the blend of the Chronos C9 forecast and A of \Hy{129} has NMAE
+\hzHOneTwoNineNmae\,\% against \hzHOneTwoNineProg\,\%, and the fine-tuned C9 of \Hy{146} \hzHOneFortySixNmae\,\%,
+$+\hzHOneFortySixGap$\,pp\ci{\hzHOneFortySixGapLo}{+\hzHOneFortySixGapHi} behind \vprog{}, a tie; neither is served.
+
+\paragraph{What limits the comparison.} The horizons differ (ours 11--34\,h; GEFCom2014 1--24\,h from
+midnight; NESO about 14--38\,h), and so do the time steps (hourly here, half-hourly or 15\,min there). About
+70\,\% of NE wind hours are curtailed in our target, while NESO removes every half hour with a
+balancing-mechanism action. The NE persistence is strong (48-hour persistence already has an NMAE of
+7.88\,\%), so an rMAE does not transfer between climates, and the 37\,\% capacity factor makes the NE WAPE
+look smaller than the same NMAE would under a European factor. The NE capacity was about 2.5 times smaller
+in 2017--18, the European references are from 2010 and 2017--21, the GEFCom2014 solar normaliser is not
+declared, and the ERCOT normaliser is inferred from a neighbouring slide. Like everything in this section,
+our numbers are development-window numbers: they place the service, they do not grade it.
+
+\subsection{The night re-issue (H68): a product stopped before its verdict}\label{sec:results-night}
+Because the operator knows more by the evening, the night re-issue at 20:30 blends our 13:00 forecast P
+with \vprev{} (O) and \vprog{} (G), $C=w_P P+w_O O+w_G G$, with convex weights per series and per 6-hour
+target block chosen on a 15-point grid on 2025 and frozen (for NE wind, $(0.25,0,0.75)$ in three blocks
+and pure G in 12--17\,h). On 2026-01-01 to 2026-10-12, with 2025 weights, C improves on P by
+\hzCiTen{} in q50 RMSE and \hzCiEleven{} in full CRPS for NE wind, and by
+\hzCiTwelve{} and \hzCiThirteen{} for NE solar; it also beats G alone (RMSE
++3.39\,\% wind, +7.44\,\% solar). It does not pass at the plants (Cacimbas RMSE \hzCiFourteen{};
+Malhadinha \hzCiFiftyFive{}). Two caveats keep it off the site: the live copy and the
+consolidated ONS history overlapped only 2 days when the study ran, so the leakage from consolidated
+values was not measured, and these numbers have no verdict power. Its emission was stopped on \hzNightStopDate{} by
+abandonment rule~1: \hzNightMissing{} of \hzNightWindow{} days without a valid re-issue (\hzNightMissingPct\,\%, all
+infrastructure failures), at $n=\hzNightN<\hzMinDays$ and without a verdict; the logs stay, and a new
+registration (H68b) comes only after those failures are fixed.
+
+\paragraph{The same information time.} Our 13:00 issue comes 3 to 7\,h before \vprog{}, so the comparison
+of \cref{sec:ons} is not a comparison at equal information. The night re-issue, at 20:30 and after
+\vprog{}, is. \Cref{tab:samehour} compares it with \vprog{} on the 2026 issue days only, which lie
+outside the choice of its weights (NMAE in \% of capacity at the time, solar in daylight hours, 95\,\%
+block-bootstrap CI over 7-day blocks of issue days; \code{scripts/experiments/night\_vs\_ons.py}). Over all
+hours the night re-issue errs less than the schedule in both series, wind $-0.13$\,pp and solar
+$-0.36$\,pp with intervals below zero; the advantage comes from the curtailed hours, and in the hours
+without curtailment the two tie. Because C contains \vprev{} and \vprog{} themselves, this measures the
+blended product, not a weather model better than the operator's; it is descriptive, and the night product
+was stopped before any prospective verdict (\cref{sec:results-night}).
+
+\begin{table}[tbp]
+\centering
+\caption{The same information time: NMAE (\% of capacity) of the 13:00 issue P, the 20:30 night re-issue
+C and \vprog{}, on the 2026 issue days (outside the choice of C's weights), with the difference C $-$
+\vprog{} in percentage points and its 95\,\% block CI. Solar: daylight hours. Descriptive.}\label{tab:samehour}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l r r r r c@{}}
+\toprule
+Series & Hours & $n$ (h) & 13:00 P & Night C & \vprog{} & C $-$ \vprog{} (pp) \\
+\midrule
+{\color{wind}\textbf{NE wind}}   & all          & \hzSameEolAll \\
+                                 & no cut       & \hzSameEolNoCut \\
+                                 & curtailed    & \hzSameEolCut \\
+{\color{solar}\textbf{NE solar}} & all          & \hzSameSolAll \\
+                                 & no cut       & \hzSameSolNoCut \\
+                                 & curtailed    & \hzSameSolCut \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The first prospective days}\label{sec:prospective}
+By the issue of \hzLiveLastIssue{}, \hzLiveIssues{} locked issues had been scored on the served band
+of the live scoreboard: the 80\,\% interval covered \hzLiveCovSol{} of daylight hours in NE
+solar and \hzLiveCovEol{} in NE wind, and \hzLiveCovCacimbas{} at Cacimbas and \hzLiveCovMalhadinha{} at
+Malhadinha (\hzLivePlantDays{} days), against \hzCovDevLo--\hzCovDevHi{} in the backtest; from \hzServedSince{}
+the NE wind row pools two recipes. None of this is significant, and none of it is read before
+\hzMinDays{} days. The NE solar coverage of 0.519 over the first four live issues (27 of 52
+daylight hours) was diagnosed as a persistent-error episode, three sunny days with realised output
+8--15\,\% above the median, rather than a code defect: 1.1\,\% of 4-day windows in the backtest reach 0.519
+or lower (\Hy{64}, \Hy{70}).
+
+\paragraph{The served band and its first 9--10 days.} The evaluation report now scores the prospective holdout on
+the interval that was \emph{served}, the q10 and q90 written in each locked file, with the dense quantile
+grid re-aligned to it, instead of a band replayed today (\code{scripts/eval\_report.py}, commit
+\code{a04a275}; development rows are unchanged). A replay can move the band because a refit rewrites the
+calibration seed and the operator revises the realised values; the replay is kept only as a reproduction
+check. On 2026-10-24, after 9--10 days on the served band, the 80\,\% interval had covered 0.632 of daylight hours in NE solar (9 days),
+0.759 in NE wind (9), 0.725 at Cacimbas (10) and 0.838 at Malhadinha (10), against \hzCovDevLo--\hzCovDevHi{} in the
+backtest; the replayed band had given 0.641, 0.755, 0.742 and 0.804. Nine or ten days are not significant.
+The post-hoc diagnosis \Hy{112} (descriptive, no verdict) found no code or data defect (replaying from
+the snapshots reproduces the served band, 0\,MW in the NE over 7 issues) and no relevant train/serve skew
+(swapping the live NWP for the previous-runs archive the training reads moves the median by 15\,MW in solar
+and 136\,MW in wind on average, and coverage by at most 2 of 120 hours). The cause it points to is the
+day-to-day swing of ONS curtailment: in solar the potential stayed 14--37\,\% above the median on every
+day, while the targets of 17 and 18~October had 47\,\% and 62\,\% of it cut. This corrects the reading of
+\Hy{70}: the low target of 17~October was curtailment, not unforecast cloud. In the backtest 1.6\,\% of
+9-day windows reach the solar value (3 episodes in 21 months), 26.5\,\% the wind value and 15.9\,\% the
+Cacimbas value.

@@ -1,0 +1,1432 @@
+{
+ "schema": "wind_events/1",
+ "issue_date": "2026-11-22",
+ "emitido_em": "2026-11-22T16:51:20.169954+00:00",
+ "retroativo": false,
+ "fuso": "UTC-3",
+ "criterio": "Rampa real: a geração varia mais que o limite da usina (uma parte da capacidade) em até 3 horas. O aviso é emitido quando a previsão mediana passa uma fração desse limite; a fração foi escolhida com dados de outubro a dezembro de 2024, nunca com o teste (a partir de 01/01/2025). Por prazo, o aviso só é confiável se houver pelo menos 20 dias com rampa real no teste, se ele superar o acaso e se superar a melhor regra simples (repetir o dia anterior, seguir o padrão histórico do mês ou avisar todos os dias). Senão, é apenas informativo.",
+ "criterio_tecnico": "Rampa real: variação da geração maior que rampa_pct da capacidade em até 3 h. Alerta: q50 prevista passa razao x rampa_pct (razão escolhida na validação 2024-10..12, nunca no teste >= 2025-01-01). Acionável por prazo só com >= 20 dias de evento real, intervalo de 95 % do PSS > 0 e intervalo de 95 % de (CSI - CSI da melhor referência simples) > 0; senão informativo.",
+ "plants": {
+  "cacimbas": {
+   "nome": "Complexo Bons Ventos da Serra - Cacimbas 2,3,4,5,7",
+   "capacidade_mw": 86.1,
+   "limiares": {
+    "vento_forte_ms": 20.0,
+    "desligamento_ms": 25.0,
+    "rampa_real_pct_capacidade": 60.0,
+    "rampa_alerta_mw": 31.0,
+    "rampa_janela_h": 3
+   },
+   "leads_com_previsao": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "eventos": [
+    {
+     "tipo": "rampa_subida",
+     "inicio": "2026-11-23T16:00-03:00",
+     "fim": "2026-11-23T20:00-03:00",
+     "lead_days": 1,
+     "data_alvo": "2026-11-23",
+     "magnitude": 35.3,
+     "unidade": "MW",
+     "confianca": "informativo",
+     "nota": "Informativo. No teste com dados passados, o aviso acertou 19 % das altas reais e 77 % dos avisos não se confirmaram; não é melhor que o acaso. Não use para decidir."
+    },
+    {
+     "tipo": "rampa_subida",
+     "inicio": "2026-11-25T17:00-03:00",
+     "fim": "2026-11-25T20:00-03:00",
+     "lead_days": 3,
+     "data_alvo": "2026-11-25",
+     "magnitude": 34.6,
+     "unidade": "MW",
+     "confianca": "informativo",
+     "nota": "Informativo. No teste com dados passados, o aviso acertou 14 % das altas reais e 76 % dos avisos não se confirmaram; não é melhor que o acaso. Não use para decidir."
+    }
+   ],
+   "backtest": {
+    "rampa_descida": {
+     "leads": {
+      "1": {
+       "n_dias": 649,
+       "n_dias_evento": 137,
+       "n_dias_alerta": 164,
+       "pod": 0.43795620437956206,
+       "far": 0.6341463414634146,
+       "csi": 0.24896265560165975,
+       "pss": 0.23483120437956206,
+       "base": 0.2110939907550077,
+       "pss_ic95": [
+        0.1421392538852988,
+        0.3268680958426071
+       ],
+       "csi_menos_ref_ic95": [
+        -0.024730922025129352,
+        0.07449274155594085
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.21897810218978103,
+         "far": 0.7777777777777778,
+         "csi": 0.12396694214876033,
+         "pss": 0.013899977189781032,
+         "base": 0.2110939907550077
+        },
+        "climatologia": {
+         "pod": 0.5182481751824818,
+         "far": 0.7215686274509804,
+         "csi": 0.22118380062305296,
+         "pss": 0.15887317518248179,
+         "base": 0.2110939907550077
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.7889060092449923,
+         "csi": 0.2110939907550077,
+         "pss": 0.0,
+         "base": 0.2110939907550077
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.8833333333333333,
+       "texto": "O aviso acertou 44 % das quedas reais e 63 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,23; intervalo de 95 %: 0,14 a 0,33. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,02 a 0,07."
+      },
+      "2": {
+       "n_dias": 646,
+       "n_dias_evento": 137,
+       "n_dias_alerta": 147,
+       "pod": 0.36496350364963503,
+       "far": 0.6598639455782312,
+       "csi": 0.21367521367521367,
+       "pss": 0.17439375905238552,
+       "base": 0.21207430340557276,
+       "pss_ic95": [
+        0.08861587155639779,
+        0.262846422046839
+       ],
+       "csi_menos_ref_ic95": [
+        -0.05679969409883881,
+        0.04276854429314674
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.2773722627737226,
+         "far": 0.7185185185185186,
+         "csi": 0.1623931623931624,
+         "pss": 0.08680251817647311,
+         "base": 0.21207430340557276
+        },
+        "climatologia": {
+         "pod": 0.5182481751824818,
+         "far": 0.7215686274509804,
+         "csi": 0.22118380062305296,
+         "pss": 0.1567550514103796,
+         "base": 0.21207430340557276
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.7879256965944272,
+         "csi": 0.21207430340557276,
+         "pss": 0.0,
+         "base": 0.21207430340557276
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.9,
+       "texto": "O aviso acertou 36 % das quedas reais e 66 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,17; intervalo de 95 %: 0,09 a 0,26. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,06 a 0,04."
+      },
+      "3": {
+       "n_dias": 646,
+       "n_dias_evento": 137,
+       "n_dias_alerta": 154,
+       "pod": 0.35766423357664234,
+       "far": 0.6818181818181818,
+       "csi": 0.2024793388429752,
+       "pss": 0.15137739664147534,
+       "base": 0.21207430340557276,
+       "pss_ic95": [
+        0.05589363831513903,
+        0.24468153930908287
+       ],
+       "csi_menos_ref_ic95": [
+        -0.07072989931400833,
+        0.03574864536385271
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.25547445255474455,
+         "far": 0.7407407407407407,
+         "csi": 0.14767932489451477,
+         "pss": 0.05901079833077599,
+         "base": 0.21207430340557276
+        },
+        "climatologia": {
+         "pod": 0.5182481751824818,
+         "far": 0.7215686274509804,
+         "csi": 0.22118380062305296,
+         "pss": 0.1567550514103796,
+         "base": 0.21207430340557276
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.7879256965944272,
+         "csi": 0.21207430340557276,
+         "pss": 0.0,
+         "base": 0.21207430340557276
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.8979591836734694,
+       "texto": "O aviso acertou 36 % das quedas reais e 68 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,15; intervalo de 95 %: 0,06 a 0,24. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,07 a 0,04."
+      },
+      "4": {
+       "n_dias": 644,
+       "n_dias_evento": 137,
+       "n_dias_alerta": 131,
+       "pod": 0.35766423357664234,
+       "far": 0.6259541984732825,
+       "csi": 0.2237442922374429,
+       "pss": 0.1959285333794037,
+       "base": 0.2127329192546584,
+       "pss_ic95": [
+        0.10391066117216399,
+        0.2760804148885227
+       ],
+       "csi_menos_ref_ic95": [
+        -0.04647797881877612,
+        0.04700903644082055
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.27007299270072993,
+         "far": 0.725925925925926,
+         "csi": 0.1574468085106383,
+         "pss": 0.07677910709915203,
+         "base": 0.2127329192546584
+        },
+        "climatologia": {
+         "pod": 0.5182481751824818,
+         "far": 0.7215686274509804,
+         "csi": 0.22118380062305296,
+         "pss": 0.15532904303258038,
+         "base": 0.2127329192546584
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.7872670807453416,
+         "csi": 0.2127329192546584,
+         "pss": 0.0,
+         "base": 0.2127329192546584
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.9183673469387755,
+       "texto": "O aviso acertou 36 % das quedas reais e 63 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,20; intervalo de 95 %: 0,10 a 0,28. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,05 a 0,05."
+      },
+      "5": {
+       "n_dias": 644,
+       "n_dias_evento": 137,
+       "n_dias_alerta": 133,
+       "pod": 0.35766423357664234,
+       "far": 0.631578947368421,
+       "csi": 0.22171945701357465,
+       "pss": 0.19198376020386126,
+       "base": 0.2127329192546584,
+       "pss_ic95": [
+        0.10245513422300391,
+        0.274697598736011
+       ],
+       "csi_menos_ref_ic95": [
+        -0.05538119573030565,
+        0.047681462167970916
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.23357664233576642,
+         "far": 0.762962962962963,
+         "csi": 0.13333333333333333,
+         "pss": 0.03042082379533248,
+         "base": 0.2127329192546584
+        },
+        "climatologia": {
+         "pod": 0.5182481751824818,
+         "far": 0.7215686274509804,
+         "csi": 0.22118380062305296,
+         "pss": 0.15532904303258038,
+         "base": 0.2127329192546584
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.7872670807453416,
+         "csi": 0.2127329192546584,
+         "pss": 0.0,
+         "base": 0.2127329192546584
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.8571428571428571,
+       "texto": "O aviso acertou 36 % das quedas reais e 63 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,19; intervalo de 95 %: 0,10 a 0,27. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,06 a 0,05."
+      },
+      "6": {
+       "n_dias": 642,
+       "n_dias_evento": 137,
+       "n_dias_alerta": 152,
+       "pod": 0.3795620437956204,
+       "far": 0.6578947368421053,
+       "csi": 0.21940928270042195,
+       "pss": 0.1815422418154224,
+       "base": 0.21339563862928349,
+       "pss_ic95": [
+        0.08681976440852188,
+        0.27481714766333504
+       ],
+       "csi_menos_ref_ic95": [
+        -0.057125180663939575,
+        0.054208541432741036
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.2846715328467153,
+         "far": 0.7111111111111111,
+         "csi": 0.16738197424892703,
+         "pss": 0.09457252294572521,
+         "base": 0.21339563862928349
+        },
+        "climatologia": {
+         "pod": 0.5182481751824818,
+         "far": 0.7215686274509804,
+         "csi": 0.22118380062305296,
+         "pss": 0.15389173953891744,
+         "base": 0.21339563862928349
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.7866043613707165,
+         "csi": 0.21339563862928349,
+         "pss": 0.0,
+         "base": 0.21339563862928349
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.9038461538461539,
+       "texto": "O aviso acertou 38 % das quedas reais e 66 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,18; intervalo de 95 %: 0,09 a 0,27. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,06 a 0,05."
+      }
+     },
+     "veredito": "informativo",
+     "leads_acionaveis": []
+    },
+    "rampa_subida": {
+     "leads": {
+      "1": {
+       "n_dias": 649,
+       "n_dias_evento": 118,
+       "n_dias_alerta": 97,
+       "pod": 0.1864406779661017,
+       "far": 0.7731958762886598,
+       "csi": 0.11398963730569948,
+       "pss": 0.04519774011299435,
+       "base": 0.18181818181818182,
+       "pss_ic95": [
+        -0.018716821364598603,
+        0.12558037986381876
+       ],
+       "csi_menos_ref_ic95": [
+        -0.15231287835620927,
+        -0.03903435272940367
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.17796610169491525,
+         "far": 0.8220338983050848,
+         "csi": 0.09767441860465116,
+         "pss": -0.004708097928436905,
+         "base": 0.18181818181818182
+        },
+        "climatologia": {
+         "pod": 0.6186440677966102,
+         "far": 0.7574750830564784,
+         "csi": 0.21098265895953758,
+         "pss": 0.18926553672316387,
+         "base": 0.18181818181818182
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.8181818181818182,
+         "csi": 0.18181818181818182,
+         "pss": 0.0,
+         "base": 0.18181818181818182
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera o acaso (IC95% do PSS inclui 0)",
+       "acerto_horario": 0.7272727272727273,
+       "texto": "O aviso acertou 19 % das altas reais e 77 % dos avisos não se confirmaram; não é melhor que o acaso.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,05; intervalo de 95 %: -0,02 a 0,13. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,15 a -0,04."
+      },
+      "2": {
+       "n_dias": 646,
+       "n_dias_evento": 117,
+       "n_dias_alerta": 95,
+       "pod": 0.1623931623931624,
+       "far": 0.8,
+       "csi": 0.09844559585492228,
+       "pss": 0.018725865606772973,
+       "base": 0.18111455108359134,
+       "pss_ic95": [
+        -0.058347995858624206,
+        0.08794020050612589
+       ],
+       "csi_menos_ref_ic95": [
+        -0.18367148747415302,
+        -0.05991608965371901
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.21367521367521367,
+         "far": 0.788135593220339,
+         "csi": 0.11904761904761904,
+         "pss": 0.03787181102871082,
+         "base": 0.18111455108359134
+        },
+        "climatologia": {
+         "pod": 0.6239316239316239,
+         "far": 0.7574750830564784,
+         "csi": 0.21159420289855072,
+         "pss": 0.19292973357245569,
+         "base": 0.18111455108359134
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.8188854489164087,
+         "csi": 0.18111455108359134,
+         "pss": 0.0,
+         "base": 0.18111455108359134
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera o acaso (IC95% do PSS inclui 0)",
+       "acerto_horario": 0.8421052631578947,
+       "texto": "O aviso acertou 16 % das altas reais e 80 % dos avisos não se confirmaram; não é melhor que o acaso.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,02; intervalo de 95 %: -0,06 a 0,09. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,18 a -0,06."
+      },
+      "3": {
+       "n_dias": 646,
+       "n_dias_evento": 116,
+       "n_dias_alerta": 68,
+       "pod": 0.13793103448275862,
+       "far": 0.7647058823529411,
+       "csi": 0.09523809523809523,
+       "pss": 0.0398178269355888,
+       "base": 0.17956656346749225,
+       "pss_ic95": [
+        -0.01792622342233638,
+        0.11379120058773344
+       ],
+       "csi_menos_ref_ic95": [
+        -0.17394861414615337,
+        -0.05940843864031105
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.20689655172413793,
+         "far": 0.7966101694915254,
+         "csi": 0.11428571428571428,
+         "pss": 0.029538061158100204,
+         "base": 0.17956656346749225
+        },
+        "climatologia": {
+         "pod": 0.6293103448275862,
+         "far": 0.7574750830564784,
+         "csi": 0.21220930232558138,
+         "pss": 0.19912166558230315,
+         "base": 0.17956656346749225
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.8204334365325078,
+         "csi": 0.17956656346749225,
+         "pss": 0.0,
+         "base": 0.17956656346749225
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera o acaso (IC95% do PSS inclui 0)",
+       "acerto_horario": 0.8125,
+       "texto": "O aviso acertou 14 % das altas reais e 76 % dos avisos não se confirmaram; não é melhor que o acaso.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,04; intervalo de 95 %: -0,02 a 0,11. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,17 a -0,06."
+      },
+      "4": {
+       "n_dias": 644,
+       "n_dias_evento": 116,
+       "n_dias_alerta": 36,
+       "pod": 0.08620689655172414,
+       "far": 0.7222222222222222,
+       "csi": 0.07042253521126761,
+       "pss": 0.0369644723092999,
+       "base": 0.18012422360248448,
+       "pss_ic95": [
+        -0.01021189472977517,
+        0.09039782958801114
+       ],
+       "csi_menos_ref_ic95": [
+        -0.20920126163032607,
+        -0.07555053369680739
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.25862068965517243,
+         "far": 0.7457627118644068,
+         "csi": 0.14705882352941177,
+         "pss": 0.09195402298850577,
+         "base": 0.18012422360248448
+        },
+        "climatologia": {
+         "pod": 0.6293103448275862,
+         "far": 0.7574750830564784,
+         "csi": 0.21220930232558138,
+         "pss": 0.19749216300940436,
+         "base": 0.18012422360248448
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.8198757763975155,
+         "csi": 0.18012422360248448,
+         "pss": 0.0,
+         "base": 0.18012422360248448
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera o acaso (IC95% do PSS inclui 0)",
+       "acerto_horario": 0.8,
+       "texto": "O aviso acertou 9 % das altas reais e 72 % dos avisos não se confirmaram; não é melhor que o acaso.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,04; intervalo de 95 %: -0,01 a 0,09. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,21 a -0,08."
+      },
+      "5": {
+       "n_dias": 644,
+       "n_dias_evento": 116,
+       "n_dias_alerta": 36,
+       "pod": 0.07758620689655173,
+       "far": 0.75,
+       "csi": 0.06293706293706294,
+       "pss": 0.026449843260188087,
+       "base": 0.18012422360248448,
+       "pss_ic95": [
+        -0.017466749562494235,
+        0.06556016807197665
+       ],
+       "csi_menos_ref_ic95": [
+        -0.21390871760193514,
+        -0.09841559494844168
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.25862068965517243,
+         "far": 0.7435897435897436,
+         "csi": 0.1477832512315271,
+         "pss": 0.09384796238244517,
+         "base": 0.18012422360248448
+        },
+        "climatologia": {
+         "pod": 0.6293103448275862,
+         "far": 0.7574750830564784,
+         "csi": 0.21220930232558138,
+         "pss": 0.19749216300940436,
+         "base": 0.18012422360248448
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.8198757763975155,
+         "csi": 0.18012422360248448,
+         "pss": 0.0,
+         "base": 0.18012422360248448
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera o acaso (IC95% do PSS inclui 0)",
+       "acerto_horario": 1.0,
+       "texto": "O aviso acertou 8 % das altas reais e 75 % dos avisos não se confirmaram; não é melhor que o acaso.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,03; intervalo de 95 %: -0,02 a 0,07. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,21 a -0,10."
+      },
+      "6": {
+       "n_dias": 642,
+       "n_dias_evento": 115,
+       "n_dias_alerta": 31,
+       "pod": 0.06086956521739131,
+       "far": 0.7741935483870968,
+       "csi": 0.050359712230215826,
+       "pss": 0.015328768253444439,
+       "base": 0.1791277258566978,
+       "pss_ic95": [
+        -0.026000626120642856,
+        0.06170809765078586
+       ],
+       "csi_menos_ref_ic95": [
+        -0.21716141787571563,
+        -0.10887100395266718
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.22608695652173913,
+         "far": 0.7758620689655172,
+         "csi": 0.12682926829268293,
+         "pss": 0.05530896790693837,
+         "base": 0.1791277258566978
+        },
+        "climatologia": {
+         "pod": 0.6347826086956522,
+         "far": 0.7574750830564784,
+         "csi": 0.21282798833819241,
+         "pss": 0.20214503753815694,
+         "base": 0.1791277258566978
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.8208722741433022,
+         "csi": 0.1791277258566978,
+         "pss": 0.0,
+         "base": 0.1791277258566978
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera o acaso (IC95% do PSS inclui 0)",
+       "acerto_horario": 0.42857142857142855,
+       "texto": "O aviso acertou 6 % das altas reais e 77 % dos avisos não se confirmaram; não é melhor que o acaso.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,02; intervalo de 95 %: -0,03 a 0,06. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,22 a -0,11."
+      }
+     },
+     "veredito": "informativo",
+     "leads_acionaveis": []
+    },
+    "vento_forte": {
+     "limiar_ms": 20.0,
+     "horas": 0,
+     "dias": 0,
+     "max_ms_historico": 14.916666666666668,
+     "fc_medio_no_evento": null,
+     "veredito": "informativo",
+     "motivo": "limiar nunca atingido no NWP 2024-26"
+    },
+    "risco_desligamento": {
+     "limiar_ms": 25.0,
+     "horas": 0,
+     "dias": 0,
+     "max_ms_historico": 14.916666666666668,
+     "fc_medio_no_evento": null,
+     "veredito": "informativo",
+     "motivo": "limiar nunca atingido no NWP 2024-26"
+    },
+    "diagnostico_vento": {
+     "diagnostico": [
+      {
+       "nivel_ms": 8,
+       "horas": 5021,
+       "fc_medio": 0.5847922257297515,
+       "p_queda_3h": 0.03784106751643099
+      },
+      {
+       "nivel_ms": 10,
+       "horas": 1633,
+       "fc_medio": 0.6462339217347209,
+       "p_queda_3h": 0.05572565829761176
+      },
+      {
+       "nivel_ms": 12,
+       "horas": 356,
+       "fc_medio": 0.6353183194352009,
+       "p_queda_3h": 0.07865168539325842
+      },
+      {
+       "nivel_ms": 13,
+       "horas": 104,
+       "fc_medio": 0.5872605088001429,
+       "p_queda_3h": 0.0673076923076923
+      },
+      {
+       "nivel_ms": 14,
+       "horas": 14,
+       "fc_medio": 0.5662423261987722,
+       "p_queda_3h": 0.07142857142857142
+      }
+     ],
+     "fc_medio_ref_10_12ms": 0.6492769557352136,
+     "max_ms_historico": 14.916666666666668,
+     "desde": "2024-10-02",
+     "ate": "2026-10-12",
+     "taxa_base_queda_3h": 0.01720647773279352
+    },
+    "limiares": {
+     "vento_forte_ms": 20.0,
+     "desligamento_ms": 25.0,
+     "rampa_pct": 0.6
+    }
+   }
+  },
+  "malhadinha": {
+   "nome": "Complexo Bons Ventos da Serra - Malhadinha 1",
+   "capacidade_mw": 23.1,
+   "limiares": {
+    "vento_forte_ms": 20.0,
+    "desligamento_ms": 25.0,
+    "rampa_real_pct_capacidade": 60.0,
+    "rampa_alerta_mw": 8.3,
+    "rampa_janela_h": 3
+   },
+   "leads_com_previsao": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "eventos": [
+    {
+     "tipo": "rampa_subida",
+     "inicio": "2026-11-23T16:00-03:00",
+     "fim": "2026-11-23T20:00-03:00",
+     "lead_days": 1,
+     "data_alvo": "2026-11-23",
+     "magnitude": 11.6,
+     "unidade": "MW",
+     "confianca": "informativo",
+     "nota": "Informativo. No teste com dados passados, o aviso acertou 37 % das altas reais e 73 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês. Não use para decidir."
+    },
+    {
+     "tipo": "rampa_subida",
+     "inicio": "2026-11-24T16:00-03:00",
+     "fim": "2026-11-24T20:00-03:00",
+     "lead_days": 2,
+     "data_alvo": "2026-11-24",
+     "magnitude": 10.7,
+     "unidade": "MW",
+     "confianca": "informativo",
+     "nota": "Informativo. No teste com dados passados, o aviso acertou 39 % das altas reais e 70 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês. Não use para decidir."
+    },
+    {
+     "tipo": "rampa_subida",
+     "inicio": "2026-11-25T16:00-03:00",
+     "fim": "2026-11-25T20:00-03:00",
+     "lead_days": 3,
+     "data_alvo": "2026-11-25",
+     "magnitude": 9.6,
+     "unidade": "MW",
+     "confianca": "informativo",
+     "nota": "Informativo. No teste com dados passados, o aviso acertou 43 % das altas reais e 70 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês. Não use para decidir."
+    },
+    {
+     "tipo": "rampa_subida",
+     "inicio": "2026-11-26T17:00-03:00",
+     "fim": "2026-11-26T21:00-03:00",
+     "lead_days": 4,
+     "data_alvo": "2026-11-26",
+     "magnitude": 11.1,
+     "unidade": "MW",
+     "confianca": "informativo",
+     "nota": "Informativo. No teste com dados passados, o aviso acertou 36 % das altas reais e 71 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês. Não use para decidir."
+    },
+    {
+     "tipo": "rampa_subida",
+     "inicio": "2026-11-27T14:00-03:00",
+     "fim": "2026-11-27T17:00-03:00",
+     "lead_days": 5,
+     "data_alvo": "2026-11-27",
+     "magnitude": 8.4,
+     "unidade": "MW",
+     "confianca": "informativo",
+     "nota": "Informativo. No teste com dados passados, o aviso acertou 41 % das altas reais e 66 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês. Não use para decidir."
+    },
+    {
+     "tipo": "rampa_descida",
+     "inicio": "2026-11-28T06:00-03:00",
+     "fim": "2026-11-28T09:00-03:00",
+     "lead_days": 6,
+     "data_alvo": "2026-11-28",
+     "magnitude": 8.5,
+     "unidade": "MW",
+     "confianca": "informativo",
+     "nota": "Informativo. No teste com dados passados, o aviso acertou 52 % das quedas reais e 44 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês. Não use para decidir."
+    },
+    {
+     "tipo": "rampa_subida",
+     "inicio": "2026-11-28T16:00-03:00",
+     "fim": "2026-11-28T20:00-03:00",
+     "lead_days": 6,
+     "data_alvo": "2026-11-28",
+     "magnitude": 9.4,
+     "unidade": "MW",
+     "confianca": "informativo",
+     "nota": "Informativo. No teste com dados passados, o aviso acertou 31 % das altas reais e 69 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês. Não use para decidir."
+    }
+   ],
+   "backtest": {
+    "rampa_descida": {
+     "leads": {
+      "1": {
+       "n_dias": 649,
+       "n_dias_evento": 214,
+       "n_dias_alerta": 209,
+       "pod": 0.5514018691588785,
+       "far": 0.4354066985645933,
+       "csi": 0.38688524590163936,
+       "pss": 0.34220646686002787,
+       "base": 0.32973805855161786,
+       "pss_ic95": [
+        0.21493137685811523,
+        0.46280263003947214
+       ],
+       "csi_menos_ref_ic95": [
+        -0.1347667534106618,
+        0.005224399326754487
+       ],
+       "melhor_referencia": "persistencia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.616822429906542,
+         "far": 0.37735849056603776,
+         "csi": 0.4489795918367347,
+         "pss": 0.4329143839295305,
+         "base": 0.32973805855161786
+        },
+        "climatologia": {
+         "pod": 0.5233644859813084,
+         "far": 0.4256410256410256,
+         "csi": 0.3771043771043771,
+         "pss": 0.3325598882801589,
+         "base": 0.32973805855161786
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.6702619414483821,
+         "csi": 0.32973805855161786,
+         "pss": 0.0,
+         "base": 0.32973805855161786
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (persistencia)",
+       "acerto_horario": 0.923728813559322,
+       "texto": "O aviso acertou 55 % das quedas reais e 44 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que repetir o dia anterior.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,34; intervalo de 95 %: 0,21 a 0,46. CSI do modelo menos o da melhor referência simples (persistencia), intervalo de 95 %: -0,13 a 0,01."
+      },
+      "2": {
+       "n_dias": 646,
+       "n_dias_evento": 213,
+       "n_dias_alerta": 184,
+       "pod": 0.5117370892018779,
+       "far": 0.4076086956521739,
+       "csi": 0.3784722222222222,
+       "pss": 0.33852692753906033,
+       "base": 0.32972136222910214,
+       "pss_ic95": [
+        0.20987851366825255,
+        0.44230286947326397
+       ],
+       "csi_menos_ref_ic95": [
+        -0.06370438725388904,
+        0.0685924467475282
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.539906103286385,
+         "far": 0.4549763033175355,
+         "csi": 0.37216828478964403,
+         "pss": 0.31819709635797855,
+         "base": 0.32972136222910214
+        },
+        "climatologia": {
+         "pod": 0.5258215962441315,
+         "far": 0.4256410256410256,
+         "csi": 0.3783783783783784,
+         "pss": 0.3341356840039468,
+         "base": 0.32972136222910214
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.6702786377708978,
+         "csi": 0.32972136222910214,
+         "pss": 0.0,
+         "base": 0.32972136222910214
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.9724770642201835,
+       "texto": "O aviso acertou 51 % das quedas reais e 41 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,34; intervalo de 95 %: 0,21 a 0,44. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,06 a 0,07."
+      },
+      "3": {
+       "n_dias": 646,
+       "n_dias_evento": 213,
+       "n_dias_alerta": 200,
+       "pod": 0.5352112676056338,
+       "far": 0.43,
+       "csi": 0.38127090301003347,
+       "pss": 0.3365969488989363,
+       "base": 0.32972136222910214,
+       "pss_ic95": [
+        0.21965052353590583,
+        0.44294767838271226
+       ],
+       "csi_menos_ref_ic95": [
+        -0.0884313872027509,
+        0.04785866363791035
+       ],
+       "melhor_referencia": "persistencia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.568075117370892,
+         "far": 0.4265402843601896,
+         "csi": 0.39933993399339934,
+         "pss": 0.36022292337551093,
+         "base": 0.32972136222910214
+        },
+        "climatologia": {
+         "pod": 0.5258215962441315,
+         "far": 0.4256410256410256,
+         "csi": 0.3783783783783784,
+         "pss": 0.3341356840039468,
+         "base": 0.32972136222910214
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.6702786377708978,
+         "csi": 0.32972136222910214,
+         "pss": 0.0,
+         "base": 0.32972136222910214
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (persistencia)",
+       "acerto_horario": 0.9210526315789473,
+       "texto": "O aviso acertou 54 % das quedas reais e 43 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que repetir o dia anterior.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,34; intervalo de 95 %: 0,22 a 0,44. CSI do modelo menos o da melhor referência simples (persistencia), intervalo de 95 %: -0,09 a 0,05."
+      },
+      "4": {
+       "n_dias": 644,
+       "n_dias_evento": 213,
+       "n_dias_alerta": 222,
+       "pod": 0.5727699530516432,
+       "far": 0.45045045045045046,
+       "csi": 0.38977635782747605,
+       "pss": 0.34075139156672446,
+       "base": 0.3307453416149068,
+       "pss_ic95": [
+        0.20833653998228283,
+        0.45344621874124774
+       ],
+       "csi_menos_ref_ic95": [
+        -0.06110633333032969,
+        0.0889100968054129
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.5352112676056338,
+         "far": 0.4597156398104265,
+         "csi": 0.36774193548387096,
+         "pss": 0.3101532629652625,
+         "base": 0.3307453416149068
+        },
+        "climatologia": {
+         "pod": 0.5258215962441315,
+         "far": 0.4256410256410256,
+         "csi": 0.3783783783783784,
+         "pss": 0.3332461902116489,
+         "base": 0.3307453416149068
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.6692546583850931,
+         "csi": 0.3307453416149068,
+         "pss": 0.0,
+         "base": 0.3307453416149068
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.9344262295081968,
+       "texto": "O aviso acertou 57 % das quedas reais e 45 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,34; intervalo de 95 %: 0,21 a 0,45. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,06 a 0,09."
+      },
+      "5": {
+       "n_dias": 644,
+       "n_dias_evento": 213,
+       "n_dias_alerta": 220,
+       "pod": 0.5305164319248826,
+       "far": 0.4863636363636364,
+       "csi": 0.353125,
+       "pss": 0.28225657113601954,
+       "base": 0.3307453416149068,
+       "pss_ic95": [
+        0.14281851509650093,
+        0.40577929263776763
+       ],
+       "csi_menos_ref_ic95": [
+        -0.1204918005308633,
+        0.03794182848247424
+       ],
+       "melhor_referencia": "persistencia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.5586854460093896,
+         "far": 0.43601895734597157,
+         "csi": 0.3901639344262295,
+         "pss": 0.34522836944326435,
+         "base": 0.3307453416149068
+        },
+        "climatologia": {
+         "pod": 0.5258215962441315,
+         "far": 0.4256410256410256,
+         "csi": 0.3783783783783784,
+         "pss": 0.3332461902116489,
+         "base": 0.3307453416149068
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.6692546583850931,
+         "csi": 0.3307453416149068,
+         "pss": 0.0,
+         "base": 0.3307453416149068
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (persistencia)",
+       "acerto_horario": 0.9734513274336283,
+       "texto": "O aviso acertou 53 % das quedas reais e 49 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que repetir o dia anterior.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,28; intervalo de 95 %: 0,14 a 0,41. CSI do modelo menos o da melhor referência simples (persistencia), intervalo de 95 %: -0,12 a 0,04."
+      },
+      "6": {
+       "n_dias": 642,
+       "n_dias_evento": 213,
+       "n_dias_alerta": 199,
+       "pod": 0.5211267605633803,
+       "far": 0.44221105527638194,
+       "csi": 0.3687707641196013,
+       "pss": 0.31599855543517513,
+       "base": 0.3317757009345794,
+       "pss_ic95": [
+        0.17658624587873825,
+        0.425778671184635
+       ],
+       "csi_menos_ref_ic95": [
+        -0.0727405927405927,
+        0.057105804146093106
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.5164319248826291,
+         "far": 0.4786729857819905,
+         "csi": 0.3503184713375796,
+         "pss": 0.28100068945139367,
+         "base": 0.3317757009345794
+        },
+        "climatologia": {
+         "pod": 0.5258215962441315,
+         "far": 0.4256410256410256,
+         "csi": 0.3783783783783784,
+         "pss": 0.332348402770938,
+         "base": 0.3317757009345794
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.6682242990654206,
+         "csi": 0.3317757009345794,
+         "pss": 0.0,
+         "base": 0.3317757009345794
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.954954954954955,
+       "texto": "O aviso acertou 52 % das quedas reais e 44 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,32; intervalo de 95 %: 0,18 a 0,43. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,07 a 0,06."
+      }
+     },
+     "veredito": "informativo",
+     "leads_acionaveis": []
+    },
+    "rampa_subida": {
+     "leads": {
+      "1": {
+       "n_dias": 649,
+       "n_dias_evento": 119,
+       "n_dias_alerta": 166,
+       "pod": 0.3697478991596639,
+       "far": 0.7349397590361446,
+       "csi": 0.1825726141078838,
+       "pss": 0.13955921991438086,
+       "base": 0.18335901386748846,
+       "pss_ic95": [
+        0.02804768268612953,
+        0.2382956432936905
+       ],
+       "csi_menos_ref_ic95": [
+        -0.06874753028176417,
+        0.04303270490879598
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.2773109243697479,
+         "far": 0.7272727272727273,
+         "csi": 0.15942028985507245,
+         "pss": 0.11127318852069132,
+         "base": 0.18335901386748846
+        },
+        "climatologia": {
+         "pod": 0.7226890756302521,
+         "far": 0.7866004962779156,
+         "csi": 0.19724770642201836,
+         "pss": 0.1245758680830823,
+         "base": 0.18335901386748846
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.8166409861325116,
+         "csi": 0.18335901386748846,
+         "pss": 0.0,
+         "base": 0.18335901386748846
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.8181818181818182,
+       "texto": "O aviso acertou 37 % das altas reais e 73 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,14; intervalo de 95 %: 0,03 a 0,24. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,07 a 0,04."
+      },
+      "2": {
+       "n_dias": 646,
+       "n_dias_evento": 119,
+       "n_dias_alerta": 159,
+       "pod": 0.3949579831932773,
+       "far": 0.7044025157232704,
+       "csi": 0.20346320346320346,
+       "pss": 0.1824342640281919,
+       "base": 0.18421052631578946,
+       "pss_ic95": [
+        0.05580654561476279,
+        0.2964840326625265
+       ],
+       "csi_menos_ref_ic95": [
+        -0.04962046900566003,
+        0.060390382875482825
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.3025210084033613,
+         "far": 0.6974789915966386,
+         "csi": 0.1782178217821782,
+         "pss": 0.1450257522363784,
+         "base": 0.18421052631578946
+        },
+        "climatologia": {
+         "pod": 0.7226890756302521,
+         "far": 0.785,
+         "csi": 0.19861431870669746,
+         "pss": 0.12686364868528055,
+         "base": 0.18421052631578946
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.8157894736842105,
+         "csi": 0.18421052631578946,
+         "pss": 0.0,
+         "base": 0.18421052631578946
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.8085106382978723,
+       "texto": "O aviso acertou 39 % das altas reais e 70 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,18; intervalo de 95 %: 0,06 a 0,30. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,05 a 0,06."
+      },
+      "3": {
+       "n_dias": 646,
+       "n_dias_evento": 118,
+       "n_dias_alerta": 168,
+       "pod": 0.4322033898305085,
+       "far": 0.6964285714285714,
+       "csi": 0.2170212765957447,
+       "pss": 0.2106124807395994,
+       "base": 0.1826625386996904,
+       "pss_ic95": [
+        0.08143798654755037,
+        0.32777712173016776
+       ],
+       "csi_menos_ref_ic95": [
+        -0.04608544382269259,
+        0.08601477190973836
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.2627118644067797,
+         "far": 0.7394957983193278,
+         "csi": 0.15048543689320387,
+         "pss": 0.09604519774011303,
+         "base": 0.1826625386996904
+        },
+        "climatologia": {
+         "pod": 0.7203389830508474,
+         "far": 0.7875,
+         "csi": 0.19630484988452657,
+         "pss": 0.12374807395993837,
+         "base": 0.1826625386996904
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.8173374613003096,
+         "csi": 0.1826625386996904,
+         "pss": 0.0,
+         "base": 0.1826625386996904
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.9019607843137255,
+       "texto": "O aviso acertou 43 % das altas reais e 70 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,21; intervalo de 95 %: 0,08 a 0,33. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,05 a 0,09."
+      },
+      "4": {
+       "n_dias": 644,
+       "n_dias_evento": 118,
+       "n_dias_alerta": 144,
+       "pod": 0.3559322033898305,
+       "far": 0.7083333333333334,
+       "csi": 0.19090909090909092,
+       "pss": 0.16201585357994458,
+       "base": 0.18322981366459629,
+       "pss_ic95": [
+        0.058118600756072086,
+        0.26492656300395345
+       ],
+       "csi_menos_ref_ic95": [
+        -0.06268604456574575,
+        0.055615622088133226
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.2627118644067797,
+         "far": 0.7394957983193278,
+         "csi": 0.15048543689320387,
+         "pss": 0.09541148417864281,
+         "base": 0.18322981366459629
+        },
+        "climatologia": {
+         "pod": 0.7203389830508474,
+         "far": 0.7864321608040201,
+         "csi": 0.19721577726218098,
+         "pss": 0.12528194883031507,
+         "base": 0.18322981366459629
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.8167701863354038,
+         "csi": 0.18322981366459629,
+         "pss": 0.0,
+         "base": 0.18322981366459629
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.8571428571428571,
+       "texto": "O aviso acertou 36 % das altas reais e 71 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,16; intervalo de 95 %: 0,06 a 0,26. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,06 a 0,06."
+      },
+      "5": {
+       "n_dias": 644,
+       "n_dias_evento": 118,
+       "n_dias_alerta": 142,
+       "pod": 0.4067796610169492,
+       "far": 0.6619718309859155,
+       "csi": 0.22641509433962265,
+       "pss": 0.22807243668234842,
+       "base": 0.18322981366459629,
+       "pss_ic95": [
+        0.09618869203965516,
+        0.33192763749968
+       ],
+       "csi_menos_ref_ic95": [
+        -0.036473711701187544,
+        0.08707192980003915
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.3050847457627119,
+         "far": 0.6974789915966386,
+         "csi": 0.1791044776119403,
+         "pss": 0.14729006895662825,
+         "base": 0.18322981366459629
+        },
+        "climatologia": {
+         "pod": 0.7203389830508474,
+         "far": 0.7864321608040201,
+         "csi": 0.19721577726218098,
+         "pss": 0.12528194883031507,
+         "base": 0.18322981366459629
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.8167701863354038,
+         "csi": 0.18322981366459629,
+         "pss": 0.0,
+         "base": 0.18322981366459629
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.8958333333333334,
+       "texto": "O aviso acertou 41 % das altas reais e 66 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,23; intervalo de 95 %: 0,10 a 0,33. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,04 a 0,09."
+      },
+      "6": {
+       "n_dias": 642,
+       "n_dias_evento": 118,
+       "n_dias_alerta": 118,
+       "pod": 0.3050847457627119,
+       "far": 0.6949152542372882,
+       "csi": 0.18,
+       "pss": 0.14859619614439126,
+       "base": 0.1838006230529595,
+       "pss_ic95": [
+        0.0587233249247124,
+        0.23248139457501515
+       ],
+       "csi_menos_ref_ic95": [
+        -0.07726607557215673,
+        0.037550201207468485
+       ],
+       "melhor_referencia": "climatologia",
+       "referencias": {
+        "persistencia": {
+         "pod": 0.1864406779661017,
+         "far": 0.8151260504201681,
+         "csi": 0.10232558139534884,
+         "pss": 0.0013261741493078016,
+         "base": 0.1838006230529595
+        },
+        "climatologia": {
+         "pod": 0.7203389830508474,
+         "far": 0.7853535353535354,
+         "csi": 0.19813519813519814,
+         "pss": 0.12682753266916802,
+         "base": 0.1838006230529595
+        },
+        "sempre": {
+         "pod": 1.0,
+         "far": 0.8161993769470405,
+         "csi": 0.1838006230529595,
+         "pss": 0.0,
+         "base": 0.1838006230529595
+        }
+       },
+       "veredito": "informativo",
+       "motivo": "não supera a referência ingênua (climatologia)",
+       "acerto_horario": 0.8888888888888888,
+       "texto": "O aviso acertou 31 % das altas reais e 69 % dos avisos não se confirmaram; é melhor que o acaso, mas não melhor que seguir o padrão histórico do mês.",
+       "detalhe": "PSS (acertos menos falsos alarmes) 0,15; intervalo de 95 %: 0,06 a 0,23. CSI do modelo menos o da melhor referência simples (climatologia), intervalo de 95 %: -0,08 a 0,04."
+      }
+     },
+     "veredito": "informativo",
+     "leads_acionaveis": []
+    },
+    "vento_forte": {
+     "limiar_ms": 20.0,
+     "horas": 0,
+     "dias": 0,
+     "max_ms_historico": 14.916666666666668,
+     "fc_medio_no_evento": null,
+     "veredito": "informativo",
+     "motivo": "limiar nunca atingido no NWP 2024-26"
+    },
+    "risco_desligamento": {
+     "limiar_ms": 25.0,
+     "horas": 0,
+     "dias": 0,
+     "max_ms_historico": 14.916666666666668,
+     "fc_medio_no_evento": null,
+     "veredito": "informativo",
+     "motivo": "limiar nunca atingido no NWP 2024-26"
+    },
+    "diagnostico_vento": {
+     "diagnostico": [
+      {
+       "nivel_ms": 8,
+       "horas": 5021,
+       "fc_medio": 0.5354394271333127,
+       "p_queda_3h": 0.06154152559251145
+      },
+      {
+       "nivel_ms": 10,
+       "horas": 1633,
+       "fc_medio": 0.5516126270137293,
+       "p_queda_3h": 0.10900183710961421
+      },
+      {
+       "nivel_ms": 12,
+       "horas": 356,
+       "fc_medio": 0.4873103628581157,
+       "p_queda_3h": 0.17696629213483145
+      },
+      {
+       "nivel_ms": 13,
+       "horas": 104,
+       "fc_medio": 0.3778200965700966,
+       "p_queda_3h": 0.17307692307692307
+      },
+      {
+       "nivel_ms": 14,
+       "horas": 14,
+       "fc_medio": 0.3658101422387136,
+       "p_queda_3h": 0.2857142857142857
+      }
+     ],
+     "fc_medio_ref_10_12ms": 0.5695387084854586,
+     "max_ms_historico": 14.916666666666668,
+     "desde": "2024-10-02",
+     "ate": "2026-10-12",
+     "taxa_base_queda_3h": 0.027721547458389565
+    },
+    "limiares": {
+     "vento_forte_ms": 20.0,
+     "desligamento_ms": 25.0,
+     "rampa_pct": 0.6
+    }
+   }
+  }
+ }
+}

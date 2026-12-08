@@ -1,0 +1,80 @@
+{
+ "cacimbas": {
+  "use_model": true,
+  "model": "logit",
+  "bss": 0.18572559034076974,
+  "bss_ci": [
+   0.07957509938095446,
+   0.2919596021074223
+  ],
+  "bss_vs_recent": 0.02337350562009466,
+  "bss_vs_recent_ci": [
+   -0.055541935690954926,
+   0.1019177135249937
+  ],
+  "evidence": "melhor que a m\u00e9dia do m\u00eas; ainda n\u00e3o comprovadamente melhor que o padr\u00e3o das \u00faltimas semanas",
+  "threshold": 0.05,
+  "lag_days": 1,
+  "evaluated_at": "2026-10-13T21:36:52.684623-03:00",
+  "murphy": {
+   "brier": 0.22184185353164093,
+   "reliability": 0.02138763507503381,
+   "resolution": 0.023269765217987765,
+   "uncertainty": 0.22505644573493414,
+   "binning_residual": -0.00133246206033924,
+   "n": 649,
+   "n_per_bin": [
+    19,
+    35,
+    51,
+    55,
+    73,
+    114,
+    91,
+    80,
+    58,
+    73
+   ]
+  },
+  "murphy_source": "curtailment_risk_backtest.parquet sha256 03d10ce114ea2564c580bd8a91a733838ec57dafeed972b9e608381cfeb75a07: the rows of this evaluation (BSS recomputed equal), p_logit, scripts/curtailment_risk.py --stage murphy"
+ },
+ "malhadinha": {
+  "use_model": true,
+  "model": "logit",
+  "bss": 0.5152450504118506,
+  "bss_ci": [
+   0.41779569911407277,
+   0.601305585609532
+  ],
+  "bss_vs_recent": 0.06558287214908698,
+  "bss_vs_recent_ci": [
+   -0.013339578104212407,
+   0.14065956625077822
+  ],
+  "evidence": "melhor que a m\u00e9dia do m\u00eas; ainda n\u00e3o comprovadamente melhor que o padr\u00e3o das \u00faltimas semanas",
+  "threshold": 0.05,
+  "lag_days": 1,
+  "evaluated_at": "2026-10-13T21:36:52.717072-03:00",
+  "murphy": {
+   "brier": 0.18484143379022364,
+   "reliability": 0.012950676818809138,
+   "resolution": 0.04522845530487221,
+   "uncertainty": 0.21722170650117165,
+   "binning_residual": -0.00010249422488492477,
+   "n": 649,
+   "n_per_bin": [
+    28,
+    44,
+    42,
+    41,
+    58,
+    59,
+    82,
+    97,
+    92,
+    106
+   ]
+  },
+  "murphy_source": "curtailment_risk_backtest.parquet sha256 03d10ce114ea2564c580bd8a91a733838ec57dafeed972b9e608381cfeb75a07: the rows of this evaluation (BSS recomputed equal), p_logit, scripts/curtailment_risk.py --stage murphy"
+ }
+}

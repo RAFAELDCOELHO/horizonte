@@ -1,0 +1,99 @@
+# Frozen evaluation protocol for the D+1 probabilistic forecasts.
+#
+# Read by scripts/eval_report.py and tests/evaluation/test_protocol.py (which fails
+# if a field below is missing). The report prints this file's sha256; change a rule
+# here and the hash changes, so a promotion decision always names the protocol it
+# was judged under. Do not edit after the first prospective result is on file
+# without a new `version` and a note in `changelog`.
+
+[protocol]
+version = 3
+frozen_on = "2026-10-17"
+timezone = "UTC-03:00"  # Fortaleza; every timestamp and every "day" below
+changelog = [
+  "v3: duas famílias de Holm declaradas (promoção; descritiva, que nunca promove), Winkler α=0,2, CRPS por antecedência, NWP cru como terceira referência",
+  "v2: CRPS primário sobre a grade alinhada ao entregue",
+  "v1: first freeze (full CRPS, PIT, DM-HLN + Holm, prospective holdout).",
+]
+
+# Series scored. `capacity` normalises CRPS / width: NE = the fixed ANEEL reference
+# of the backtest (data/reference/aneel_ne_capacity.json), plants = capacity_mw in
+# config/plants.toml.
+[series]
+ids = ["ne_sol", "ne_eol", "cacimbas", "malhadinha"]
+
+# Used for development. Every promotion study so far (6-7 of them) reused this
+# window, so it has been looked at many times: it can describe, never promote.
+[holdout.development]
+start = "2025-01-01"  # first issue day
+end = "2026-10-12"  # last issue day (inclusive)
+status = "seen"
+usable_for_promotion = false
+note = "Already seen: reused across 6-7 promotion studies. Do not use to promote."
+
+# Locked scoreboard. Forecast files are written once at issue time and never
+# modified (data/forecasts/D+1_<issue>.parquet, data/forecasts/plants/...); an
+# issue counts only if it was written before its first target hour and all 24
+# targets are published.
+[holdout.prospective]
+start = "2026-10-13"  # first issue day; open-ended
+end = "open"
+status = "locked"
+usable_for_promotion = true
+sources = ["data/forecasts/D+1_<issue>.parquet", "data/forecasts/plants/D+1_<issue>.parquet"]
+note = "The only valid holdout for promotion. Scoreboard is append-only."
+
+# Rules a candidate must meet, on the prospective holdout only.
+[promotion]
+min_days = 90  # scored issue days
+primary_metric = "crps_full"  # 99-level CRPS of the delivered (aligned) distribution
+test = "dm_hln"  # Diebold-Mariano, HAC variance, Harvey-Leybourne-Newbold
+multiplicity = "holm"  # over every declared comparison below
+alpha = 0.05  # two-sided, after Holm
+comparisons = ["candidate_vs_incumbent"]  # per series in [series].ids
+holm_family = "promotion"  # see [holm.promotion]: m declared per round, never the descriptive m
+direction = "candidate loss must be lower"  # significant AND mean difference < 0
+
+# Two Holm families, never mixed. A p-value belongs to exactly one, and its adjusted
+# value uses that family's m (missing cells count as p = 1, see holm_adjust(m=...)).
+#
+# (i) promotion: a candidate against the incumbent, per series, on the prospective
+#     holdout. m is declared with each round (series scored x candidates in the
+#     round); scripts/shadow.py applies it. This is the only family that promotes.
+[holm.promotion]
+label = "promoção"
+scope = "candidate_vs_incumbent"
+m = "declared per round: len(series.ids) x candidates in the round"
+promotes = true
+#
+# (ii) descriptive: the delivered model against reference forecasts, informative
+#     only, on any holdout (the development one included). It never promotes.
+#     scripts/eval_report.py applies it with m = len(series.ids) x len(report.baselines).
+[holm.descriptive]
+label = "descritiva"
+scope = "model_vs_baselines"
+m = "len(series.ids) x len(report.baselines)"
+promotes = false
+
+# How the primary metric and its test are computed.
+[metric]
+levels = 99  # tau = i/100, i = 1..99, integrated over (0, 1)
+distribution = "aligned"  # window quantiles warped so tau 0.1 / 0.5 / 0.9 = conf_lo / q50 / conf_hi
+distribution_diagnostic = "window"  # raw window quantiles, secondary
+solar_mask = "clearsky_ghi > 0"  # daytime hours only, as the rest of the project
+dm_aggregation = "daily"  # mean loss differential per issue day
+dm_hac_lag_days = 6  # Newey-West (Bartlett); daily counterpart of 24*7-1 hours
+dm_horizon = 1  # HLN h for a D+1 daily series
+pit_bins = 10
+ramp_quantile = 0.9  # top decile of |change in y over 3 h|
+ramp_horizon_hours = 3
+interval_alpha = 0.2  # interval (Winkler) score of the delivered central 80 % interval
+issue_hour = 13  # UTC-3 hour of the D+1 issue (src/data/operational.py ISSUE_HOUR)
+lead_block_hours = 6  # CRPS by lead time: lead = (24 - issue_hour) + target hour
+
+# Reference forecasts of the descriptive family (not promotion tests). Point
+# forecasts: their CRPS is |y - x|. nwp_raw_isotonic: monthly expanding isotonic
+# regression of y/scale on the mean NWP (GFS, IFS, ICON site means), refit each
+# month on targets realized before it starts, no tuning (src/evaluation/baselines.py).
+[report]
+baselines = ["persistence_d1", "climatology_hour_month", "nwp_raw_isotonic"]

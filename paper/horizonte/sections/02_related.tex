@@ -1,0 +1,44 @@
+\section{Related work}\label{sec:related}
+
+\paragraph{Probabilistic evaluation.} We score full predictive distributions with the continuous ranked
+probability score, a strictly proper scoring rule \citep{gneiting2007strictly}, and judge calibration
+with the probability integral transform (PIT) and interval coverage, following the paradigm of
+maximising sharpness subject to calibration \citep{gneiting2007calibration}. The interval (Winkler)
+score is used for the band itself \citep{gneiting2007strictly}. Forecast comparisons use the
+Diebold--Mariano test \citep{diebold1995comparing} with the small-sample correction of
+\citet{harvey1997testing} and a Newey--West variance \citep{newey1987simple}; confidence intervals use a
+moving-block bootstrap \citep{kunsch1989jackknife}. Energy-forecasting practice, including the
+GEFCom2014 competition, has made pinball loss and CRPS the common currency \citep{hong2016probabilistic};
+\citet{murphy1993what} remains the reference on what makes a forecast good for a user.
+
+\paragraph{Models.} Our production learner is quantile LightGBM \citep{ke2017lightgbm}. The plant
+ensemble combines it with an analog ensemble \citep{delle2013probabilistic}, N-HiTS
+\citep{challu2023nhits} and the Temporal Fusion Transformer \citep{lim2021temporal}. Alternatives that
+we tested and did not adopt include ensemble model output statistics fitted by minimum CRPS
+\citep{gneiting2005emos}, Bernstein online aggregation (BOA, \citealp{wintenberger2017optimal}) in the
+spirit of CRPS learning \citep{berrisch2023crps}, and a Schaake-shuffle-type copula for daily-energy
+scenarios \citep{clark2004schaake}.
+
+\paragraph{Conformal calibration.} Split conformal prediction \citep{vovk2005algorithmic} gives
+finite-sample coverage under exchangeability, which time series violate. Adaptive conformal inference
+(ACI) updates the miscoverage level online and retains long-run coverage under distribution shift
+\citep{gibbs2021adaptive}; aggregated ACI \citep{zaffran2022adaptive} and conformal PID control
+\citep{angelopoulos2023pid} are refinements we compared against. Conformalised quantile regression
+(CQR, \citealp{romano2019conformalized}) adapts the width to the quantile model; it covered but was wider
+than our choice. We use a Mondrian (per-target-hour) variant of ACI on residuals of the median.
+
+\paragraph{Curtailment.} Work on forecasting curtailment itself is recent. \citet{acun2024curtailment}
+define curtailment from nodal prices in the United States and use demand, generation, interchange,
+transmission constraints and GFS weather; \citet{titz2023redispatch} explain German redispatch volumes
+from wind, hydro and cross-border trade with explainable machine learning. Neither setting matches the
+Brazilian one, where the operator distributes energy-surplus cuts across the whole interconnected
+system (\cref{sec:curtailment}).
+
+\paragraph{Pre-registration.} Pre-registration separates hypothesis-generating from hypothesis-testing
+analyses \citep{nosek2018preregistration}, and the registered-report format reviews and fixes the
+methods before results exist \citep{chambers2013registered}. Multiple testing is controlled with the
+procedure of \citet{holm1979simple}; for the retrospective audit of the ledger we also report
+Benjamini--Hochberg \citep{benjamini1995controlling}. We are not aware of an operational energy
+forecaster that applies a registered-report discipline to its own model changes, with hash-indexed
+prospective logs as the only source of promotion; we offer ours as a worked example rather than as a
+claim of priority.

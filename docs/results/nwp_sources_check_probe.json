@@ -1,0 +1,242 @@
+{
+ "google-weathernext2-forecast-historical-virtual": {
+  "snapshot": "FFKBFYQ1WAHSE16B92X0",
+  "open_s": 5.6,
+  "dims": {
+   "init_time": 4384,
+   "ensemble_member": 64,
+   "lead_time": 60,
+   "y": 721,
+   "x": 1440
+  },
+  "vars": [
+   "pressure_reduced_to_mean_sea_level",
+   "sea_surface_temperature",
+   "temperature_2m",
+   "total_precipitation_surface",
+   "wind_u_100m",
+   "wind_u_10m",
+   "wind_v_100m",
+   "wind_v_10m"
+  ],
+  "first_init": "2022-01-01 00:00:00",
+  "last_init": "2024-12-31 18:00:00",
+  "n_init": 4384,
+  "n_00utc": 1096,
+  "lead_h": [
+   6,
+   12,
+   18,
+   24,
+   30,
+   36,
+   42,
+   48,
+   54,
+   60,
+   66,
+   72
+  ],
+  "chunks_u100": {
+   "init_time": 1,
+   "ensemble_member": 4,
+   "lead_time": 1,
+   "y": 721,
+   "x": 1440
+  },
+  "attrs": {
+   "dataset_id": "google-weathernext2-forecast-historical-virtual",
+   "dataset_version": "0.1.0",
+   "name": "Google WeatherNext 2 forecast, historical, virtual",
+   "description": "Weather forecasts from the 64-member Google DeepMind WeatherNext 2 ensemble model.",
+   "attribution": "Google WeatherNext 2 forecast data processed by dynamical.org from Google's WeatherNext 2 experimental data. \u00a9 2025 DeepMind Technologies Limited's machine learning models used to create the experimen",
+   "license": "CC-BY-4.0",
+   "spatial_domain": "Global",
+   "spatial_resolution": "0.25 degrees (~20km)",
+   "time_domain": "Forecasts initialized 2022-01-01 00:00:00 UTC to 2024-12-31 18:00:00",
+   "time_resolution": "Forecasts initialized every 6 hours",
+   "forecast_domain": "Forecast lead time 6-360 hours (0.25-15 days) ahead",
+   "forecast_resolution": "6 hourly"
+  },
+  "coords": {
+   "ensemble_member": [
+    "('ensemble_member',)",
+    "[0 1 2]",
+    "[61 62 63]"
+   ],
+   "lead_time": [
+    "('lead_time',)",
+    "[21600000000 43200000000 64800000000]",
+    "[1252800000000 1274400000000 1296000000000]"
+   ],
+   "spatial_ref": [
+    "()",
+    "[0]",
+    "[0]"
+   ],
+   "expected_forecast_length": [
+    "('init_time',)",
+    "[1296000000000 1296000000000 1296000000000]",
+    "[1296000000000 1296000000000 1296000000000]"
+   ],
+   "init_time": [
+    "('init_time',)",
+    "['2022-01-01T00:00:00.000000000' '2022-01-01T06:00:00.000000000'\n '2022-01-01T12:00:00.000000000']",
+    "['2024-12-31T06:00:00.000000000' '2024-12-31T12:00:00.000000000'\n '2024-12-31T18:00:00.000000000']"
+   ],
+   "valid_time": [
+    "('init_time', 'lead_time')",
+    "['2022-01-01T06:00:00.000000000' '2022-01-01T12:00:00.000000000'\n '2022-01-01T18:00:00.000000000']",
+    "['2025-01-15T06:00:00.000000000' '2025-01-15T12:00:00.000000000'\n '2025-01-15T18:00:00.000000000']"
+   ],
+   "x": [
+    "('x',)",
+    "[0.   0.25 0.5 ]",
+    "[359.25 359.5  359.75]"
+   ],
+   "y": [
+    "('y',)",
+    "[-90.   -89.75 -89.5 ]",
+    "[89.5  89.75 90.  ]"
+   ]
+  },
+  "probe": {
+   "init": "2023-07-03 00:00:00",
+   "shape": [
+    64,
+    6
+   ],
+   "read_s": 61.1,
+   "nan_share": 0.0,
+   "mean": -4.133524417877197
+  }
+ },
+ "google-weathernext2-forecast-operational-virtual": {
+  "snapshot": "8SHVTMRKH1V3S030NJZ0",
+  "open_s": 3.3,
+  "dims": {
+   "init_time": 2650,
+   "ensemble_member": 64,
+   "lead_time": 60,
+   "y": 721,
+   "x": 1440
+  },
+  "vars": [
+   "pressure_reduced_to_mean_sea_level",
+   "sea_surface_temperature",
+   "temperature_2m",
+   "total_precipitation_surface",
+   "wind_u_100m",
+   "wind_u_10m",
+   "wind_v_100m",
+   "wind_v_10m"
+  ],
+  "first_init": "2025-01-01 00:00:00",
+  "last_init": "2026-10-25 06:00:00",
+  "n_init": 2650,
+  "n_00utc": 663,
+  "lead_h": [
+   6,
+   12,
+   18,
+   24,
+   30,
+   36,
+   42,
+   48,
+   54,
+   60,
+   66,
+   72
+  ],
+  "chunks_u100": {
+   "init_time": 1,
+   "ensemble_member": 1,
+   "lead_time": 1,
+   "y": 721,
+   "x": 1440
+  },
+  "attrs": {
+   "dataset_id": "google-weathernext2-forecast-operational-virtual",
+   "dataset_version": "0.1.0",
+   "name": "Google WeatherNext 2 forecast, operational, virtual",
+   "description": "Weather forecasts from the 64-member Google DeepMind WeatherNext 2 ensemble model.",
+   "attribution": "Google WeatherNext 2 forecast data processed by dynamical.org from Google's WeatherNext 2 experimental data. Copyright 2024-6 Google LLC. \u00a9 2024-6 Google LLC, whose machine learning models were used t",
+   "license": "Real-Time Data & Forecasts: GDM Real-Time Weather Forecasting Experimental Data Terms of Use (https://storage.googleapis.com/weathernext-public/terms-of-use.pdf). Historical Data: CC BY 4.0 (https://c",
+   "spatial_domain": "Global",
+   "spatial_resolution": "0.25 degrees (~20km)",
+   "time_domain": "Forecasts initialized 2025-01-01 00:00:00 UTC to Present",
+   "time_resolution": "Forecasts initialized every 6 hours",
+   "forecast_domain": "Forecast lead time 6-360 hours (0.25-15 days) ahead",
+   "forecast_resolution": "6 hourly"
+  },
+  "coords": {
+   "init_time": [
+    "('init_time',)",
+    "['2025-01-01T00:00:00.000000000' '2025-01-01T06:00:00.000000000'\n '2025-01-01T12:00:00.000000000']",
+    "['2026-10-24T18:00:00.000000000' '2026-10-25T00:00:00.000000000'\n '2026-10-25T06:00:00.000000000']"
+   ],
+   "lead_time": [
+    "('lead_time',)",
+    "[21600000000 43200000000 64800000000]",
+    "[1252800000000 1274400000000 1296000000000]"
+   ],
+   "expected_forecast_length": [
+    "('init_time',)",
+    "[1296000000000 1296000000000 1296000000000]",
+    "[1296000000000 1296000000000 1296000000000]"
+   ],
+   "spatial_ref": [
+    "()",
+    "[0]",
+    "[0]"
+   ],
+   "ensemble_member": [
+    "('ensemble_member',)",
+    "[0 1 2]",
+    "[61 62 63]"
+   ],
+   "valid_time": [
+    "('init_time', 'lead_time')",
+    "['2025-01-01T06:00:00.000000000' '2025-01-01T12:00:00.000000000'\n '2025-01-01T18:00:00.000000000']",
+    "['2026-11-08T18:00:00.000000000' '2026-11-09T00:00:00.000000000'\n '2026-11-09T06:00:00.000000000']"
+   ],
+   "x": [
+    "('x',)",
+    "[0.   0.25 0.5 ]",
+    "[359.25 359.5  359.75]"
+   ],
+   "y": [
+    "('y',)",
+    "[-90.   -89.75 -89.5 ]",
+    "[89.5  89.75 90.  ]"
+   ]
+  },
+  "probe": {
+   "init": "2026-06-01 00:00:00",
+   "shape": [
+    64,
+    6
+   ],
+   "read_s": 58.9,
+   "nan_share": 0.0,
+   "mean": -4.7581000328063965
+  },
+  "missing_00utc_since_launch_to_2026-10-12": 0
+ },
+ "_meta": {
+  "probed_utc": "2026-10-25",
+  "dynamical_catalog": "1.0.1",
+  "icechunk": "2.3.0",
+  "xarray": "2026.4.0",
+  "volume_probe": {
+   "chunks": 24,
+   "seconds": 6.3,
+   "bytes_minus_idle": 59684802,
+   "mb_per_chunk": 2.49,
+   "idle_Bps": 10248639,
+   "method": "netstat -ib on en* links, 10 s idle rate subtracted; operational product, 2026-05-04 00 UTC, 4 members x 6 leads, one point"
+  },
+  "terms_pdf_sha256": "5fe155ace6bb11737f15bc735913c5739d31d27374269a8cbfa5f338c4d40654"
+ }
+}
